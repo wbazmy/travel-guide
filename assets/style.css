@@ -242,6 +242,13 @@ li {
   background: var(--surface-soft);
 }
 
+.hero-media picture,
+.portal-thumb picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .hero-media img {
   inline-size: 100%;
   block-size: 100%;
