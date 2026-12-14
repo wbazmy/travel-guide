@@ -1139,3 +1139,480 @@ tbody tr:last-child td {
     padding: 1rem;
   }
 }
+
+/* ==========================================================================
+   NYE Countdown Page (nye.html) — Interactive Overview Map & Plan Cards
+   ========================================================================== */
+
+.nye-map-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.125rem;
+  box-shadow: var(--shadow-md);
+}
+
+.nye-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-line {
+  inline-size: 18px;
+  block-size: 3.5px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.nye-map-stage {
+  background: #f5f0e7;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.nye-map-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+}
+
+.nye-map-svg .map-route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.25;
+  transition: opacity 0.22s ease, stroke-width 0.22s ease;
+}
+
+.nye-map-svg .map-route.is-active {
+  opacity: 1;
+}
+
+.nye-map-svg .map-pin {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.nye-map-svg .map-pin:focus-visible {
+  outline: none;
+}
+
+.nye-map-svg .map-pin .pin-ring {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nye-map-svg .map-pin.is-active .pin-ring,
+.nye-map-svg .map-pin:focus-visible .pin-ring {
+  opacity: 1;
+}
+
+.nye-map-svg .map-pin .pin-label-bg {
+  fill: #ffffff;
+  stroke: #d6cbb9;
+  stroke-width: 1;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+.nye-map-svg .map-pin.is-active .pin-label-bg {
+  fill: #1f1d1a;
+  stroke: #1f1d1a;
+}
+
+.nye-map-svg .map-pin.is-active .pin-label-text {
+  fill: #ffffff;
+}
+
+.map-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 0.85rem;
+}
+
+.map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: max(36px, var(--target-size));
+  padding: 0.35rem 0.78rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.map-pill:hover {
+  border-color: var(--terracotta);
+  color: var(--ink);
+}
+
+.map-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.map-inspector {
+  margin-block-start: 0.85rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.map-inspector-info {
+  flex: 1 1 280px;
+}
+
+.map-inspector-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--ink);
+  margin-block-end: 0.2rem;
+}
+
+.map-inspector-meta {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.map-inspector-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: max(38px, var(--target-size));
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.14s ease;
+}
+
+.map-inspector-cta:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Plan Comparison Table — extend container labels up to 5 cols */
+.nye-compare-table {
+  --label-2: "单程耗时";
+  --label-3: "核心看点";
+  --label-4: "避寒 & 拥挤";
+  --label-5: "适合人群";
+}
+
+@container (width < 560px) {
+  .nye-compare-table tbody td:nth-child(4)::before {
+    content: var(--label-4) "：";
+    display: inline-block;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-inline-end: 0.35rem;
+  }
+
+  .nye-compare-table tbody td:nth-child(5)::before {
+    content: var(--label-5) "：";
+    display: inline-block;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-inline-end: 0.35rem;
+  }
+}
+
+/* Individual NYE Plan Feature Cards */
+.nye-plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nye-plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  scroll-margin-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+}
+
+.nye-plan-card.is-featured {
+  border-color: #dfbaa9;
+  box-shadow: 0 12px 34px rgba(196, 98, 70, 0.11);
+}
+
+.nye-plan-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #232836;
+  overflow: hidden;
+}
+
+.nye-plan-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.nye-plan-rank {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-start: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(31, 29, 26, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nye-plan-rank.is-gold {
+  background: rgba(196, 98, 70, 0.94);
+}
+
+.nye-plan-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.nye-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-block-end: 0.45rem;
+}
+
+.nye-plan-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.42rem);
+  line-height: 1.35;
+}
+
+.nye-plan-kr {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.nye-plan-lead {
+  margin: 0 0 1rem;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+
+.nye-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-block-end: 1.1rem;
+}
+
+.nye-metric {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+}
+
+.nye-metric-k {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-block-end: 0.1rem;
+}
+
+.nye-metric-v {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Per-Plan Mini Route Map Box */
+.route-box {
+  background: #f9f6f0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem 0.9rem;
+  margin-block-end: 1.1rem;
+}
+
+.route-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-block-end: 0.65rem;
+}
+
+.route-box-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.route-svg-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.route-svg-scroll::after {
+  content: "← 左右滑动查看完整路线 →";
+  display: none;
+  margin-block-start: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+@media (max-width: 38em) {
+  .route-svg-scroll::after {
+    display: block;
+  }
+}
+
+.route-svg {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 520px;
+  block-size: auto;
+}
+
+.route-return {
+  margin-block-start: 0.65rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px dashed var(--border-strong);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.route-return strong {
+  color: var(--ink);
+}
+
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.7rem;
+}
+
+.map-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: max(34px, var(--target-size));
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.map-ext-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.nye-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nye-subbox {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+}
+
+.nye-subbox.warn {
+  background: var(--amber-soft);
+  border-color: #ecd4a8;
+}
+
+.nye-subbox-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-block-end: 0.4rem;
+}
+
+.nye-subbox ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: var(--ink-secondary);
+}
+
+.nye-subbox li + li {
+  margin-block-start: 0.25rem;
+}
+
+@media (max-width: 45em) {
+  .nye-map-card {
+    padding: 0.875rem;
+  }
+
+  .nye-plan-body {
+    padding: 1.05rem 1.05rem 1.15rem;
+  }
+
+  .nye-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nye-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
