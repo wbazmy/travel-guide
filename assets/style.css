@@ -2110,35 +2110,6 @@ tbody tr:last-child td {
   margin-block-end: 0.75rem;
 }
 
-.tile-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem;
-  background: var(--surface-tint);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
-.tile-btn {
-  border: none;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.26rem 0.65rem;
-  min-block-size: max(28px, var(--target-size));
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.tile-btn.is-active {
-  background: var(--ink);
-  color: #ffffff;
-}
-
 .leaflet-canvas {
   inline-size: 100%;
   block-size: 430px;

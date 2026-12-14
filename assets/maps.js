@@ -6,56 +6,12 @@
 (() => {
   if (typeof L === 'undefined') return;
 
-  const TILE_LAYERS = {
-    hot: {
-      label: '暖调街区',
-      url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-      options: {
-        subdomains: 'abc',
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap · HOT',
-      },
-    },
-    arcgis: {
-      label: '英韩双语',
-      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-      options: {
-        maxZoom: 18,
-        maxNativeZoom: 15,
-        attribution: '&copy; Esri World Street Map',
-      },
-    },
-    carto: {
-      label: '海外极简',
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      options: {
-        subdomains: 'abcd',
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-      },
-    },
-  };
-
-  function createTileSwitcher(map, container) {
-    let activeKey = 'hot';
-    let currentLayer = L.tileLayer(TILE_LAYERS.hot.url, TILE_LAYERS.hot.options).addTo(map);
-    const buttons = Array.from(container.querySelectorAll('[data-tile-style]'));
-
-    function setTile(key) {
-      if (!TILE_LAYERS[key] || key === activeKey) return;
-      map.removeLayer(currentLayer);
-      currentLayer = L.tileLayer(TILE_LAYERS[key].url, TILE_LAYERS[key].options).addTo(map);
-      activeKey = key;
-      buttons.forEach((btn) => {
-        const isOn = btn.dataset.tileStyle === key;
-        btn.classList.toggle('is-active', isOn);
-        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => setTile(btn.dataset.tileStyle));
-    });
+  function addWarmBaseLayer(map) {
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      subdomains: 'abc',
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap · HOT',
+    }).addTo(map);
   }
 
   function makePinIcon(label, variant, isWide) {
@@ -103,7 +59,7 @@
       scrollWheelZoom: false,
       zoomControl: true,
     });
-    createTileSwitcher(map, d1Container);
+    addWarmBaseLayer(map);
 
     // Real OSRM street-following Hongdae walking paths + Gongdeok subway leg
     const ROUTE_MORNING = [
@@ -218,7 +174,7 @@
       {
         id: 'stop-hetras', phase: 'north', label: '8', variant: 'sage',
         coords: [37.55855, 126.92525],
-        time: '⑧ 14:20 - 14:35 · 3 号口黄金圈',
+        time: '⑧ 14:20 - 14:35 · 香氛伴手礼',
         title: 'Hetras 弘大/延南香氛店',
         desc: '2026 新开集装箱风香氛店，Hotel Wood 无火香薰和护手霜伴手礼必闻。',
         img: './assets/images/d1-hetras.webp',
@@ -228,7 +184,7 @@
       {
         id: 'stop-carlyn', phase: 'north', label: '9', variant: 'sage',
         coords: [37.55910, 126.92480],
-        time: '⑨ 14:35 - 14:50 · 3 号口黄金圈',
+        time: '⑨ 14:35 - 14:50 · 云朵包旗舰店',
         title: 'CARLYN 延南新旗舰店',
         desc: '2026 新搬来的云朵包旗舰店（距 Hetras 仅步 2 分，注意 19:00 关门）。',
         img: './assets/images/d1-carlyn.webp',
@@ -238,7 +194,7 @@
       {
         id: 'stop-saltbread', phase: 'north', label: '10', variant: 'sage',
         coords: [37.55966, 126.92437],
-        time: '⑩ 14:50 - 15:00 · 3 号口黄金圈',
+        time: '⑩ 14:50 - 15:00 · 现烤盐面包',
         title: '自然岛盐面包 延南店',
         desc: '一袋 4 个约 12,000 韩元，刚好一人一个现烤热黄油盐面包带回民宿吃！',
         img: './assets/images/d1-saltbread.webp',
@@ -371,7 +327,7 @@
       scrollWheelZoom: false,
       zoomControl: true,
     });
-    createTileSwitcher(map, nyeContainer);
+    addWarmBaseLayer(map);
 
     const ORIGIN = [37.56230, 126.92240]; // General Yeonnam-dong area (privacy-safe)
     const HONGIK = [37.55752, 126.92495];

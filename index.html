@@ -9,11 +9,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=7" />
+  <link rel="stylesheet" href="./assets/style.css?v=8" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=4"></script>
-  <script defer src="./assets/maps.js?v=1"></script>
+  <script defer src="./assets/maps.js?v=2"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -147,7 +147,7 @@
             <span class="badge best">已定稿</span>
           </span>
           <span class="day-tab-title">弘大 &amp; 延南零折返 + 跨年</span>
-          <span class="day-tab-sub">落地咖啡 -> 南区逛吃 -> 3 号口三连 -> 补觉跨年</span>
+          <span class="day-tab-sub">落地咖啡 -> 弘大逛吃 -> 延南买包吃盐面包 -> 补觉跨年</span>
         </button>
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">
@@ -186,12 +186,7 @@
             <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 1 路线地图图例">
               <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>早间地铁（孔德 Fritz）</span>
               <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>弘大南区步行（②-⑦）</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>3 号口三连 -> 民宿（⑧-🏠）</span>
-            </div>
-            <div class="tile-switcher" role="group" aria-label="切换地图底图风格">
-              <button type="button" class="tile-btn is-active" data-tile-style="hot" aria-pressed="true">暖调街区</button>
-              <button type="button" class="tile-btn" data-tile-style="arcgis" aria-pressed="false">英韩双语</button>
-              <button type="button" class="tile-btn" data-tile-style="carto" aria-pressed="false">海外极简</button>
+              <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>下午延南洞逛买 -> 回民宿（⑧-🏠）</span>
             </div>
           </div>
 
@@ -204,7 +199,7 @@
             <button type="button" class="map-pill is-active" data-filter="all" aria-pressed="true">🗺️ 弘大 &amp; 延南全景</button>
             <button type="button" class="map-pill" data-filter="morning" aria-pressed="false">🌅 含孔德 Fritz 早饭（①）</button>
             <button type="button" class="map-pill" data-filter="south" aria-pressed="false">🛍️ 弘大南区逛吃（②-⑦）</button>
-            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 3 号口三连 &amp; 民宿（⑧-🏠）</button>
+            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 下午延南洞逛买 &amp; 入住（⑧-🏠）</button>
           </div>
 
           <!-- Live Selected Stop Inspector -->
@@ -482,7 +477,7 @@
 
         <!-- PHASE 3: EXIT 3 GOLDEN CLUSTER & CHECK-IN -->
         <div class="phase-heading">
-          <span class="phase-pill is-sage">🥐 阶段三 · 14:20 - 18:00｜弘大 3 号口“2 分钟黄金圈”三连逛 -> 入住补觉</span>
+          <span class="phase-pill is-sage">🥐 阶段三 · 14:20 - 18:00｜延南入口逛香氛/云朵包/盐面包 -> 入住补觉</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
@@ -500,7 +495,7 @@
               <div>
                 <div class="stop-top-meta">
                   <span class="stop-transfer">🚶 跨过阳花路到 3 号口步行约 4 分钟</span>
-                  <span class="badge best">3 号口黄金圈 #1</span>
+                  <span class="badge best">香氛伴手礼</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
                   <h3>Hetras 弘大 / 延南旗舰店</h3>
@@ -532,7 +527,7 @@
               <div>
                 <div class="stop-top-meta">
                   <span class="stop-transfer">🚶 距 Hetras 步行 2 分钟</span>
-                  <span class="badge best">3 号口黄金圈 #2</span>
+                  <span class="badge best">云朵包旗舰店</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
                   <h3>CARLYN 延南新旗舰店</h3>
@@ -564,7 +559,7 @@
               <div>
                 <div class="stop-top-meta">
                   <span class="stop-transfer">🚶 距 CARLYN 步行 2 分钟</span>
-                  <span class="badge best">3 号口黄金圈 #3</span>
+                  <span class="badge best">现烤盐面包</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
                   <h3>自然岛盐面包 延南店</h3>
