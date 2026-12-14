@@ -3,64 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的旅行攻略</title>
-  <style>
-    :root {
-      color-scheme: light;
-    }
-    body {
-      max-width: 760px;
-      margin: 48px auto;
-      padding: 0 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
-      line-height: 1.75;
-      color: #1f2328;
-      background: #ffffff;
-    }
-    h1 {
-      margin-bottom: 8px;
-      border-bottom: 2px solid #eaeef2;
-      padding-bottom: 12px;
-    }
-    .subtitle {
-      color: #57606a;
-      margin-top: 0;
-    }
-    .card {
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-top: 24px;
-    }
-    .card h2 {
-      margin-top: 0;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    footer {
-      margin-top: 48px;
-      font-size: 14px;
-      color: #6e7781;
-    }
-  </style>
+  <title>首尔跨年 4 天 3 晚旅行攻略 · 2026/2027</title>
+  <meta name="description" content="4 人同行首尔跨年 4 天 3 晚全攻略：总路线框架、购物退税独立指南与 PPEUM 江南国际店皮肤科手账。" />
+  <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
-  <h1>我的旅行攻略</h1>
-  <p class="subtitle">GitHub Pages 最小测试页面，已成功上线。</p>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot"></span>
+        <span>首尔跨年手账 <span class="brand-text-sub" style="font-weight:400;color:var(--ink-muted);">· 2026/27</span></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link active" href="./index.html">总攻略</a>
+        <a class="nav-link" href="./tax-refund.html">购物退税</a>
+        <a class="nav-link" href="./beauty.html">皮肤科</a>
+      </nav>
+    </div>
+  </header>
 
-  <section class="card">
-    <h2>示例路线：京都 3 日游</h2>
-    <ul>
-      <li><strong>Day 1</strong>：清水寺 → 二年坂、三年坂 → 祇园 → 鸭川夜景</li>
-      <li><strong>Day 2</strong>：伏见稻荷大社 → 宇治平等院 → 抹茶甜品巡礼</li>
-      <li><strong>Day 3</strong>：岚山竹林 → 天龙寺 → 渡月桥 → 金阁寺</li>
-    </ul>
-  </section>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="./assets/images/home-hero.jpg" alt="首尔冬日跨年旅行手账封面插画" />
+      </div>
+      <div class="hero-body">
+        <span class="eyebrow">SEOUL NEW YEAR TRIP · 4 DAYS 3 NIGHTS</span>
+        <h1>首尔跨年 4 天 3 晚手账</h1>
+        <p class="hero-lead">
+          4 人首次首尔跨年行程中心站——先上线<strong>购物退税</strong>与<strong>皮肤科美容</strong>两个独立专题页，完整 4 日路线细节、餐厅红黑榜与交互式打卡地图即将补全。
+        </p>
+        <div class="meta-strip">
+          <span class="meta-pill">日期 <strong>2026/12/31 04:30 - 2027/01/03 20:45</strong></span>
+          <span class="meta-pill">人数 <strong>4 人同行</strong></span>
+          <span class="meta-pill">住宿 <strong>延南洞（弘大入口站 3 号口步行 8-11 分钟）</strong></span>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    Powered by GitHub Pages
+    <!-- Two Ready Standalone Subpages -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">专题</span>
+        <h2>已上线独立攻略页</h2>
+      </div>
+      <div class="grid-2">
+        <a class="portal-card" href="./tax-refund.html">
+          <div class="portal-thumb">
+            <img src="./assets/images/tax-hero.jpg" alt="韩国购物退税攻略封面" />
+          </div>
+          <div class="portal-body">
+            <span class="badge best" style="width:fit-content;">已上线 · 随身速查</span>
+            <h3>韩国购物退税全攻略</h3>
+            <p>5 种退税方式划算度排序、2026 最新额度与拼单规则、仁川机场 4 步流程图、T1/T2 登机口坐标与结账暗号卡。</p>
+            <span class="portal-cta">进入退税攻略 →</span>
+          </div>
+        </a>
+
+        <a class="portal-card" href="./beauty.html">
+          <div class="portal-thumb">
+            <img src="./assets/images/beauty-hero.jpg" alt="首尔皮肤科美容攻略封面" />
+          </div>
+          <div class="portal-body">
+            <span class="badge rose" style="width:fit-content;">已锁单 · 1/3 10:30</span>
+            <h3>首尔皮肤科美容攻略</h3>
+            <p>PPEUM 江南国际店 10:30 赴约时间轴、2 号线直达路线、Pico Toning + 丽珠兰 2cc 选型、中韩英防坑点单卡与机舱护理清单。</p>
+            <span class="portal-cta rose">进入皮肤科攻略 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4-Day Skeleton Overview -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">总览</span>
+        <h2>4 天 3 晚行程框架（避开元旦闭馆坑）</h2>
+      </div>
+      <p class="section-sub">已规避 1/1 现代百货/乐天/新世界闭馆及汉南洞大量休业坑；完整路线、精选餐厅与地图正在细化中。</p>
+
+      <div class="grid-4">
+        <div class="day-card">
+          <div class="day-label">DAY 1 · 12/31 周四</div>
+          <h3>落地休整 &amp; 跨年</h3>
+          <p>04:30 落地接机 → 延南洞早午饭 → 15:00 入住补觉 → 傍晚明洞换钱逛街灯光秀 → 蚕室跨年烟花或延南洞清吧。</p>
+        </div>
+        <div class="day-card">
+          <div class="day-label">DAY 2 · 01/01 周五</div>
+          <h3>韩屋 &amp; 圣水洞</h3>
+          <p>安国 + 北村韩屋 + 三清洞 → 下午圣水洞大店旗舰逛买（Olive Young N / Musinsa 等）→ 晚上弘大烤肉炸鸡。</p>
+        </div>
+        <div class="day-card">
+          <div class="day-label">DAY 3 · 01/02 周六</div>
+          <h3>汉南洞 &amp; 现代百货</h3>
+          <p>汉南洞省力下坡逛买（汉江镇站 3 号口）→ 下午汝矣岛现代百货或狎鸥亭 → 晚上梨泰院烤牛肉与小酌。</p>
+        </div>
+        <div class="day-card">
+          <div class="day-label">DAY 4 · 01/03 周日</div>
+          <h3>江南皮肤科 &amp; 返程</h3>
+          <p>09:00 退房存行李 → <strong>10:30 PPEUM 江南国际店</strong> → 江南清淡午饭 → 回弘大取箱 → 16:15 赴仁川退税登机。</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;">
+        <div class="callout-title">🗺️ 主页面下一阶段预告</div>
+        接下来将把 4 天详细时间安排、交通换乘、高赞实测餐厅/避雷清单与交互式区域路线图完整合入本主页。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>首尔跨年 4 日游 · 个人旅行手账（2026.12.31-2027.01.03）</span>
+    <div class="footer-links">
+      <a href="./tax-refund.html">购物退税攻略</a>
+      <a href="./beauty.html">皮肤科美容攻略</a>
+    </div>
   </footer>
 </body>
 </html>
