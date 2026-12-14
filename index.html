@@ -8,9 +8,12 @@
   <meta name="description" content="4 人同行首尔跨年 4 天 3 晚全攻略：Day 1 弘大与延南洞零折返图文路线、跨年 6 大方案对比、购物退税指南与 PPEUM 江南国际店医美攻略。" />
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/style.css?v=6" />
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=7" />
   <link rel="expect" href="#hero" blocking="render" />
+  <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=4"></script>
+  <script defer src="./assets/maps.js?v=1"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -177,226 +180,42 @@
 
       <!-- ==================== DAY 1 PANEL (LOCKED & ILLUSTRATED) ==================== -->
       <div class="day-panel" role="tabpanel" data-day-panel="1">
-        <!-- Day 1 Interactive Route Map -->
-        <div class="d1-map-card" data-d1-map>
-          <div class="nye-map-legend" aria-label="Day 1 路线地图图例">
-            <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>早间地铁（AREX + 孔德 1 站）</span>
-            <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>弘大南区顺扫（② -> ⑦）</span>
-            <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>跨阳花路进 3 号口三连 -> 回民宿（⑧ -> 🏠）</span>
+        <!-- Day 1 Interactive Real-Coordinate Leaflet Route Map -->
+        <div class="d1-map-card" data-d1-leaflet>
+          <div class="map-toolbar">
+            <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 1 路线地图图例">
+              <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>早间地铁（孔德 Fritz）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>弘大南区步行（②-⑦）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>3 号口三连 -> 民宿（⑧-🏠）</span>
+            </div>
+            <div class="tile-switcher" role="group" aria-label="切换地图底图风格">
+              <button type="button" class="tile-btn is-active" data-tile-style="hot" aria-pressed="true">暖调街区</button>
+              <button type="button" class="tile-btn" data-tile-style="arcgis" aria-pressed="false">英韩双语</button>
+              <button type="button" class="tile-btn" data-tile-style="carto" aria-pressed="false">海外极简</button>
+            </div>
           </div>
 
           <div class="nye-map-stage">
-            <svg class="d1-map-svg" viewBox="0 0 820 465" role="img" aria-label="Day 1 弘大与延南洞零折返步行及地铁路线示意图">
-              <defs>
-                <filter id="d1Shadow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1f1d1a" flood-opacity="0.16" />
-                </filter>
-              </defs>
-
-              <!-- Background -->
-              <rect width="820" height="465" fill="#f6f1e8" />
-              <!-- Subtle district zones -->
-              <path d="M 195 0 L 820 0 L 820 198 L 195 248 Z" fill="#eef4ee" opacity="0.58" />
-              <path d="M 195 248 L 820 198 L 820 465 L 195 465 Z" fill="#faf3ea" opacity="0.62" />
-
-              <!-- Left Rail Sidebar Box: Airport & Gongdeok -->
-              <rect x="18" y="20" width="162" height="425" rx="14" fill="#edf2f7" stroke="#d0dde8" stroke-width="1.2" />
-              <text x="99" y="45" text-anchor="middle" fill="#315675" font-size="11.5" font-weight="800">早间地铁支线</text>
-              <text x="99" y="61" text-anchor="middle" fill="#6b7e91" font-size="9.5">机场快线 + 1 站孔德</text>
-
-              <!-- District Labels -->
-              <text x="615" y="28" fill="#5e7a67" font-size="11.5" font-weight="700" letter-spacing="1">北侧 · 延南洞 &amp; 3 号口黄金圈</text>
-              <text x="225" y="446" fill="#a87663" font-size="12" font-weight="700" letter-spacing="1">南侧 · 弘大核心逛吃区（西南 -> 东北单向零折返）</text>
-
-              <!-- Gyeongui Line Forest Park (Yeonnam) -->
-              <path d="M 380 218 C 435 162, 515 112, 622 52" fill="none" stroke="#c3decb" stroke-width="14" stroke-linecap="round" />
-              <text x="540" y="92" fill="#4f785d" font-size="10" font-weight="600" transform="rotate(-28 540 92)">京义线林荫道</text>
-
-              <!-- Yanghwa-ro Main Avenue / Line 2 Axis -->
-              <path d="M 180 248 L 802 198" fill="none" stroke="#d5e5db" stroke-width="18" stroke-linecap="round" />
-              <path d="M 180 248 L 802 198" fill="none" stroke="#2d8a56" stroke-width="3" stroke-dasharray="7 5" />
-              <text x="720" y="191" fill="#2d8a56" font-size="10.5" font-weight="700">阳花路 · 地铁 2 号线</text>
-
-              <!-- Route Segments by Phase -->
-              <!-- Phase 1: Morning (Airport -> Hongdae -> Gongdeok Fritz -> Hongdae) -->
-              <path class="d1-seg" data-phase="morning" d="M 99 112 L 99 230 L 420 229" stroke="#315675" stroke-width="3.5" stroke-dasharray="6 4" />
-              <path class="d1-seg" data-phase="morning" d="M 420 229 C 300 286, 175 300, 99 338" stroke="#315675" stroke-width="4" stroke-dasharray="6 4" />
-
-              <!-- Phase 2: South Hongdae Sweep (Daiso -> NYUNYU -> Blue Elephant -> GM -> Gukbogam -> Object) -->
-              <path class="d1-seg" data-phase="south" d="M 498 240 C 446 272, 385 286, 360 315 C 328 352, 294 368, 286 392 C 312 414, 390 404, 444 374 C 492 348, 536 312, 565 276" stroke="#c46246" stroke-width="4.5" />
-
-              <!-- Phase 3: North Exit 3 Cluster & Homestay (Object -> Exit 3 Hetras -> CARLYN -> Salt Bread -> Homestay) -->
-              <path class="d1-seg" data-phase="north" d="M 565 276 C 538 225, 488 188, 456 176 L 414 148 L 368 122 C 330 100, 296 86, 268 78" stroke="#3f6651" stroke-width="4.5" />
-              <!-- Optional Oats Coffee spur -->
-              <path class="d1-seg" data-phase="north" d="M 268 78 C 330 58, 392 50, 446 56" stroke="#9c6416" stroke-width="2.5" stroke-dasharray="4 4" />
-
-              <!-- Hongik Univ. Station Hub Marker -->
-              <g filter="url(#d1Shadow)">
-                <rect x="372" y="213" width="110" height="24" rx="12" fill="#2d8a56" />
-                <text x="427" y="229" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">🚇 弘大入口站</text>
-              </g>
-
-              <!-- Airport Box (Morning) -->
-              <g class="d1-pin" data-phase="morning" data-stop="stop-airport" tabindex="0" role="button" aria-pressed="false"
-                data-title="04:30 - 06:00｜仁川机场落地 & AREX 普通列车"
-                data-meta="洗手间洗漱护肤 + 买充 T-money -> B1 坐 AREX 普通列车约 55 分钟直达弘大入口站">
-                <circle class="pin-halo" cx="99" cy="112" r="20" fill="none" stroke="#315675" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="99" cy="112" r="13" fill="#315675" stroke="#ffffff" stroke-width="2.5" filter="url(#d1Shadow)" />
-                <text x="99" y="116" text-anchor="middle" fill="#fff" font-size="11">✈</text>
-                <text x="99" y="140" text-anchor="middle" fill="#1f1d1a" font-size="10.5" font-weight="700">仁川机场 T1/T2</text>
-                <text x="99" y="153" text-anchor="middle" fill="#5c564e" font-size="9.5">AREX 55 分钟直达</text>
-              </g>
-
-              <!-- 0. Fritz Coffee (Gongdeok, 1 stop) -->
-              <g class="d1-pin" data-phase="morning" data-stop="stop-fritz" tabindex="0" role="button" aria-pressed="false"
-                data-title="① 07:35 - 09:40｜Fritz Coffee 桃花总店（孔德站）"
-                data-meta="弘大存完箱坐 1 站地铁（3 分钟）即达；08:00 开门，复古韩屋吃现烤面包 + 拿铁 + 化妆回血">
-                <circle class="pin-halo" cx="99" cy="338" r="20" fill="none" stroke="#315675" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="99" cy="338" r="13" fill="#315675" stroke="#ffffff" stroke-width="2.5" filter="url(#d1Shadow)" />
-                <text x="99" y="342" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">1</text>
-                <text x="99" y="366" text-anchor="middle" fill="#1f1d1a" font-size="10.5" font-weight="700">Fritz 桃花总店</text>
-                <text x="99" y="379" text-anchor="middle" fill="#5c564e" font-size="9.5">孔德站 · 地铁 1 站</text>
-              </g>
-
-              <!-- 2. Daiso 7F -->
-              <g class="d1-pin" data-phase="south" data-stop="stop-daiso" tabindex="0" role="button" aria-pressed="false"
-                data-title="② 10:00 - 10:45｜Daiso 大创 7 层旗舰店（4 号口）"
-                data-meta="10:00 踩点开门扫美妆工具/袜子/暖宝宝；弘大 Olive Young 留到 Day 2 圣水 N 店">
-                <circle class="pin-halo" cx="498" cy="246" r="18" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="498" cy="246" r="11.5" fill="#c46246" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="498" y="250" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">2</text>
-                <rect x="515" y="234" width="84" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="557" y="249" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">Daiso 7F</text>
-              </g>
-
-              <!-- 3. NYUNYU -->
-              <g class="d1-pin" data-phase="south" data-stop="stop-nyunyu" tabindex="0" role="button" aria-pressed="false"
-                data-title="③ 10:55 - 11:35｜NYUNYU 弘大店（9 号口）"
-                data-meta="步行 6 分钟踩点 11:00 开门，平价耳饰/帽子/发夹/包包一站挑花眼">
-                <circle class="pin-halo" cx="366" cy="308" r="18" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="366" cy="308" r="11.5" fill="#c46246" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="366" y="312" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">3</text>
-                <rect x="272" y="294" width="78" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="311" y="309" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">NYUNYU</text>
-              </g>
-
-              <!-- 4. Blue Elephant -->
-              <g class="d1-pin" data-phase="south" data-stop="stop-blueelephant" tabindex="0" role="button" aria-pressed="false"
-                data-title="④ 11:40 - 12:00｜Blue Elephant 弘大旗舰店"
-                data-meta="从 NYUNYU 走 4 分钟，约 49,900 韩元高颜值墨镜平替，现场试戴超好买">
-                <circle class="pin-halo" cx="318" cy="356" r="18" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="318" cy="356" r="11.5" fill="#c46246" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="318" y="360" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">4</text>
-                <rect x="196" y="344" width="106" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="249" y="359" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">Blue Elephant</text>
-              </g>
-
-              <!-- 5. Gentle Monster -->
-              <g class="d1-pin" data-phase="south" data-stop="stop-gm" tabindex="0" role="button" aria-pressed="false"
-                data-title="⑤ 12:05 - 12:25｜Gentle Monster 弘大旗舰店"
-                data-meta="最西南端艺术展厅：只试戴拍照记型号，回免税店 App 叠加金卡买立省几百元">
-                <circle class="pin-halo" cx="286" cy="396" r="18" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="286" cy="396" r="11.5" fill="#c46246" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="286" y="400" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">5</text>
-                <rect x="200" y="412" width="118" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="259" y="427" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">Gentle Monster</text>
-              </g>
-
-              <!-- 6. Gukbogam Lunch -->
-              <g class="d1-pin is-selected" data-phase="south" data-stop="stop-gukbogam" tabindex="0" role="button" aria-pressed="true"
-                data-title="⑥ 12:30 - 13:35｜午饭：国宝鉴 弘大本店（국보감）"
-                data-meta="离 GM 步行仅 3-5 分钟！4 人必点土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭">
-                <circle class="pin-halo" cx="444" cy="374" r="20" fill="none" stroke="#ad5861" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="444" cy="374" r="13" fill="#ad5861" stroke="#ffffff" stroke-width="2.5" filter="url(#d1Shadow)" />
-                <text x="444" y="378" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">6</text>
-                <rect x="462" y="362" width="136" height="24" rx="12" fill="#1f1d1a" />
-                <text x="530" y="378" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">🍲 国宝鉴 · 午饭</text>
-              </g>
-
-              <!-- 7. Object (Optional) -->
-              <g class="d1-pin" data-phase="south" data-stop="stop-object" tabindex="0" role="button" aria-pressed="false"
-                data-title="⑦ 13:45 - 14:15｜Object 弘大总店（弹性备选）"
-                data-meta="往 7 号口方向顺路经过；4F Wappen DIY 刺绣贴 + 独立文创，视精力随机应变">
-                <circle class="pin-halo" cx="565" cy="282" r="18" fill="none" stroke="#9c6416" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="565" cy="282" r="11.5" fill="#9c6416" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="565" y="286" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">7</text>
-                <rect x="582" y="270" width="112" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="638" y="285" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">Object（弹性）</text>
-              </g>
-
-              <!-- 8. Hetras -->
-              <g class="d1-pin" data-phase="north" data-stop="stop-hetras" tabindex="0" role="button" aria-pressed="false"
-                data-title="⑧ 14:20 - 14:35｜Hetras 弘大/延南店（3 号口）"
-                data-meta="过阳花路到 3 号口即达，2026 新开集装箱风高颜值香氛与护手霜旗舰店">
-                <circle class="pin-halo" cx="456" cy="176" r="18" fill="none" stroke="#3f6651" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="456" cy="176" r="11.5" fill="#3f6651" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="456" y="180" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">8</text>
-                <rect x="474" y="164" width="96" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="522" y="179" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">Hetras 香氛</text>
-              </g>
-
-              <!-- 9. CARLYN -->
-              <g class="d1-pin" data-phase="north" data-stop="stop-carlyn" tabindex="0" role="button" aria-pressed="false"
-                data-title="⑨ 14:35 - 14:50｜CARLYN 延南新旗舰店（3 号口）"
-                data-meta="距离 Hetras 仅 2 分钟，2026 新搬来的云朵包旗舰店（注意 19:00 关门）">
-                <circle class="pin-halo" cx="414" cy="144" r="18" fill="none" stroke="#3f6651" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="414" cy="144" r="11.5" fill="#3f6651" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="414" y="148" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">9</text>
-                <rect x="432" y="131" width="114" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="489" y="146" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">CARLYN 云朵包</text>
-              </g>
-
-              <!-- 10. Jayeondo Salt Bread -->
-              <g class="d1-pin" data-phase="north" data-stop="stop-saltbread" tabindex="0" role="button" aria-pressed="false"
-                data-title="⑩ 14:50 - 15:00｜自然岛盐面包 延南店（3 号口）"
-                data-meta="一袋 4 个约 12,000 韩元，刚好一人一个现烤黄油盐面包带回民宿吃">
-                <circle class="pin-halo" cx="368" cy="116" r="18" fill="none" stroke="#3f6651" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="368" cy="116" r="11.5" fill="#3f6651" stroke="#ffffff" stroke-width="2.2" filter="url(#d1Shadow)" />
-                <text x="368" y="120" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">10</text>
-                <rect x="242" y="106" width="110" height="22" rx="11" fill="#ffffff" stroke="#d6cbb9" />
-                <text x="297" y="121" text-anchor="middle" fill="#1f1d1a" font-size="10" font-weight="700">自然岛盐面包</text>
-              </g>
-
-              <!-- Homestay -->
-              <g class="d1-pin" data-phase="north" data-stop="stop-checkin" tabindex="0" role="button" aria-pressed="false"
-                data-title="🏠 15:00 - 18:00｜取行李回延南洞民宿补觉"
-                data-meta="3 号口取 4 个箱子步行 8-11 分钟入住，洗澡午睡回血至 18:00 出发跨年">
-                <circle class="pin-halo" cx="268" cy="76" r="20" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="268" cy="76" r="13" fill="#c46246" stroke="#ffffff" stroke-width="2.5" filter="url(#d1Shadow)" />
-                <text x="268" y="80" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">宿</text>
-                <rect x="198" y="42" width="136" height="23" rx="11.5" fill="#1f1d1a" />
-                <text x="266" y="57.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">🏠 延南民宿（补觉）</text>
-              </g>
-
-              <!-- Optional: Oats Coffee -->
-              <g class="d1-pin" data-phase="north" data-stop="stop-oats" tabindex="0" role="button" aria-pressed="false"
-                data-title="☕ 机动咖啡｜Oats Coffee 延南店（三天随时去）"
-                data-meta="就在延南民宿附近，维也纳奶油拿铁与司康神店，不强绑 Day 1">
-                <circle class="pin-halo" cx="446" cy="56" r="17" fill="none" stroke="#9c6416" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="446" cy="56" r="10.5" fill="#9c6416" stroke="#ffffff" stroke-width="2" filter="url(#d1Shadow)" />
-                <text x="446" y="60" text-anchor="middle" fill="#fff" font-size="10">☕</text>
-                <rect x="462" y="44" width="132" height="22" rx="11" fill="#fcf3e3" stroke="#e4cfa5" />
-                <text x="528" y="59" text-anchor="middle" fill="#9c6416" font-size="10" font-weight="700">Oats Coffee（机动）</text>
-              </g>
-            </svg>
+            <div id="d1-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 1 弘大与延南洞真实可缩放街道路线地图"></div>
           </div>
 
           <!-- Phase Filter Pills -->
-          <div class="map-pill-bar" role="group" aria-label="按时段筛选路线高亮">
-            <button type="button" class="map-pill is-active" data-filter="all" aria-pressed="true">🗺️ 全部路线</button>
-            <button type="button" class="map-pill" data-filter="morning" aria-pressed="false">🌅 早间落地 &amp; 孔德咖啡</button>
+          <div class="map-pill-bar" role="group" aria-label="按时段缩放聚焦路线">
+            <button type="button" class="map-pill is-active" data-filter="all" aria-pressed="true">🗺️ 弘大 &amp; 延南全景</button>
+            <button type="button" class="map-pill" data-filter="morning" aria-pressed="false">🌅 含孔德 Fritz 早饭（①）</button>
             <button type="button" class="map-pill" data-filter="south" aria-pressed="false">🛍️ 弘大南区逛吃（②-⑦）</button>
-            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 3 号口三连 &amp; 回民宿（⑧-🏠）</button>
+            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 3 号口三连 &amp; 民宿（⑧-🏠）</button>
           </div>
 
           <!-- Live Selected Stop Inspector -->
           <div class="map-inspector" aria-live="polite">
             <div class="map-inspector-info">
               <div class="map-inspector-title" data-d1-title>⑥ 12:30 - 13:35｜午饭：国宝鉴 弘大本店（국보감）</div>
-              <p class="map-inspector-meta" data-d1-meta>离 GM 步行仅 3-5 分钟！4 人必点土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭（点击地图任意序号切换）</p>
+              <p class="map-inspector-meta" data-d1-meta>真实经纬度与街道折线已标注——可拖拽或点 +/- 放大看清弘大小巷，点任意编号气泡看插画缩略图与 Naver 导航。</p>
             </div>
             <a class="map-inspector-cta" href="#stop-gukbogam" data-d1-cta>跳到该店图文卡 ↓</a>
           </div>
+          <p class="map-tip-note">💡 韩国实操提示：Google Maps 在韩国境内<strong>不支持步行导航</strong>；在首尔现场走路找店请点弹窗或卡片里的「Naver ↗」。民宿点位仅示意延南洞片区。</p>
         </div>
 
         <!-- PHASE 1: EARLY ARRIVAL & BREAKFAST -->
@@ -446,6 +265,7 @@
               <div class="stop-foot">
                 <span>营业 08:00-22:00（周四）· 孔德站 8 号口步 4 分</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-fritz">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-fritz">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%94%84%EB%A6%B3%EC%B8%A0+%EB%8F%84%ED%99%94%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -488,6 +308,7 @@
               <div class="stop-foot">
                 <span>营业 10:00-22:00 · 양화로 182（4 号口）</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-daiso">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-daiso">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C+%ED%99%8D%EB%8C%802%ED%98%B8%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -519,6 +340,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-23:00 · 홍익로3길 8（可现场退税）</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-nyunyu">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-nyunyu">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%89%B4%EB%89%B4+%ED%99%8D%EB%8C%80%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -550,6 +372,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-22:00 · 잔다리로2길 22</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-blueelephant">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-be">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%B8%94%EB%A3%A8%EC%97%98%EB%A6%AC%ED%8E%80%ED%8A%B8+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -581,6 +404,7 @@
               <div class="stop-foot">
                 <span>营业 12:00-22:00 · 독막로7길 54</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-gm">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-gm">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%A0%A0%ED%8B%80%EB%AA%AC%EC%8A%A4%ED%84%B0+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -615,6 +439,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-01:00（周四）· 와우산로21길 21</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-gukbogam">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-gukbogam">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%B3%B4%EA%B0%90+%ED%99%8D%EB%8C%80%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -646,6 +471,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-21:00 · 와우산로35길 13</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-object">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-object">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8+%EC%84%9C%EA%B5%90%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -685,6 +511,7 @@
               <div class="stop-foot">
                 <span>营业 10:00-23:00 · 양화로 189（3 号口旁）</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-hetras">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-hetras">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%97%A4%ED%8A%B8%EB%9D%BC%EC%8A%A4+%ED%99%8D%EB%8C%80%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -716,6 +543,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-19:00 · 양화로23길 4-5</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-carlyn">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-carlyn">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%B9%BC%EB%A6%B0+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -747,6 +575,7 @@
               <div class="stop-foot">
                 <span>营业 09:00-22:00 · 양화로21길 33</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-saltbread">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-salt">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%9E%90%EC%97%B0%EB%8F%84%EC%86%8C%EA%B8%88%EB%B9%B5+%EC%97%B0%EB%82%A8" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>
@@ -788,6 +617,7 @@
               <div class="stop-foot">
                 <span>营业 11:00-21:00 · 성미산로29길 29-8</span>
                 <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-oats">📍 地图看位置</button>
                   <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-oats">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
                   <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%98%A4%EC%B8%A0%EC%BB%A4%ED%94%BC+%EC%97%B0%EB%82%A8%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
                 </div>

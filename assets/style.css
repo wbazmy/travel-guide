@@ -2096,3 +2096,203 @@ tbody tr:last-child td {
     padding: 0.875rem;
   }
 }
+
+/* ==========================================================================
+   Leaflet Real-Coordinate Interactive Map Editorial Theme
+   ========================================================================== */
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin-block-end: 0.75rem;
+}
+
+.tile-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.tile-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.26rem 0.65rem;
+  min-block-size: max(28px, var(--target-size));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tile-btn.is-active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.leaflet-canvas {
+  inline-size: 100%;
+  block-size: 430px;
+  background: #f4efe6;
+  z-index: 1;
+}
+
+.map-tip-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+/* Custom Numbered DivIcon Pins */
+.lf-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.lf-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(31, 29, 26, 0.28);
+  transition: transform 0.14s ease;
+}
+
+.lf-pin:hover {
+  transform: scale(1.12);
+}
+
+.lf-pin--wide {
+  inline-size: 40px;
+  block-size: 24px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+.lf-pin--terra { background: #c46246; }
+.lf-pin--sage { background: #3f6651; }
+.lf-pin--rose { background: #ad5861; }
+.lf-pin--cobalt { background: #315675; }
+.lf-pin--amber { background: #9c6416; }
+.lf-pin--ink { background: #1f1d1a; }
+.lf-pin--metro { background: #2d8a56; }
+
+/* Editorial Magazine Leaflet Popup */
+.lf-editorial-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgba(31, 29, 26, 0.18);
+  border: 1px solid var(--border);
+}
+
+.lf-editorial-popup .leaflet-popup-content {
+  margin: 0;
+  inline-size: 245px !important;
+}
+
+.lf-editorial-popup .leaflet-popup-tip {
+  background: #ffffff;
+}
+
+.lf-editorial-popup a.leaflet-popup-close-button {
+  color: #ffffff;
+  background: rgba(31, 29, 26, 0.56);
+  border-radius: 50%;
+  inline-size: 24px;
+  block-size: 24px;
+  line-height: 22px;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  padding: 0;
+  text-align: center;
+}
+
+.lf-pop-img {
+  aspect-ratio: 16 / 9;
+  background: #232836;
+  overflow: hidden;
+}
+
+.lf-pop-img img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.lf-pop-body {
+  padding: 0.7rem 0.85rem 0.8rem;
+  font-family: var(--font-sans);
+}
+
+.lf-pop-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  margin-block-end: 0.15rem;
+}
+
+.lf-pop-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-block-end: 0.25rem;
+}
+
+.lf-pop-desc {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.lf-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lf-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--ink) !important;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.lf-pop-btn--primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #ffffff !important;
+}
+
+@media (max-width: 45em) {
+  .leaflet-canvas {
+    block-size: 360px;
+  }
+}

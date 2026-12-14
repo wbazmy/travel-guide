@@ -8,9 +8,12 @@
   <meta name="description" content="2026-12-31 首尔跨年 6 大方案全景对比：蚕室乐天世界塔 28,000 发烟花、DDP 灯光派对、明洞广场大屏、普信阁敲钟、汉江游船与延南洞本地跨年，附延南民宿出发专属地铁/打车路线图。" />
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/style.css?v=5" />
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=7" />
   <link rel="expect" href="#hero" blocking="render" />
-  <script defer src="./assets/app.js?v=3"></script>
+  <script defer src="./assets/vendor/leaflet.js"></script>
+  <script defer src="./assets/app.js?v=4"></script>
+  <script defer src="./assets/maps.js?v=1"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -78,193 +81,44 @@
       </div>
       <p class="section-sub">点击地图上的点位或下方方案按钮，高亮查看从我们民宿到各跨年点的真实相对方位、2 号线路径与预估单程耗时。</p>
 
-      <div class="nye-map-card" data-nye-map>
-        <div class="nye-map-legend" aria-label="地图图例">
-          <span class="legend-item"><span class="legend-swatch" style="background:#c46246;"></span>起点：延南洞民宿（弘大 3 号口）</span>
-          <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>地铁 2 号线直达（零换乘）</span>
-          <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>打车 / 换乘路线</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#d9e8f2;border:1px solid #9dc1d9;"></span>汉江 &amp; 石村湖</span>
+      <div class="nye-map-card" data-nye-leaflet>
+        <div class="map-toolbar">
+          <div class="nye-map-legend" style="margin-block-end:0;" aria-label="地图图例">
+            <span class="legend-item"><span class="legend-swatch" style="background:#1f1d1a;"></span>起点：延南洞民宿片区</span>
+            <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>地铁 2 号线直达</span>
+            <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>过桥打车 / 步行</span>
+          </div>
+          <div class="tile-switcher" role="group" aria-label="切换地图底图风格">
+            <button type="button" class="tile-btn is-active" data-tile-style="hot" aria-pressed="true">暖调街区</button>
+            <button type="button" class="tile-btn" data-tile-style="arcgis" aria-pressed="false">英韩双语</button>
+            <button type="button" class="tile-btn" data-tile-style="carto" aria-pressed="false">海外极简</button>
+          </div>
         </div>
 
         <div class="nye-map-stage">
-          <svg class="nye-map-svg" viewBox="0 0 820 440" role="img" aria-label="从延南洞民宿出发前往首尔 6 个跨年地标的全景方位示意图">
-            <defs>
-              <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#cfe2ef" />
-                <stop offset="50%" stop-color="#d9eaf5" />
-                <stop offset="100%" stop-color="#c6dceb" />
-              </linearGradient>
-              <filter id="pinGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f1d1a" flood-opacity="0.16" />
-              </filter>
-            </defs>
-
-            <!-- Soft subtle coordinate grid -->
-            <rect width="820" height="440" fill="#f6f1e8" />
-            <g stroke="#e9e1d4" stroke-width="1">
-              <line x1="0" y1="110" x2="820" y2="110" />
-              <line x1="0" y1="220" x2="820" y2="220" />
-              <line x1="0" y1="330" x2="820" y2="330" />
-              <line x1="205" y1="0" x2="205" y2="440" />
-              <line x1="410" y1="0" x2="410" y2="440" />
-              <line x1="615" y1="0" x2="615" y2="440" />
-            </g>
-
-            <!-- District Watermarks -->
-            <g fill="#bdb3a4" font-size="12" font-weight="600" letter-spacing="1.5">
-              <text x="48" y="64">麻浦区 · 弘大 / 延南</text>
-              <text x="335" y="54">钟路 / 中区 · 首尔市中心</text>
-              <text x="580" y="92">城东 / 圣水方向</text>
-              <text x="646" y="406">松坡区 · 蚕室</text>
-              <text x="345" y="395">江南方向</text>
-            </g>
-
-            <!-- Han River -->
-            <path d="M -10 245 C 85 255, 130 295, 225 305 C 315 314, 375 302, 465 276 C 545 253, 620 264, 705 248 C 755 238, 790 218, 835 206 L 835 262 C 788 272, 745 292, 690 302 C 612 315, 540 302, 468 326 C 378 355, 305 362, 212 350 C 122 338, 70 298, -10 290 Z" fill="url(#riverGrad)" />
-            <text x="470" y="303" fill="#6d92ad" font-size="12" font-weight="700" letter-spacing="4">汉 江 · HAN RIVER</text>
-
-            <!-- Yeouido Island inside Han River -->
-            <ellipse cx="218" cy="318" rx="54" ry="20" fill="#efe8dc" stroke="#b9d0df" stroke-width="1.5" />
-            <text x="197" y="322" fill="#6b6359" font-size="11" font-weight="600">汝矣岛</text>
-
-            <!-- East Seokchon Lake -->
-            <ellipse cx="700" cy="346" rx="28" ry="11" fill="#c9e0ef" stroke="#9ec0d8" stroke-width="1.2" />
-            <text x="676" y="370" fill="#6d92ad" font-size="10.5" font-weight="600">东石村湖</text>
-
-            <!-- Base Metro Line 2 Loop Reference (subtle) -->
-            <path d="M 155 150 C 225 142, 305 148, 385 154 C 442 158, 488 158, 535 162 C 612 170, 668 220, 700 315 C 630 356, 485 372, 330 355 C 215 342, 130 250, 155 150" fill="none" stroke="#a8cbb4" stroke-width="3" stroke-dasharray="5 5" />
-
-            <!-- Highlightable Route Paths (data-plan) -->
-            <!-- 1. Lotte (Line 2 Inner Circle: 20 stops, ~40m) -->
-            <path class="map-route is-active" data-plan="lotte" d="M 118 118 L 155 150 C 235 142, 315 148, 385 154 C 445 158, 490 158, 535 162 C 612 170, 668 220, 700 315" stroke="#2d8a56" stroke-width="5" />
-
-            <!-- 2. DDP (Line 2: 9 stops, ~20m) -->
-            <path class="map-route" data-plan="ddp" d="M 118 118 L 155 150 C 235 142, 315 148, 385 154 C 445 158, 490 158, 535 162" stroke="#2d8a56" stroke-width="5" />
-
-            <!-- 3. Myeongdong (Line 2: 6 stops, ~14m + walk) -->
-            <path class="map-route" data-plan="myeongdong" d="M 118 118 L 155 150 C 235 142, 315 148, 385 154 L 388 198" stroke="#2d8a56" stroke-width="5" />
-
-            <!-- 4. Bosingak (Line 2: 6 stops, ~14m + walk north) -->
-            <path class="map-route" data-plan="bosingak" d="M 118 118 L 155 150 C 235 142, 315 148, 385 154 L 404 114" stroke="#2d8a56" stroke-width="5" />
-
-            <!-- 5. Han River Cruise (Taxi 15-18m south across bridge) -->
-            <path class="map-route" data-plan="hanriver" d="M 118 118 C 145 178, 178 242, 224 298" stroke="#315675" stroke-width="4.5" stroke-dasharray="8 5" />
-
-            <!-- 6. Yeonnam/Hongdae (Walk 5-12m) -->
-            <path class="map-route" data-plan="yeonnam" d="M 118 118 C 138 122, 146 138, 152 152 C 138 168, 114 166, 108 148" stroke="#c46246" stroke-width="4.5" stroke-dasharray="6 4" />
-
-            <!-- Key intermediate stations along Line 2 -->
-            <g fill="#ffffff" stroke="#2d8a56" stroke-width="2">
-              <circle cx="155" cy="150" r="5.5" />
-              <circle cx="385" cy="154" r="5" />
-              <circle cx="635" cy="212" r="4.5" />
-            </g>
-            <g fill="#4c6b58" font-size="10.5" font-weight="600">
-              <text x="163" y="168">弘大入口站 (2号线)</text>
-              <text x="342" y="144">乙支路入口 (6站)</text>
-              <text x="580" y="218">圣水方向</text>
-            </g>
-
-            <!-- Origin: Yeonnam Homestay -->
-            <g filter="url(#pinGlow)">
-              <circle cx="118" cy="118" r="14" fill="#c46246" stroke="#ffffff" stroke-width="3" />
-              <text x="118" y="122" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">宿</text>
-              <rect x="40" y="79" width="156" height="25" rx="12.5" fill="#1f1d1a" />
-              <text x="118" y="95.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🏠 延南洞民宿（起点）</text>
-            </g>
-
-            <!-- Pin 1: Lotte World Tower -->
-            <g class="map-pin is-active" data-plan="lotte" tabindex="0" role="button" aria-label="方案 1：蚕室乐天世界塔跨年烟花" aria-pressed="true">
-              <circle class="pin-ring" cx="700" cy="315" r="20" fill="none" stroke="#c46246" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="700" cy="315" r="12" fill="#c46246" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="700" y="319" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">1</text>
-              <rect class="pin-label-bg" x="628" y="272" width="144" height="26" rx="13" />
-              <text class="pin-label-text" x="700" y="289" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">蚕室 · 乐天塔 28000发</text>
-            </g>
-
-            <!-- Pin 2: DDP -->
-            <g class="map-pin" data-plan="ddp" tabindex="0" role="button" aria-label="方案 2：东大门 DDP 灯光秀与 DJ 派对" aria-pressed="false">
-              <circle class="pin-ring" cx="535" cy="162" r="19" fill="none" stroke="#2d8a56" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="535" cy="162" r="12" fill="#2d8a56" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="535" y="166" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">2</text>
-              <rect class="pin-label-bg" x="476" y="119" width="128" height="26" rx="13" />
-              <text class="pin-label-text" x="540" y="136" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">东大门 DDP 派对</text>
-            </g>
-
-            <!-- Pin 3: Myeongdong Square -->
-            <g class="map-pin" data-plan="myeongdong" tabindex="0" role="button" aria-label="方案 3：明洞广场新世界大屏倒数" aria-pressed="false">
-              <circle class="pin-ring" cx="388" cy="198" r="19" fill="none" stroke="#ad5861" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="388" cy="198" r="12" fill="#ad5861" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="388" y="202" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">3</text>
-              <rect class="pin-label-bg" x="322" y="216" width="132" height="26" rx="13" />
-              <text class="pin-label-text" x="388" y="233" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">明洞 · 新世界大屏</text>
-            </g>
-
-            <!-- Pin 4: Bosingak -->
-            <g class="map-pin" data-plan="bosingak" tabindex="0" role="button" aria-label="方案 4：钟路普信阁除夕敲钟" aria-pressed="false">
-              <circle class="pin-ring" cx="404" cy="114" r="19" fill="none" stroke="#9c6416" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="404" cy="114" r="12" fill="#9c6416" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="404" y="118" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">4</text>
-              <rect class="pin-label-bg" x="342" y="72" width="124" height="26" rx="13" />
-              <text class="pin-label-text" x="404" y="89" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">钟路 · 普信阁敲钟</text>
-            </g>
-
-            <!-- Pin 5: Han River Cruise -->
-            <g class="map-pin" data-plan="hanriver" tabindex="0" role="button" aria-label="方案 5：汝矣岛汉江跨年游船" aria-pressed="false">
-              <circle class="pin-ring" cx="224" cy="298" r="19" fill="none" stroke="#315675" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="224" cy="298" r="12" fill="#315675" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="224" y="302" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">5</text>
-              <rect class="pin-label-bg" x="150" y="346" width="148" height="26" rx="13" />
-              <text class="pin-label-text" x="224" y="363" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">汝矣岛 · 汉江游船</text>
-            </g>
-
-            <!-- Pin 6: Yeonnam / Hongdae -->
-            <g class="map-pin" data-plan="yeonnam" tabindex="0" role="button" aria-label="方案 6：弘大与延南洞本地躺平跨年" aria-pressed="false">
-              <circle class="pin-ring" cx="108" cy="148" r="18" fill="none" stroke="#3f6651" stroke-width="2.5" stroke-dasharray="4 3" />
-              <circle cx="108" cy="148" r="11" fill="#3f6651" stroke="#ffffff" stroke-width="2.5" filter="url(#pinGlow)" />
-              <text x="108" y="152" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">6</text>
-              <rect class="pin-label-bg" x="24" y="170" width="132" height="26" rx="13" />
-              <text class="pin-label-text" x="90" y="187" text-anchor="middle" fill="#1f1d1a" font-size="11" font-weight="700">弘大 / 延南本地</text>
-            </g>
-          </svg>
+          <div id="nye-leaflet-map" class="leaflet-canvas" role="region" aria-label="首尔跨年 6 大地标与地铁 2 号线真实可缩放交互地图"></div>
         </div>
 
         <!-- Touch-Friendly Map Selector Pills -->
-        <div class="map-pill-bar" role="group" aria-label="切换查看跨年方案路线">
-          <button type="button" class="map-pill is-active" data-plan="lotte"
-            data-title="① 蚕室 · 乐天世界塔跨年烟花（年度首选）"
-            data-meta="2 号线直达 20 站（约 40-43 分钟），含步行单程约 55-60 分钟 · 10 周年历代最大 28,000 发烟花 + 圣诞集市"
-            aria-pressed="true">① 蚕室乐天烟花</button>
-          <button type="button" class="map-pill" data-plan="ddp"
-            data-title="② 东大门 · DDP 灯光秀 + 烟花 + DJ 派对"
-            data-meta="2 号线直达 9 站（约 20-22 分钟），含步行单程约 32-36 分钟 · 曲面外墙裸眼投影 + 午夜烟花 + 电音派对"
-            aria-pressed="false">② DDP 灯光派对</button>
-          <button type="button" class="map-pill" data-plan="myeongdong"
-            data-title="③ 明洞广场 · 新世界百货大屏倒数"
-            data-meta="2 号线直达乙支路入口 6 站（约 13-15 分钟），含步行单程约 30-35 分钟 · 韩国版时代广场大屏 + 首尔广场滑冰"
-            aria-pressed="false">③ 明洞新世界大屏</button>
-          <button type="button" class="map-pill" data-plan="bosingak"
-            data-title="④ 钟路 · 普信阁除夕敲钟"
-            data-meta="2 号线直达乙支路入口 6 站 + 步行 9 分钟，单程约 33-38 分钟 · 零点 33 响传统敲钟（注意 1 号线钟阁站甩站）"
-            aria-pressed="false">④ 普信阁敲钟</button>
-          <button type="button" class="map-pill" data-plan="hanriver"
-            data-title="⑤ 汝矣岛 · 汉江跨年游船"
-            data-meta="4 人延南拼车直达码头约 15-18 分钟（约 1 万韩元/车），地铁换乘约 35 分钟 · 温暖船舱赏夜景，需提前抢票"
-            aria-pressed="false">⑤ 汉江游船</button>
-          <button type="button" class="map-pill" data-plan="yeonnam"
-            data-title="⑥ 弘大 / 延南洞 · 本地躺平跨年"
-            data-meta="纯步行 5-12 分钟，零地铁换乘 · 吃烤肉/小酒馆 + 弘大街头倒数，红眼航班最护体力"
-            aria-pressed="false">⑥ 弘大延南躺平</button>
+        <div class="map-pill-bar" role="group" aria-label="切换缩放查看跨年方案路线">
+          <button type="button" class="map-pill" data-plan="all" aria-pressed="false">🗺️ 全城总览</button>
+          <button type="button" class="map-pill is-active" data-plan="lotte" aria-pressed="true">① 蚕室乐天烟花</button>
+          <button type="button" class="map-pill" data-plan="ddp" aria-pressed="false">② DDP 灯光派对</button>
+          <button type="button" class="map-pill" data-plan="myeongdong" aria-pressed="false">③ 明洞新世界大屏</button>
+          <button type="button" class="map-pill" data-plan="bosingak" aria-pressed="false">④ 普信阁敲钟</button>
+          <button type="button" class="map-pill" data-plan="hanriver" aria-pressed="false">⑤ 汉江游船</button>
+          <button type="button" class="map-pill" data-plan="yeonnam" aria-pressed="false">⑥ 弘大延南躺平</button>
         </div>
 
         <!-- Live Route Inspector Bar -->
         <div class="map-inspector" aria-live="polite">
           <div class="map-inspector-info">
-            <div class="map-inspector-title" data-inspector-title>① 蚕室 · 乐天世界塔跨年烟花（年度首选）</div>
-            <p class="map-inspector-meta" data-inspector-meta>2 号线直达 20 站（约 40-43 分钟），含步行单程约 55-60 分钟 · 10 周年历代最大 28,000 发烟花 + 圣诞集市</p>
+            <div class="map-inspector-title" data-inspector-title>蚕室 · 乐天世界塔跨年烟花（① 年度首选 · 2 号线直达 20 站）</div>
+            <p class="map-inspector-meta" data-inspector-meta>10 周年历代最大 28,000 发烟花 + 激光秀 + 圣诞集市；含步行单程约 55-60 分钟。</p>
           </div>
           <a class="map-inspector-cta" href="#plan-lotte" data-inspector-cta>看路线与图文详情 ↓</a>
         </div>
+        <p class="map-tip-note">💡 点击上方按钮或地图编号气泡即可平滑缩放至对应地标并打开图文弹窗；在首尔现场导航优先点「Naver 导航 ↗」。</p>
       </div>
     </section>
 
