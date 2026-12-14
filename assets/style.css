@@ -394,7 +394,7 @@ li {
   box-shadow: var(--shadow-sm);
 }
 
-.card + .card {
+:not(.grid-2, .grid-3, .grid-4) > .card + .card {
   margin-block-start: 0.875rem;
 }
 
@@ -621,7 +621,7 @@ li {
   box-shadow: var(--shadow-sm);
 }
 
-.phrase-card + .phrase-card {
+:not(.grid-2, .grid-3, .grid-4) > .phrase-card + .phrase-card {
   margin-block-start: 0.75rem;
 }
 
