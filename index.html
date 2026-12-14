@@ -2,20 +2,22 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="text-scale" content="scale" />
   <title>首尔跨年 4 天 3 晚旅行攻略 · 2026/2027</title>
   <meta name="description" content="4 人同行首尔跨年 4 天 3 晚全攻略：总路线框架、购物退税独立指南与 PPEUM 江南国际店皮肤科攻略。" />
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="expect" href="#hero" blocking="render" />
 </head>
 <body>
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>首尔跨年攻略 <span class="brand-text-sub" style="font-weight:400;color:var(--ink-muted);">· 2026/27</span></span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a class="nav-link active" href="./index.html">总攻略</a>
+        <a class="nav-link" href="./index.html" aria-current="page">总攻略</a>
         <a class="nav-link" href="./tax-refund.html">购物退税</a>
         <a class="nav-link" href="./beauty.html">皮肤科</a>
       </nav>
@@ -24,9 +26,15 @@
 
   <main class="container">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="hero-media">
-        <img src="./assets/images/home-hero.jpg" alt="首尔冬日跨年旅行攻略封面插画" />
+        <img
+          src="./assets/images/home-hero.jpg"
+          alt="首尔冬日跨年旅行攻略封面插画"
+          width="1400"
+          height="787"
+          fetchpriority="high"
+        />
       </div>
       <div class="hero-body">
         <span class="eyebrow">SEOUL NEW YEAR TRIP · 4 DAYS 3 NIGHTS</span>
@@ -51,19 +59,31 @@
       <div class="grid-2">
         <a class="portal-card" href="./tax-refund.html">
           <div class="portal-thumb">
-            <img src="./assets/images/tax-hero.jpg" alt="韩国购物退税攻略封面" />
+            <img
+              src="./assets/images/tax-hero.jpg"
+              alt="韩国购物退税攻略封面"
+              width="1400"
+              height="787"
+              loading="lazy"
+            />
           </div>
           <div class="portal-body">
             <span class="badge best" style="width:fit-content;">已上线 · 随身速查</span>
             <h3>韩国购物退税全攻略</h3>
-            <p>5 种退税方式划算度排序、2026 最新额度与拼单规则、仁川机场 4 步流程图、T1/T2 登机口坐标与结账暗号卡。</p>
+            <p>30 秒看懂退税原理、4 条核心原则、不同商品退税方式速查表、仁川机场 4 步流程图与结账暗号卡。</p>
             <span class="portal-cta">进入退税攻略 →</span>
           </div>
         </a>
 
         <a class="portal-card" href="./beauty.html">
           <div class="portal-thumb">
-            <img src="./assets/images/beauty-hero.jpg" alt="首尔皮肤科美容攻略封面" />
+            <img
+              src="./assets/images/beauty-hero.jpg"
+              alt="首尔皮肤科美容攻略封面"
+              width="1400"
+              height="787"
+              loading="lazy"
+            />
           </div>
           <div class="portal-body">
             <span class="badge rose" style="width:fit-content;">已锁单 · 1/3 10:30</span>
@@ -106,7 +126,7 @@
         </div>
       </div>
 
-      <div class="callout" style="margin-top:16px;">
+      <div class="callout" style="margin-block-start:1rem;">
         <div class="callout-title">🗺️ 主页面下一阶段预告</div>
         接下来将把 4 天详细时间安排、交通换乘、高赞实测餐厅/避雷清单与交互式区域路线图完整合入本主页。
       </div>

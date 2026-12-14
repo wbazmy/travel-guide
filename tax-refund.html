@@ -2,21 +2,24 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="text-scale" content="scale" />
   <title>韩国购物退税攻略 · 首尔跨年 4 日游</title>
   <meta name="description" content="30 秒看懂 2026 韩国购物退税：退税原理、4 条核心原则、不同商品退税方式速查表与仁川机场全链路操作流程。" />
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="expect" href="#hero" blocking="render" />
+  <script defer src="./assets/app.js"></script>
 </head>
 <body>
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>首尔跨年攻略 <span class="brand-text-sub" style="font-weight:400;color:var(--ink-muted);">· 2026/27</span></span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-link" href="./index.html">总攻略</a>
-        <a class="nav-link active" href="./tax-refund.html">购物退税</a>
+        <a class="nav-link" href="./tax-refund.html" aria-current="page">购物退税</a>
         <a class="nav-link" href="./beauty.html">皮肤科</a>
       </nav>
     </div>
@@ -24,9 +27,15 @@
 
   <main class="container">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="hero-media">
-        <img src="./assets/images/tax-hero.jpg" alt="首尔购物与退税攻略插画" />
+        <img
+          src="./assets/images/tax-hero.jpg"
+          alt="首尔购物与退税攻略插画"
+          width="1400"
+          height="787"
+          fetchpriority="high"
+        />
       </div>
       <div class="hero-body">
         <span class="eyebrow">TAX REFUND GUIDE · 2026 极简版</span>
@@ -57,23 +66,23 @@
         <span class="section-num">01</span>
         <h2>整体原理（一句话搞明白）</h2>
       </div>
-      <div class="callout sage" style="margin-top:0;">
+      <div class="callout sage" style="margin-block-start:0;">
         <strong>核心逻辑：</strong>韩国普通零售商品标价已含 <strong>10% 消费税（VAT）</strong>；外国游客买满门槛并带出境，可退回其中约 <strong>6%-8%</strong>（差额为退税机构服务费）。买之前只要先分清下面 3 类场所：
       </div>
 
       <div class="grid-3">
         <div class="rule-card">
-          <span class="badge best" style="margin-bottom:8px;">Tax Free · 需退税</span>
+          <span class="badge best" style="margin-block-end:0.5rem;">Tax Free · 需退税</span>
           <h3>市区零售店 / 百货</h3>
           <p>标价含 10% 税。满 1.5 万韩元即可走<strong>店内直接减税</strong>或<strong>拿退税单去机场退</strong>。</p>
         </div>
         <div class="rule-card">
-          <span class="badge good" style="margin-bottom:8px;">Duty Free · 本就免税</span>
+          <span class="badge good" style="margin-block-end:0.5rem;">Duty Free · 本就免税</span>
           <h3>免税店（线下 / App）</h3>
           <p>乐天、新罗、新世界免税店售价<strong>本身已去税</strong>，无需也不重复办退税。</p>
         </div>
         <div class="rule-card">
-          <span class="badge neutral" style="margin-bottom:8px;">不可退税</span>
+          <span class="badge neutral" style="margin-block-end:0.5rem;">不可退税</span>
           <h3>餐饮 / 交通 / 皮肤科</h3>
           <p>吃喝、地铁打车不可退；<strong>2026 年起医美皮肤科也已取消退税</strong>。</p>
         </div>
@@ -124,38 +133,51 @@
         <h2>买不同东西怎么退？（场景速查表）</h2>
       </div>
 
-      <div class="table-wrap">
-        <table>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tax-items-caption">
+        <table style="--label-2:'推荐退税方式';--label-3:'实操要点';">
+          <caption id="tax-items-caption" class="sr-only">不同购物场景的韩国退税方式与实操要点</caption>
           <thead>
             <tr>
-              <th>购买品类 / 场景</th>
-              <th>推荐退税方式</th>
-              <th>实操要点</th>
+              <th scope="col">购买品类 / 场景</th>
+              <th scope="col">推荐退税方式</th>
+              <th scope="col">实操要点</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>美妆 / 潮牌 / 饰品大店</strong><br /><span style="font-size:12.5px;color:var(--ink-muted);">Olive Young、Musinsa、NYUNYU 等</span></td>
+              <th scope="row">
+                美妆 / 潮牌 / 饰品大店<br />
+                <span style="font-size:0.78rem;font-weight:400;color:var(--ink-muted);">Olive Young、Musinsa、NYUNYU 等</span>
+              </th>
               <td><span class="badge best">店内即刻退税</span></td>
               <td>结账递护照直接减税（限单笔 ≤ 100 万、旅程累计 ≤ 500 万），<strong>当场结束，机场不管</strong>。</td>
             </tr>
             <tr>
-              <td><strong>百货 / 圣水·汉南洞小店 / 奢侈品</strong><br /><span style="font-size:12.5px;color:var(--ink-muted);">无即刻退税，或单笔超 100 万</span></td>
+              <th scope="row">
+                百货 / 圣水·汉南洞小店 / 奢侈品<br />
+                <span style="font-size:0.78rem;font-weight:400;color:var(--ink-muted);">无即刻退税，或单笔超 100 万</span>
+              </th>
               <td><span class="badge good">拿单 → 机场退</span></td>
               <td>收好条码退税单；单笔超 100 万商品<strong>别拆封、放箱顶</strong>备海关验货；安检后优先领韩元现金。</td>
             </tr>
             <tr>
-              <td><strong>国际大牌护肤 / 彩妆 / 香水</strong><br /><span style="font-size:12.5px;color:var(--ink-muted);">兰蔻、赫莲娜、香水等</span></td>
+              <th scope="row">
+                国际大牌护肤 / 彩妆 / 香水<br />
+                <span style="font-size:0.78rem;font-weight:400;color:var(--ink-muted);">兰蔻、赫莲娜、香水等</span>
+              </th>
               <td><span class="badge rose">免税店 App 提前买</span></td>
               <td>乐天 / 新罗 / 新世界网上免税店下单，<strong>免税价 + 折扣</strong>，1/3 过安检后机场提货，不占箱重。</td>
             </tr>
             <tr>
-              <td><strong>大型超市伴手礼</strong><br /><span style="font-size:12.5px;color:var(--ink-muted);">如乐天超市零食礼盒</span></td>
+              <th scope="row">
+                大型超市伴手礼<br />
+                <span style="font-size:0.78rem;font-weight:400;color:var(--ink-muted);">如乐天超市零食礼盒</span>
+              </th>
               <td><span class="badge best">即刻退 / 拿退税单</span></td>
               <td>满 1.5 万找带 <code>Tax Free</code> 标识的收银台或服务台办理。</td>
             </tr>
             <tr>
-              <td><strong>皮肤科 / 餐饮 / 便利店零买</strong></td>
+              <th scope="row">皮肤科 / 餐饮 / 便利店零买</th>
               <td><span class="badge neutral">无退税</span></td>
               <td>2026 起医美已取消退税；餐厅咖啡及未满 1.5 万零买不退。</td>
             </tr>
@@ -172,8 +194,8 @@
       </div>
 
       <!-- Unified End-to-End SVG Diagram -->
-      <div class="diagram-box" aria-label="从店内结账到仁川机场退税全流程图">
-        <svg viewBox="0 0 800 228" style="width:100%;min-width:620px;height:auto;display:block;" role="img">
+      <div class="diagram-box" tabindex="0" role="region" aria-label="从店内结账到仁川机场退税全流程图">
+        <svg viewBox="0 0 800 228" style="width:100%;min-width:620px;height:auto;display:block;" role="img" aria-label="店内结账分流与仁川机场四步退税流程">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8aa96" />
@@ -189,7 +211,7 @@
 
           <!-- Branch A: Instant -->
           <rect x="278" y="10" width="240" height="62" rx="12" fill="#e8f1ec" stroke="#b9d6c5" stroke-width="1.5" />
-          <text x="292" y="34" font-size="12" font-weight="700" fill="#4c735e">A. 支持即刻退税</text>
+          <text x="292" y="34" font-size="12" font-weight="700" fill="#3f6651">A. 支持即刻退税</text>
           <text x="292" y="56" font-size="13" font-weight="700" fill="#1f1d1a">当场减税付款 → 结束 ✓</text>
 
           <!-- Branch B: Slip -> Airport -->
@@ -197,7 +219,7 @@
           <text x="554" y="34" font-size="12" font-weight="700" fill="#c46246">B. 不支持即刻退税</text>
           <text x="554" y="56" font-size="13" font-weight="700" fill="#1f1d1a">收好条码退税单 → 走下方 4 步</text>
 
-          <text x="529" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a8277">或</text>
+          <text x="529" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#766f65">或</text>
           <path d="M 666 72 L 666 90 L 96 90 L 96 104" fill="none" stroke="#c46246" stroke-width="1.8" marker-end="url(#arr)" />
 
           <!-- Bottom Row: Incheon Airport 4 Steps -->
@@ -218,41 +240,46 @@
           <line x1="390" y1="163" x2="412" y2="163" stroke="#b8aa96" stroke-width="2" marker-end="url(#arr)" />
 
           <rect x="416" y="108" width="176" height="110" rx="12" fill="#e8f1ec" stroke="#b9d6c5" stroke-width="1.5" />
-          <text x="430" y="131" font-size="11.5" font-weight="700" fill="#4c735e">机场 3 · 安检内 3F</text>
+          <text x="430" y="131" font-size="11.5" font-weight="700" fill="#3f6651">机场 3 · 安检内 3F</text>
           <text x="430" y="154" font-size="15" font-weight="700" fill="#1f1d1a">刷护照领钱</text>
           <text x="430" y="176" font-size="11.5" fill="#5c564e">T1: 28口 · T2: 249-253口</text>
-          <text x="430" y="198" font-size="11.5" font-weight="600" fill="#4c735e">大额韩元现金 · 小额支付宝</text>
+          <text x="430" y="198" font-size="11.5" font-weight="600" fill="#3f6651">大额韩元现金 · 小额支付宝</text>
 
           <line x1="594" y1="163" x2="616" y2="163" stroke="#b8aa96" stroke-width="2" marker-end="url(#arr)" />
 
           <rect x="620" y="108" width="172" height="110" rx="12" fill="#eaf1f7" stroke="#c0d5e6" stroke-width="1.5" />
-          <text x="634" y="131" font-size="11.5" font-weight="700" fill="#355c7d">机场 4 · 登机前</text>
+          <text x="634" y="131" font-size="11.5" font-weight="700" fill="#315675">机场 4 · 登机前</text>
           <text x="634" y="154" font-size="15" font-weight="700" fill="#1f1d1a">免税店提货</text>
           <text x="634" y="176" font-size="11.5" fill="#5c564e">取 App 线上订单</text>
-          <text x="634" y="198" font-size="11.5" font-weight="600" fill="#355c7d">20:45 航班从容登机</text>
+          <text x="634" y="198" font-size="11.5" font-weight="600" fill="#315675">20:45 航班从容登机</text>
         </svg>
         <p class="diagram-caption">1/3 返程建议 17:30-17:45 抵达仁川机场（留足 3 小时走完 4 步完全不慌）</p>
       </div>
 
       <!-- Compact Action Cards (Phrase + Airport Coordinates) -->
-      <div class="grid-2" style="margin-bottom:14px;">
+      <div class="grid-2" style="margin-block-end:0.875rem;">
         <div class="phrase-card">
           <div class="phrase-header">
             <span class="badge best">结账出示</span>
-            <button class="copy-btn" data-copy="Tax free, please. 택스프리 해주세요.">复制</button>
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" command="--copy" commandfor="copy-tax-phrase">复制退税用语</button>
+              <span class="copy-status" role="status"></span>
+            </span>
           </div>
-          <div class="phrase-big" style="font-size:20px;">Tax free, please.</div>
-          <div class="kr-box" style="margin-bottom:0;">
-            <p class="kr-text" style="font-size:14.5px;">택스프리 해주세요.</p>
-            <p class="en-text">问能否即刻退：즉시환급 되나요?</p>
+          <div id="copy-tax-phrase">
+            <div class="phrase-big" style="font-size:1.25rem;">Tax free, please.</div>
+            <div class="kr-box" style="margin-block-end:0;">
+              <p class="kr-text" style="font-size:0.92rem;">택스프리 해주세요. / 즉시환급 되나요?</p>
+            </div>
           </div>
+          <p class="en-text" style="margin-block-start:0.5rem;">前半句“请办退税”，后半句“支持店内即刻退税吗？”</p>
         </div>
 
         <div class="phrase-card">
           <div class="phrase-header">
             <span class="badge good">仁川机场坐标速查</span>
           </div>
-          <ul class="clean-list" style="margin-top:0;font-size:13.8px;">
+          <ul class="clean-list" style="margin-block-start:0;font-size:0.86rem;">
             <li><strong>安检外扫码机</strong>：T1 在 <strong>B/D/E/J/L</strong> 柜台旁；T2 在 <strong>D/F/G</strong> 柜台旁（有中文界面）。</li>
             <li><strong>🔴 红叉怎么处理</strong>：推箱带<strong>未拆封实物 + 护照 + 单据</strong>去旁边海关柜台盖章，再托运。</li>
             <li><strong>安检内领钱口</strong>：T1 <strong>28 号口</strong> / T2 <strong>249·250·253 号口</strong>，刷护照几十秒到账。</li>
@@ -262,23 +289,31 @@
 
       <!-- 4-Item Compact Checklist -->
       <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;font-size:15px;">1/3 机场返程 4 项自检（可点击打勾）</div>
+        <div style="font-weight:700;margin-block-end:0.625rem;font-size:0.95rem;">1/3 机场返程 4 项自检（可点击打勾）</div>
         <ul class="checklist" data-checklist="tax-v2">
           <li class="check-item">
-            <input type="checkbox" id="tx1" />
-            <label class="check-text" for="tx1"><strong>护照原件 + 退税单信封</strong>随身放好（不混入已即刻退税的小票）</label>
+            <label class="check-label">
+              <input type="checkbox" id="tx1" />
+              <span class="check-text"><strong>护照原件 + 退税单信封</strong>随身放好（不混入已即刻退税的小票）</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="tx2" />
-            <label class="check-text" for="tx2"><strong>单笔超 100 万韩元商品</strong>未拆封放箱顶，防海关红叉抽验</label>
+            <label class="check-label">
+              <input type="checkbox" id="tx2" />
+              <span class="check-text"><strong>单笔超 100 万韩元商品</strong>未拆封放箱顶，防海关红叉抽验</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="tx3" />
-            <label class="check-text" for="tx3">进机场<strong>先安检外扫码</strong>（全 🟢 绿圈或红叉盖完章），再托运行李</label>
+            <label class="check-label">
+              <input type="checkbox" id="tx3" />
+              <span class="check-text">进机场<strong>先安检外扫码</strong>（全 🟢 绿圈或红叉盖完章），再托运行李</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="tx4" />
-            <label class="check-text" for="tx4">过安检后去 <strong>T1 28 号口 / T2 249-253 号口</strong>刷护照领钱 + 免税店提货</label>
+            <label class="check-label">
+              <input type="checkbox" id="tx4" />
+              <span class="check-text">过安检后去 <strong>T1 28 号口 / T2 249-253 号口</strong>刷护照领钱 + 免税店提货</span>
+            </label>
           </li>
         </ul>
       </div>
@@ -292,53 +327,5 @@
       <a href="./beauty.html">去看皮肤科攻略 →</a>
     </div>
   </footer>
-
-  <script>
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
-        const original = btn.textContent;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          btn.classList.add('copied');
-          btn.textContent = '已复制 ✓';
-          setTimeout(() => {
-            btn.classList.remove('copied');
-            btn.textContent = original;
-          }, 1600);
-        } catch {
-          btn.textContent = '长按复制';
-        }
-      });
-    });
-
-    document.querySelectorAll('.checklist').forEach((list) => {
-      const key = 'seoul-guide-' + list.dataset.checklist;
-      const saved = JSON.parse(localStorage.getItem(key) || '{}');
-      list.querySelectorAll('input[type="checkbox"]').forEach((box) => {
-        const row = box.closest('.check-item');
-        if (saved[box.id]) {
-          box.checked = true;
-          row.classList.add('done');
-        }
-        box.addEventListener('change', () => {
-          row.classList.toggle('done', box.checked);
-          saved[box.id] = box.checked;
-          localStorage.setItem(key, JSON.stringify(saved));
-        });
-      });
-    });
-  </script>
 </body>
 </html>

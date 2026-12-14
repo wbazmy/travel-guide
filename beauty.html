@@ -2,31 +2,40 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="text-scale" content="scale" />
   <title>首尔皮肤科攻略 · PPEUM 江南国际店</title>
   <meta name="description" content="2027/1/3 PPEUM 丽芬聚江南国际店 10:30 预约全攻略：Pico Toning + 丽珠兰 2cc 项目拆解、2 号线直达交通、中韩英防坑点单卡与坐飞机术后护理。" />
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="expect" href="#hero" blocking="render" />
+  <script defer src="./assets/app.js"></script>
 </head>
 <body>
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-dot" style="background:var(--rose);"></span>
+        <span class="brand-dot" style="background:var(--rose);" aria-hidden="true"></span>
         <span>首尔跨年攻略 <span class="brand-text-sub" style="font-weight:400;color:var(--ink-muted);">· 2026/27</span></span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-link" href="./index.html">总攻略</a>
         <a class="nav-link" href="./tax-refund.html">购物退税</a>
-        <a class="nav-link active" href="./beauty.html">皮肤科</a>
+        <a class="nav-link" href="./beauty.html" aria-current="page">皮肤科</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="hero-media">
-        <img src="./assets/images/beauty-hero.jpg" alt="首尔江南皮肤科攻略插画" />
+        <img
+          src="./assets/images/beauty-hero.jpg"
+          alt="首尔江南皮肤科攻略插画"
+          width="1400"
+          height="787"
+          fetchpriority="high"
+        />
       </div>
       <div class="hero-body">
         <span class="eyebrow rose">SKIN CLINIC GUIDE · 已锁单</span>
@@ -64,13 +73,16 @@
         <div class="phrase-header">
           <div>
             <span class="badge rose">已预约 · 2027/01/03（周日）10:30</span>
-            <h3 style="margin:8px 0 2px;font-size:19px;">PPEUM 丽芬聚 江南国际店（旗舰总店）</h3>
+            <h3 style="margin:0.5rem 0 0.125rem;font-size:1.18rem;">PPEUM 丽芬聚 江南国际店（旗舰总店）</h3>
           </div>
-          <button class="copy-btn" data-copy="서울 서초구 서초대로77길 55 에이프로스퀘어 2층">复制韩文地址</button>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" command="--copy" commandfor="copy-clinic-addr">复制韩文地址</button>
+            <span class="copy-status" role="status"></span>
+          </span>
         </div>
 
         <div class="kr-box">
-          <p class="kr-text">서울 서초구 서초대로77길 55, 에이프로스퀘어 2층</p>
+          <p class="kr-text" id="copy-clinic-addr">서울 서초구 서초대로77길 55, 에이프로스퀘어 2층</p>
           <p class="en-text">中文：首尔市瑞草区瑞草大路 77 街 55 号，APro 广场 2 楼（周日营业 10:00-19:00）</p>
         </div>
 
@@ -95,8 +107,8 @@
       <p class="section-sub">行李寄放在延南洞民宿（或弘大站寄存点），4 人轻装坐 2 号线一车直达、零换乘，稳稳衔接 20:45 仁川航班。</p>
 
       <!-- Clean SVG Subway Route -->
-      <div class="diagram-box" aria-label="弘大入口站到江南国际店地铁 2 号线直达路线图">
-        <svg viewBox="0 0 800 130" style="width:100%;min-width:620px;height:auto;display:block;" role="img">
+      <div class="diagram-box" tabindex="0" role="region" aria-label="弘大入口站到江南国际店地铁 2 号线直达路线图">
+        <svg viewBox="0 0 800 130" style="width:100%;min-width:620px;height:auto;display:block;" role="img" aria-label="地铁 2 号线弘大入口站直达江南站 10 号口路线">
           <!-- Line 2 Green Track -->
           <line x1="70" y1="54" x2="725" y2="54" stroke="#3aa86b" stroke-width="6" stroke-linecap="round" />
 
@@ -123,8 +135,8 @@
           <text x="575" y="103" text-anchor="middle" font-size="11.5" fill="#5c564e">出站步行 7-8 分钟</text>
 
           <!-- Node 4 -->
-          <circle cx="725" cy="54" r="11" fill="#b86870" stroke="#b86870" stroke-width="4" />
-          <text x="725" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#b86870">10:15 登记</text>
+          <circle cx="725" cy="54" r="11" fill="#ad5861" stroke="#ad5861" stroke-width="4" />
+          <text x="725" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#ad5861">10:15 登记</text>
           <text x="725" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1d1a">APro 广场 2F</text>
           <text x="725" y="103" text-anchor="middle" font-size="11.5" fill="#5c564e">PPEUM 江南国际店</text>
         </svg>
@@ -181,11 +193,11 @@
 
       <div class="grid-2">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.5rem;">
             <span class="badge good">第 1 步 · 先做激光</span>
-            <span style="font-size:12.5px;color:var(--ink-muted);">无创不结痂</span>
+            <span style="font-size:0.78rem;color:var(--ink-muted);">无创不结痂</span>
           </div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Pico Toning（温和皮秒全脸平扫）</h3>
+          <h3 style="margin:0 0 0.5rem;font-size:1.12rem;">Pico Toning（温和皮秒全脸平扫）</h3>
           <ul class="clean-list">
             <li><strong>核心作用</strong>：均匀肤色、去黄气、淡化鼻翼与口周局部暗沉，比光子更对症色素靶点，且韩国皮秒性价比远高于光子。</li>
             <li><strong>认准机器</strong>：预约及面诊时优先确认 <strong>PicoWay（超皮秒）/ PicoSure（蜂巢皮秒）/ PicoPlus</strong>。</li>
@@ -194,11 +206,11 @@
         </div>
 
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.5rem;">
             <span class="badge rose">第 2 步 · 再打水光</span>
-            <span style="font-size:12.5px;color:var(--ink-muted);">有小丘疹 24-48h</span>
+            <span style="font-size:0.78rem;color:var(--ink-muted);">有小丘疹 24-48h</span>
           </div>
-          <h3 style="margin:0 0 8px;font-size:18px;">丽珠兰水光 2cc（Rejuran）</h3>
+          <h3 style="margin:0 0 0.5rem;font-size:1.12rem;">丽珠兰水光 2cc（Rejuran）</h3>
           <ul class="clean-list">
             <li><strong>核心作用</strong>：PN 多核苷酸深层修护屏障、细腻鼻翼旁毛孔、提升全脸通透水光饱满感。</li>
             <li><strong>施术细节</strong>：先做完皮秒再敷麻药打丽珠兰；<strong>务必敷足 30-40 分钟麻药</strong>，流水线催促时礼貌坚持多敷 10 分钟。</li>
@@ -208,23 +220,24 @@
       </div>
 
       <!-- Comparison Table: Red vs Black & Hand vs Machine -->
-      <div class="table-wrap" style="margin-top:14px;">
-        <table>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rejuran-choice-caption" style="margin-block-start:0.875rem;">
+        <table style="--label-2:'选项 A（偏怕痛）';--label-3:'选项 B（重修复）';">
+          <caption id="rejuran-choice-caption" class="sr-only">丽珠兰版本与注射方式二选一对比</caption>
           <thead>
             <tr>
-              <th>现场二选一决策</th>
-              <th>选项 A（偏怕痛 / 新手友好）</th>
-              <th>选项 B（偏追求纯修复效果）</th>
+              <th scope="col">现场二选一决策</th>
+              <th scope="col">选项 A（偏怕痛 / 新手友好）</th>
+              <th scope="col">选项 B（偏追求纯修复效果）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>丽珠兰版本</strong></td>
+              <th scope="row">丽珠兰版本</th>
               <td><strong>红盒（HB Plus）</strong><br />自带利多卡因麻药 + 玻尿酸，痛感轻一大截，保水快</td>
               <td><strong>黑盒（Healer）</strong><br />经典纯 PN 修复配方，抗初老细毛孔口碑最硬，痛感较强</td>
             </tr>
             <tr>
-              <td><strong>注射方式</strong></td>
+              <th scope="row">注射方式</th>
               <td><strong>机打（水光枪）</strong><br />痛感略轻、鼓包消得快一点，但存在少量漏药</td>
               <td><strong>手打（医生手针）</strong><br />漏药少、层次精准效果更扎实（常另收少量手打费，鼓包约 1-2 天消）</td>
             </tr>
@@ -249,9 +262,12 @@
       <div class="phrase-card">
         <div class="phrase-header">
           <span class="badge rose">PART A · 给中文室长看</span>
-          <button class="copy-btn" data-copy="我今天只做 Pico Toning（认准 PicoWay / PicoSure / PicoPlus）+ 丽珠兰 2cc，不做 LDM，也不加 InMode FX、填充、爆破打斑或小气泡。请给我纸质含税总价明细，丽珠兰需要当面开封确认。">复制给室长</button>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" command="--copy" commandfor="copy-consultant-card">复制给室长</button>
+            <span class="copy-status" role="status"></span>
+          </span>
         </div>
-        <ul class="clean-list" style="margin-top:0;">
+        <ul class="clean-list" id="copy-consultant-card" style="margin-block-start:0;">
           <li>今天只做：<strong><code>Pico Toning</code>（优先 PicoWay / PicoSure / PicoPlus）+ <code>丽珠兰 2cc</code>（红盒或黑盒现场定）</strong>，不做 LDM，暂不加其他项目。</li>
           <li><strong>明确拒绝</strong>：InMode FX 扫面颊、咬肌瘦脸针、玻尿酸填充、高能量结痂打斑（Spot）、小气泡及储值办卡。</li>
           <li>请提供<strong>含 10% 税的纸质明细单</strong>（写清是否含麻药费/手打费），施打前安排<strong>当面拆封验真</strong>。</li>
@@ -261,22 +277,27 @@
       <div class="phrase-card">
         <div class="phrase-header">
           <span class="badge best">PART B · 躺下前给操作医生看（韩 / 英）</span>
-          <button class="copy-btn" data-copy="1) 피코토닝은 순하게 전체 톤업만 부탁드립니다. 딱지 생기는 강한 레이저(스팟)는 원하지 않습니다.&#10;2) 리쥬란 개봉 확인 부탁드립니다.&#10;3) 광대 아래 볼꺼짐 부위는 자극을 피해 주세요.">复制韩文三句</button>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" command="--copy" commandfor="copy-doctor-card">复制韩英三句</button>
+            <span class="copy-status" role="status"></span>
+          </span>
         </div>
 
-        <div class="kr-box">
-          <p class="kr-text">① 피코토닝은 순하게 전체 톤업만 부탁드립니다. 딱지 생기는 강한 레이저(스팟)는 원하지 않습니다.</p>
-          <p class="en-text">Please do gentle full-face Pico Toning only — no strong scabbing spot laser.</p>
-        </div>
+        <div id="copy-doctor-card">
+          <div class="kr-box">
+            <p class="kr-text">① 피코토닝은 순하게 전체 톤업만 부탁드립니다. 딱지 생기는 강한 레이저(스팟)는 원하지 않습니다.</p>
+            <p class="en-text">Please do gentle full-face Pico Toning only — no strong scabbing spot laser.</p>
+          </div>
 
-        <div class="kr-box">
-          <p class="kr-text">② 리쥬란 시술 전에 미개봉 정품 확인 부탁드립니다.</p>
-          <p class="en-text">Please let me check the unopened genuine Rejuran box/syringe before injection.</p>
-        </div>
+          <div class="kr-box">
+            <p class="kr-text">② 리쥬란 시술 전에 미개봉 정품 확인 부탁드립니다.</p>
+            <p class="en-text">Please let me check the unopened genuine Rejuran box/syringe before injection.</p>
+          </div>
 
-        <div class="kr-box">
-          <p class="kr-text">③ 광대 아래 볼꺼짐 부위는 주의해서 진행해 주세요.</p>
-          <p class="en-text">Please be careful around my slightly sunken cheeks below the cheekbones.</p>
+          <div class="kr-box" style="margin-block-end:0;">
+            <p class="kr-text">③ 광대 아래 볼꺼짐 부위는 주의해서 진행해 주세요.</p>
+            <p class="en-text">Please be careful around my slightly sunken cheeks below the cheekbones.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -324,28 +345,40 @@
       <div class="card">
         <ul class="checklist" data-checklist="beauty-v1">
           <li class="check-item">
-            <input type="checkbox" id="b1" />
-            <label class="check-text" for="b1"><strong>4 本护照原件 + 预约确认截图</strong>（10:15 登记核验必备）</label>
+            <label class="check-label">
+              <input type="checkbox" id="b1" />
+              <span class="check-text"><strong>4 本护照原件 + 预约确认截图</strong>（10:15 登记核验必备）</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="b2" />
-            <label class="check-text" for="b2"><strong>干净的新口罩 + 鸭舌帽</strong>（打完丽珠兰前 24-48 小时脸上有密集小红点/小鼓包，遮挡最自在）</label>
+            <label class="check-label">
+              <input type="checkbox" id="b2" />
+              <span class="check-text"><strong>干净的新口罩 + 鸭舌帽</strong>（打完丽珠兰前 24-48 小时脸上有密集小红点/小鼓包，遮挡最自在）</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="b3" />
-            <label class="check-text" for="b3"><strong>≤ 100ml 医用无菌修复霜或补水喷雾</strong>（随身带上飞机！机舱极干，未做 LDM 更要随时轻拍保湿）</label>
+            <label class="check-label">
+              <input type="checkbox" id="b3" />
+              <span class="check-text"><strong>≤ 100ml 医用无菌修复霜或补水喷雾</strong>（随身带上飞机！机舱极干，未做 LDM 更要随时轻拍保湿）</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="b4" />
-            <label class="check-text" for="b4"><strong>术后 6-12 小时不碰生水、不化妆</strong>；在医院涂好院线修复霜，晚上飞回国后再温和洁面</label>
+            <label class="check-label">
+              <input type="checkbox" id="b4" />
+              <span class="check-text"><strong>术后 6-12 小时不碰生水、不化妆</strong>；在医院涂好院线修复霜，晚上飞回国后再温和洁面</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="b5" />
-            <label class="check-text" for="b5"><strong>当天忌口与作息</strong>：不喝酒、不吃过辣海鲜、不蒸桑拿、不做剧烈运动</label>
+            <label class="check-label">
+              <input type="checkbox" id="b5" />
+              <span class="check-text"><strong>当天忌口与作息</strong>：不喝酒、不吃过辣海鲜、不蒸桑拿、不做剧烈运动</span>
+            </label>
           </li>
           <li class="check-item">
-            <input type="checkbox" id="b6" />
-            <label class="check-text" for="b6"><strong>回国后 1 周内严格硬防晒 + 温和保湿</strong>，停用酸类、A 醇、美白猛药与去角质，第 3-5 天水光透亮感陆续显现</label>
+            <label class="check-label">
+              <input type="checkbox" id="b6" />
+              <span class="check-text"><strong>回国后 1 周内严格硬防晒 + 温和保湿</strong>，停用酸类、A 醇、美白猛药与去角质，第 3-5 天水光透亮感陆续显现</span>
+            </label>
           </li>
         </ul>
       </div>
@@ -359,53 +392,5 @@
       <a href="./tax-refund.html">去看购物退税攻略 →</a>
     </div>
   </footer>
-
-  <script>
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
-        const original = btn.textContent;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          btn.classList.add('copied');
-          btn.textContent = '已复制 ✓';
-          setTimeout(() => {
-            btn.classList.remove('copied');
-            btn.textContent = original;
-          }, 1600);
-        } catch {
-          btn.textContent = '长按上方文字复制';
-        }
-      });
-    });
-
-    document.querySelectorAll('.checklist').forEach((list) => {
-      const key = 'seoul-guide-' + list.dataset.checklist;
-      const saved = JSON.parse(localStorage.getItem(key) || '{}');
-      list.querySelectorAll('input[type="checkbox"]').forEach((box) => {
-        const row = box.closest('.check-item');
-        if (saved[box.id]) {
-          box.checked = true;
-          row.classList.add('done');
-        }
-        box.addEventListener('change', () => {
-          row.classList.toggle('done', box.checked);
-          saved[box.id] = box.checked;
-          localStorage.setItem(key, JSON.stringify(saved));
-        });
-      });
-    });
-  </script>
 </body>
 </html>
