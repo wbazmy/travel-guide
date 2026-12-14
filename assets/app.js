@@ -152,4 +152,82 @@
 
     selectPlan('lotte');
   }
+
+  // Homepage 4-Day Interactive Tabs (index.html)
+  const dayTabGroup = document.querySelector('[data-day-tabs]');
+  if (dayTabGroup) {
+    const tabs = Array.from(dayTabGroup.querySelectorAll('.day-tab[data-day]'));
+    const panels = Array.from(document.querySelectorAll('.day-panel[data-day-panel]'));
+
+    function activateDay(dayId) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.day === dayId;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.dayPanel !== dayId;
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateDay(tab.dataset.day));
+    });
+  }
+
+  // Day 1 Hongdae -> Yeonnam Interactive Route Map (index.html)
+  const d1Map = document.querySelector('[data-d1-map]');
+  if (d1Map) {
+    const segs = Array.from(d1Map.querySelectorAll('.d1-seg[data-phase]'));
+    const pins = Array.from(d1Map.querySelectorAll('.d1-pin[data-stop]'));
+    const filterPills = Array.from(d1Map.querySelectorAll('.map-pill[data-filter]'));
+    const titleEl = d1Map.querySelector('[data-d1-title]');
+    const metaEl = d1Map.querySelector('[data-d1-meta]');
+    const ctaEl = d1Map.querySelector('[data-d1-cta]');
+
+    function applyFilter(phase) {
+      filterPills.forEach((pill) => {
+        const active = pill.dataset.filter === phase;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      segs.forEach((seg) => {
+        seg.classList.toggle('is-dim', phase !== 'all' && seg.dataset.phase !== phase);
+      });
+      pins.forEach((pin) => {
+        pin.classList.toggle('is-dim', phase !== 'all' && pin.dataset.phase !== phase);
+      });
+    }
+
+    function selectStop(pin) {
+      pins.forEach((p) => {
+        const sel = p === pin;
+        p.classList.toggle('is-selected', sel);
+        p.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      });
+      if (titleEl && metaEl && ctaEl) {
+        titleEl.textContent = pin.dataset.title || '';
+        metaEl.textContent = pin.dataset.meta || '';
+        ctaEl.setAttribute('href', '#' + pin.dataset.stop);
+      }
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => applyFilter(pill.dataset.filter));
+    });
+
+    pins.forEach((pin) => {
+      pin.addEventListener('click', () => {
+        applyFilter('all');
+        selectStop(pin);
+      });
+      pin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          applyFilter('all');
+          selectStop(pin);
+        }
+      });
+    });
+  }
 })();

@@ -1616,3 +1616,483 @@ tbody tr:last-child td {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Homepage 4-Day Interactive Tabs & Day 1 Illustrated Route Timeline
+   ========================================================================== */
+
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-block-end: 1.25rem;
+}
+
+.day-tab {
+  text-align: start;
+  font-family: var(--font-sans);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+}
+
+.day-tab:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+
+.day-tab.is-active {
+  background: var(--surface);
+  border-color: var(--terracotta);
+  box-shadow: 0 8px 24px rgba(196, 98, 70, 0.14);
+}
+
+.day-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.day-tab-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.day-tab-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.day-tab-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.day-panel[hidden] {
+  display: none;
+}
+
+/* Day 1 Neighborhood Interactive Route Map */
+.d1-map-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.125rem;
+  margin-block-end: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.d1-map-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+}
+
+.d1-map-svg .d1-seg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.22s ease, stroke-width 0.22s ease;
+}
+
+.d1-map-svg .d1-seg.is-dim {
+  opacity: 0.18;
+}
+
+.d1-map-svg .d1-pin {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.d1-map-svg .d1-pin.is-dim {
+  opacity: 0.28;
+}
+
+.d1-map-svg .d1-pin:focus-visible {
+  outline: none;
+}
+
+.d1-map-svg .d1-pin .pin-halo {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.d1-map-svg .d1-pin.is-selected .pin-halo,
+.d1-map-svg .d1-pin:focus-visible .pin-halo {
+  opacity: 1;
+}
+
+/* Phase Dividers inside Day 1 Timeline */
+.phase-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0.85rem;
+}
+
+.phase-heading:first-of-type {
+  margin-block-start: 0.25rem;
+}
+
+.phase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.phase-pill.is-warm {
+  background: var(--terracotta);
+}
+
+.phase-pill.is-sage {
+  background: var(--sage);
+}
+
+.phase-pill.is-cobalt {
+  background: var(--cobalt);
+}
+
+.phase-line {
+  flex: 1;
+  block-size: 1px;
+  background: var(--border-strong);
+}
+
+/* Compact Logistics / Transit Milestone Strip */
+.milestone-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-block-end: 0.85rem;
+}
+
+.milestone-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.22rem 0.6rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.milestone-body {
+  flex: 1 1 260px;
+}
+
+.milestone-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-block-end: 0.2rem;
+}
+
+.milestone-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* Illustrated Shop Stop Cards */
+.stop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.stop-card {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stop-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.stop-card.is-meal {
+  border-color: #e4bfa8;
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+}
+
+.stop-card.is-optional {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.stop-media {
+  position: relative;
+  background: #232836;
+  min-block-size: 176px;
+}
+
+.stop-media picture,
+.stop-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.stop-num-badge {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(31, 29, 26, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.stop-num-badge.is-meal {
+  background: rgba(196, 98, 70, 0.94);
+}
+
+.stop-body {
+  padding: 1rem 1.15rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.stop-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.stop-transfer {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+}
+
+.stop-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+}
+
+.stop-title-row h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.stop-kr {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.stop-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.stop-tips {
+  margin: 0;
+  padding-inline-start: 1.05rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.stop-tips li + li {
+  margin-block-start: 0.2rem;
+}
+
+.stop-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding-block-start: 0.55rem;
+  border-block-start: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stop-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: max(30px, var(--target-size));
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.stop-copy-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.stop-copy-btn[data-copied] {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.copy-toast {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+/* Evening NYE Bridge Banner on Day 1 */
+.nye-bridge-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #253447 0%, #374a63 60%, #5c3d47 100%);
+  color: #ffffff;
+  margin-block-start: 0.85rem;
+  box-shadow: var(--shadow-md);
+}
+
+.nye-bridge-copy {
+  flex: 1 1 300px;
+}
+
+.nye-bridge-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #f3caa9;
+  letter-spacing: 0.04em;
+  margin-block-end: 0.25rem;
+}
+
+.nye-bridge-copy h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: #ffffff;
+}
+
+.nye-bridge-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.nye-bridge-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: max(40px, var(--target-size));
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f1d1a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.nye-bridge-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+@media (max-width: 52em) {
+  .day-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 45em) {
+  .day-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .day-tab {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .stop-card {
+    grid-template-columns: 1fr;
+  }
+
+  .stop-media {
+    aspect-ratio: 16 / 9;
+    min-block-size: auto;
+  }
+
+  .d1-map-card {
+    padding: 0.875rem;
+  }
+}
