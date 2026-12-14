@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d47255" />
+      <stop offset="100%" stop-color="#b55237" />
+    </linearGradient>
+  </defs>
+  <!-- Warm Terracotta Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" />
+  <!-- Subtle Namsan Hill Arc -->
+  <path d="M 10 52 Q 32 39 54 52 L 54 54 Q 32 45 10 54 Z" fill="#faf7f2" opacity="0.28" />
+  <!-- N Seoul Tower Silhouette -->
+  <g fill="#faf7f2">
+    <!-- Spire -->
+    <rect x="30.8" y="10" width="2.4" height="10" rx="1.2" />
+    <!-- Observation Deck -->
+    <rect x="24" y="19" width="16" height="4.5" rx="2.2" />
+    <rect x="26" y="23" width="12" height="3.2" rx="1.2" />
+    <!-- Tower Shaft -->
+    <rect x="29.4" y="25.5" width="5.2" height="23.5" rx="1.5" />
+    <!-- Base Pavilion -->
+    <path d="M 21 48 Q 32 44 43 48 L 45 52 L 19 52 Z" />
+  </g>
+  <!-- New Year Golden Sparkle -->
+  <path d="M 47 13 L 48.3 16.7 L 52 18 L 48.3 19.3 L 47 23 L 45.7 19.3 L 42 18 L 45.7 16.7 Z" fill="#fde3a7" />
+  <circle cx="17" cy="21" r="2" fill="#fde3a7" opacity="0.9" />
+</svg>
