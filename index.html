@@ -13,7 +13,7 @@
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=4"></script>
-  <script defer src="./assets/maps.js?v=2"></script>
+  <script defer src="./assets/maps.js?v=3"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -60,11 +60,11 @@
       </div>
     </section>
 
-    <!-- Three Ready Standalone Subpages -->
+    <!-- Standalone Guides -->
     <section class="section">
       <div class="section-header">
         <span class="section-num">专题</span>
-        <h2>已上线独立攻略页</h2>
+        <h2>专题攻略</h2>
       </div>
       <div class="grid-3">
         <a class="portal-card" href="./nye.html">
@@ -81,7 +81,7 @@
             </picture>
           </div>
           <div class="portal-body">
-            <span class="badge good" style="width:fit-content;">新上线 · 12/31 投票</span>
+            <span class="badge good" style="width:fit-content;">12/31 跨年选址</span>
             <h3>首尔跨年 6 大方案对比</h3>
             <p>蚕室乐天 28,000 发烟花、DDP 灯光派对、明洞大屏、普信阁敲钟、汉江游船与延南躺平全对比，附全景交互地图与民宿路线图。</p>
             <span class="portal-cta">进入跨年方案对比 →</span>
@@ -102,7 +102,7 @@
             </picture>
           </div>
           <div class="portal-body">
-            <span class="badge best" style="width:fit-content;">已上线 · 随身速查</span>
+            <span class="badge best" style="width:fit-content;">省钱 &amp; 退税速查</span>
             <h3>韩国购物省钱 &amp; 退税攻略</h3>
             <p>免税店白嫖金卡、现代百货外国人会员、GM 墨镜/化妆品/衣服潮牌全品类最划算买法，以及仁川机场 4 步退税流程。</p>
             <span class="portal-cta">进入购物 &amp; 退税攻略 →</span>
@@ -123,7 +123,7 @@
             </picture>
           </div>
           <div class="portal-body">
-            <span class="badge rose" style="width:fit-content;">已锁单 · 1/3 10:30</span>
+            <span class="badge rose" style="width:fit-content;">1/3 10:30 江南国际店</span>
             <h3>首尔医美攻略</h3>
             <p>PPEUM 江南国际店 10:30 赴约时间轴、2 号线直达路线、Pico Toning + 丽珠兰 2cc 选型、中韩英防坑点单卡与机舱护理清单。</p>
             <span class="portal-cta rose">进入医美攻略 →</span>
@@ -136,15 +136,14 @@
     <section class="section" id="itinerary">
       <div class="section-header">
         <span class="section-num">行程</span>
-        <h2>4 天 3 晚逐日路线（点击日期切换）</h2>
+        <h2>4 天 3 晚逐日路线</h2>
       </div>
-      <p class="section-sub">已避开 1/1 元旦大型百货与汉南洞休业坑；Day 1 白天完整路线与逐店图文已定稿，Day 2-4 确定后将同步补齐。</p>
+      <p class="section-sub">避开 1/1 元旦百货与汉南洞闭店日，按区域顺路排布。</p>
 
       <div class="day-tabs" role="tablist" aria-label="按日期切换首尔行程" data-day-tabs>
         <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-day="1">
           <span class="day-tab-top">
             <span class="day-tab-kicker">DAY 1 · 12/31 周四</span>
-            <span class="badge best">已定稿</span>
           </span>
           <span class="day-tab-title">弘大 &amp; 延南零折返 + 跨年</span>
           <span class="day-tab-sub">落地咖啡 -> 弘大逛吃 -> 延南买包吃盐面包 -> 补觉跨年</span>
@@ -153,7 +152,6 @@
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">
           <span class="day-tab-top">
             <span class="day-tab-kicker">DAY 2 · 01/01 周五</span>
-            <span class="badge neutral">待细化</span>
           </span>
           <span class="day-tab-title">安国韩屋 &amp; 圣水洞</span>
           <span class="day-tab-sub">景福宫/安国面包 -> Olive Young N &amp; 圣水大店</span>
@@ -162,7 +160,6 @@
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">
           <span class="day-tab-top">
             <span class="day-tab-kicker">DAY 3 · 01/02 周六</span>
-            <span class="badge neutral">待细化</span>
           </span>
           <span class="day-tab-title">汉南洞 &amp; 现代百货</span>
           <span class="day-tab-sub">汉江镇下坡逛潮牌 -> 汝矣岛现代百货</span>
@@ -171,7 +168,6 @@
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="4">
           <span class="day-tab-top">
             <span class="day-tab-kicker">DAY 4 · 01/03 周日</span>
-            <span class="badge rose">医美已锁</span>
           </span>
           <span class="day-tab-title">江南医美 &amp; 返程登机</span>
           <span class="day-tab-sub">10:30 PPEUM 江南 -> 午饭取箱 -> 20:45 飞</span>
@@ -206,11 +202,11 @@
           <div class="map-inspector" aria-live="polite">
             <div class="map-inspector-info">
               <div class="map-inspector-title" data-d1-title>⑥ 12:30 - 13:35｜午饭：国宝鉴 弘大本店（국보감）</div>
-              <p class="map-inspector-meta" data-d1-meta>真实经纬度与街道折线已标注——可拖拽或点 +/- 放大看清弘大小巷，点任意编号气泡看插画缩略图与 Naver 导航。</p>
+              <p class="map-inspector-meta" data-d1-meta>离 GM 步行仅 3-5 分钟，4 人必点土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭。</p>
             </div>
             <a class="map-inspector-cta" href="#stop-gukbogam" data-d1-cta>跳到该店图文卡 ↓</a>
           </div>
-          <p class="map-tip-note">💡 韩国实操提示：Google Maps 在韩国境内<strong>不支持步行导航</strong>；在首尔现场走路找店请点弹窗或卡片里的「Naver ↗」。民宿点位仅示意延南洞片区。</p>
+          <p class="map-tip-note">💡 Google Maps 在韩国不支持步行导航，现场找店请直接用 Naver 地图。</p>
         </div>
 
         <!-- PHASE 1: EARLY ARRIVAL & BREAKFAST -->
@@ -294,8 +290,6 @@
                 </div>
               </article>
             </div>
-
-            <p class="arex-credit">实景照片来源：Wikimedia Commons（CC BY-SA 3.0 / 4.0，拍摄于仁川国际机场 T2 及 AREX 机场铁路站）</p>
           </div>
         </details>
 
@@ -492,7 +486,7 @@
               <div>
                 <div class="stop-top-meta">
                   <span class="stop-transfer">🚶 从 Gentle Monster 步行仅 3-5 分钟！</span>
-                  <span class="badge rose">Day 1 正餐已锁</span>
+                  <span class="badge rose">Day 1 午饭</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
                   <h3>国宝鉴 弘大本店</h3>
@@ -695,7 +689,7 @@
 
         <!-- PHASE 4: NYE EVENING BRIDGE -->
         <div class="phase-heading">
-          <span class="phase-pill">🎆 阶段四 · 18:00 - 01:30｜2026 -> 2027 跨年夜行程（4 人投票定稿中）</span>
+          <span class="phase-pill">🎆 阶段四 · 18:00 - 01:30｜2026 -> 2027 首尔跨年夜</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
@@ -709,13 +703,12 @@
         </div>
       </div>
 
-      <!-- ==================== DAY 2 PANEL (PREVIEW SKELETON) ==================== -->
+      <!-- ==================== DAY 2 PANEL ==================== -->
       <div class="day-panel" role="tabpanel" data-day-panel="2" hidden>
         <div class="card">
-          <span class="badge neutral" style="margin-block-end:0.5rem;">规划框架 · 待确认具体店铺</span>
           <h3 style="margin:0 0 0.45rem;font-family:var(--font-serif);">DAY 2 · 01/01（周五 元旦）：安国韩屋 &amp; 圣水洞旗舰逛买</h3>
           <p style="margin:0 0 0.85rem;color:var(--ink-secondary);font-size:0.9rem;">
-            已确认元旦正常营业：避开 1/1 闭馆的现代百货/乐天/新世界，把精力留给<strong>安国景福宫北村</strong>和<strong>全线开门的圣水洞大店</strong>！
+            元旦正常营业路线：避开 1/1 闭馆的现代百货/乐天/新世界，专心逛<strong>安国景福宫北村</strong>和<strong>全线开门的圣水洞大店</strong>。
           </p>
           <ul class="stop-tips">
             <li><strong>上午（安国 / 景福宫）：</strong>Artist Bakery / London Bagel / Cafe Onion 选一家早午餐 -> 景福宫 &amp; 北村韩屋 / 三清洞 -> 午饭可选黄生家刀切面或三清洞面片汤（米其林必比登）。</li>
@@ -725,13 +718,12 @@
         </div>
       </div>
 
-      <!-- ==================== DAY 3 PANEL (PREVIEW SKELETON) ==================== -->
+      <!-- ==================== DAY 3 PANEL ==================== -->
       <div class="day-panel" role="tabpanel" data-day-panel="3" hidden>
         <div class="card">
-          <span class="badge neutral" style="margin-block-end:0.5rem;">规划框架 · 待确认具体店铺</span>
           <h3 style="margin:0 0 0.45rem;font-family:var(--font-serif);">DAY 3 · 01/02（周六）：汉南洞潮牌下坡逛 &amp; 汝矣岛现代百货</h3>
           <p style="margin:0 0 0.85rem;color:var(--ink-secondary);font-size:0.9rem;">
-            避开元旦休业日，1/2 周六现代百货（10:30-20:20）与汉南洞全线独立旗舰店全部正常开放！
+            避开元旦休业日，1/2 周六现代百货（10:30-20:20）与汉南洞全线独立旗舰店全部正常开放。
           </p>
           <ul class="stop-tips">
             <li><strong>汉南洞省力下坡线（汉江镇站 3 号口）：</strong>Nonfiction -> Marithé -> Rockfish -> Mardi Mercredi -> emis，全程顺坡往下走不爬山。</li>
@@ -741,10 +733,10 @@
         </div>
       </div>
 
-      <!-- ==================== DAY 4 PANEL (BEAUTY LOCKED) ==================== -->
+      <!-- ==================== DAY 4 PANEL ==================== -->
       <div class="day-panel" role="tabpanel" data-day-panel="4" hidden>
         <div class="card">
-          <span class="badge rose" style="margin-block-end:0.5rem;">医美已锁单 · 10:30 江南国际店</span>
+          <span class="badge rose" style="margin-block-end:0.5rem;">10:30 预约 · 江南国际店 2F</span>
           <h3 style="margin:0 0 0.45rem;font-family:var(--font-serif);">DAY 4 · 01/03（周日）：江南医美 -> 清淡午饭 -> 仁川返程</h3>
           <ul class="stop-tips" style="margin-block-end:0.85rem;">
             <li><strong>09:15 出发：</strong>延南洞退房存箱 -> 2 号线直达江南站（零换乘）。</li>
@@ -759,7 +751,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>首尔跨年 4 日游 · 个人旅行攻略（2026.12.31-2027.01.03）</span>
+    <span>首尔跨年 4 日游（2026.12.31 - 2027.01.03）</span>
     <div class="footer-links">
       <a href="./nye.html">跨年方案</a>
       <a href="./tax-refund.html">购物 &amp; 退税攻略</a>

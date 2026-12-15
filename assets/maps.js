@@ -205,7 +205,7 @@
         id: 'stop-checkin', phase: 'north', label: '宿', variant: 'ink',
         coords: [37.56230, 126.92240],
         time: '🏠 15:00 - 18:00 · 入住补觉',
-        title: '延南洞民宿片区（隐私示意范围）',
+        title: '延南洞民宿（弘大 3 号口）',
         desc: '弘大 3 号口取 4 个箱子步行 8-11 分钟入住，洗澡午睡回血至 18:00 跨年！',
         anchor: 'stop-checkin',
       },
