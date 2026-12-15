@@ -9,7 +9,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=8" />
+  <link rel="stylesheet" href="./assets/style.css?v=9" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=4"></script>
@@ -215,23 +215,95 @@
 
         <!-- PHASE 1: EARLY ARRIVAL & BREAKFAST -->
         <div class="phase-heading">
-          <span class="phase-pill is-cobalt">🌅 阶段一 · 04:30 - 09:40｜红眼落地 · 存箱 · 韩屋早饭回血</span>
+          <span class="phase-pill is-cobalt">🌅 阶段一 · 04:30 - 09:40｜仁川 T2 落地 · AREX 普通列车 · 存箱 · 韩屋早饭</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
-        <div class="milestone-strip" id="stop-airport">
-          <span class="milestone-time">04:30 - 06:00</span>
-          <div class="milestone-body">
-            <div class="milestone-title">✈️ 仁川机场落地 -> 温水洗漱护肤 -> AREX 普通列车直达弘大</div>
-            <p class="milestone-desc">入境取行李后，直接在机场大厅洗手间温水洗脸+基础护肤，便利店买/充 T-money 卡；随后下 B1 乘 <strong>AREX 机场快线普通列车</strong>（首班 T2 05:08-05:18 / T1 05:14-05:24），约 <strong>55 分钟</strong>直达弘大入口站。</p>
+        <details class="airport-guide-card" id="stop-airport" open>
+          <summary class="airport-guide-summary">
+            <div class="airport-summary-main">
+              <span class="milestone-time">04:30 - 06:55</span>
+              <span class="airport-summary-title">✈️ 仁川 T2 落地 -> 坐 AREX 普通列车直达弘大（含 4 张现场实拍）</span>
+              <span class="badge good">T2 始发站必有座</span>
+            </div>
+            <span class="airport-toggle-hint" aria-hidden="true"></span>
+          </summary>
+
+          <div class="airport-guide-body">
+            <div class="airport-quick-facts">
+              <div class="airport-fact"><span class="airport-fact-k">上车站（始发站）</span><span class="airport-fact-v">仁川 T2 站（A11）</span></div>
+              <div class="airport-fact"><span class="airport-fact-k">首班 &amp; 间隔</span><span class="airport-fact-v">约 05:08 · 6-12 分/班</span></div>
+              <div class="airport-fact"><span class="airport-fact-k">车程 &amp; 站数</span><span class="airport-fact-v">约 58-62 分 · 10 站直达</span></div>
+              <div class="airport-fact"><span class="airport-fact-k">T-money 刷卡票价</span><span class="airport-fact-v">5,250 韩元/人</span></div>
+            </div>
+
+            <div class="arex-photo-grid">
+              <article class="arex-step">
+                <div class="arex-photo-wrap">
+                  <picture>
+                    <source srcset="./assets/images/d1-t2-hall.webp" type="image/webp" />
+                    <img src="./assets/images/d1-t2-hall.jpg" alt="仁川机场 T2 航站楼 B1 交通中心 AREX 机场铁路实景入口" width="900" height="600" loading="lazy" />
+                  </picture>
+                  <span class="arex-photo-tag">Step 1 · T2 直下 B1 交通中心</span>
+                </div>
+                <div class="arex-step-body">
+                  <div class="arex-step-title">1F 入境洗漱 -> 乘扶梯下 B1 找「A'REX 공항철도」</div>
+                  <p>取完行李先在 1F 洗手间温水洗脸+基础护肤；随后跟 <strong>Airport Railroad（공항철도 / 机场铁路）</strong> 标志下 1 层即达 B1 交通中心（T2 仅走 3 分钟，远比 T1 近！）。先在 1F/B1 的 CU/GS25 便利店或中文自助机买并充值 <strong>T-money 卡</strong>（建议充 15,000-20,000 韩元，<strong>自助机只收韩元现金</strong>，旁有 KB ATM 可取现）。</p>
+                </div>
+              </article>
+
+              <article class="arex-step is-good">
+                <div class="arex-photo-wrap">
+                  <picture>
+                    <source srcset="./assets/images/d1-t2-gate.webp" type="image/webp" />
+                    <img src="./assets/images/d1-t2-gate.jpg" alt="仁川机场 T2 蓝色普通列车闸机与 공항철도(일반) 指示牌实景" width="900" height="600" loading="lazy" />
+                  </picture>
+                  <span class="arex-photo-tag is-good">Step 2 ✅ 认准蓝色「普通列车」</span>
+                </div>
+                <div class="arex-step-body">
+                  <div class="arex-step-title">走蓝牌「공항철도(일반) All-stop」蓝色闸机进站</div>
+                  <p>认准头顶<strong>蓝色吊牌「공항철도(일반) / All-stop」</strong>和写着<strong>「일반열차 All stop Train」</strong>的蓝色闸机，直接刷 T-money 卡「嘀」一声进站！注意地上贴着 <strong>No Carts</strong>：机场金属手推车不能推进闸机，停在外面自己推行李箱进。</p>
+                </div>
+              </article>
+
+              <article class="arex-step is-bad">
+                <div class="arex-photo-wrap">
+                  <picture>
+                    <source srcset="./assets/images/d1-arex-orange.webp" type="image/webp" />
+                    <img src="./assets/images/d1-arex-orange.jpg" alt="AREX 橙色直达列车 Express Train 闸口实景（提醒勿进）" width="900" height="675" loading="lazy" />
+                  </picture>
+                  <span class="arex-photo-tag is-bad">避坑 ❌ 千万别进橙色「直达列车」</span>
+                </div>
+                <div class="arex-step-body">
+                  <div class="arex-step-title">看到橙色「직통열차 Express Train」直接绕开！</div>
+                  <p>橙色对号座直达车<strong>只停终点首尔站，中途完全不停弘大</strong>！既贵（约 11,000 韩元）又绕路，且不能直接刷 T-money 进站，看到橙色标牌和橙色柜台一定别往里走。</p>
+                </div>
+              </article>
+
+              <article class="arex-step">
+                <div class="arex-photo-wrap">
+                  <picture>
+                    <source srcset="./assets/images/d1-t2-platform.webp" type="image/webp" />
+                    <img src="./assets/images/d1-t2-platform.jpg" alt="仁川机场 T2 A11 始发站普通列车月台与往弘大入口吊牌实景" width="900" height="600" loading="lazy" />
+                  </picture>
+                  <span class="arex-photo-tag">Step 3 · T2 始发站上车直达弘大</span>
+                </div>
+                <div class="arex-step-body">
+                  <div class="arex-step-title">抬头核对「홍대입구 Hongik Univ. 弘大入口」上空车</div>
+                  <p>刷卡下月台后确认黑色吊牌写着<strong>「弘大入口 · 首尔站方向」</strong>。T2 是始发站（A11），上车 <strong>100% 有座 + 空行李架</strong>，刚好闭目养神 1 小时！车厢带中文播报与屏幕，第 10 站 <strong>Hongik Univ.（弘大入口）</strong> 下车即可。</p>
+                </div>
+              </article>
+            </div>
+
+            <p class="arex-credit">实景照片来源：Wikimedia Commons（CC BY-SA 3.0 / 4.0，拍摄于仁川国际机场 T2 及 AREX 机场铁路站）</p>
           </div>
-        </div>
+        </details>
 
         <div class="milestone-strip">
           <span class="milestone-time">06:55 - 07:35</span>
           <div class="milestone-body">
-            <div class="milestone-title">🧳 弘大入口站寄存 4 个行李箱（彻底解放双手）</div>
-            <p class="milestone-desc">在弘大入口站 <strong>3/7 号口寄存柜</strong>或 7 号口 <strong>LuggageQ</strong> 寄存 4 个箱子（若延南民宿房东允许提前放门厅则更省钱省事）。切记<strong>不要拖着大箱子去早饭咖啡店</strong>！</p>
+            <div class="milestone-title">🧳 抵达弘大入口站（B4 层）-> 存 4 个箱子 -> 坐 1 站去孔德站</div>
+            <p class="milestone-desc">AREX 站台在较深的地下 4 层，下车跟 <strong>3 号口 / 7 号口</strong> 指示乘长扶梯上站厅刷卡出站 -> 在 <strong>3/7 号口寄存柜</strong> 或 7 号口 <strong>LuggageQ</strong> 寄存 4 个箱子（若房东允许提前放民宿门厅则更省事）。存完箱子直接回 <strong>AREX / 京义中央线</strong> 坐 <strong>1 站（3 分钟）</strong> 到孔德站吃 Fritz 咖啡，不用绕去 2 号线！</p>
           </div>
         </div>
 
