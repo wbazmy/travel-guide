@@ -9,11 +9,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=8" />
+  <link rel="stylesheet" href="./assets/style.css?v=11" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
-  <script defer src="./assets/app.js?v=4"></script>
-  <script defer src="./assets/maps.js?v=3"></script>
+  <script defer src="./assets/app.js?v=5"></script>
+  <script defer src="./assets/maps.js?v=4"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -51,11 +51,11 @@
         <span class="eyebrow">SEOUL COUNTDOWN 2026 -> 2027 · 6 OPTIONS COMPARED</span>
         <h1>首尔跨年 6 大方案全对比</h1>
         <p class="hero-lead">
-          专为 <strong>2026/12/31 晚（18:00 后出发）</strong>整理的 4 人投票选址指南——从我们的<strong>延南洞民宿（弘大入口站 3 号口）</strong>出发，前 4 个核心地标都能坐 <strong>地铁 2 号线零换乘直达</strong>，每套方案均附从民宿往返路线图与散场避堵策略。
+          最终已选定 <strong>② 东大门 DDP 跨年派对（先去马场洞吃 1++ 韩牛，打车 10 分钟直达 DDP）</strong>；同时完整保留其余 5 套首尔跨年方案对比与延南洞民宿往返路线，方便随时参考备选。
         </p>
         <div class="meta-strip">
-          <span class="meta-pill">跨年夜 <strong>2026/12/31 周四</strong></span>
-          <span class="meta-pill">出发起点 <strong>延南洞民宿（弘大 3 号口）</strong></span>
+          <span class="meta-pill">已选方案 <strong>② 东大门 DDP 跨年（2027 First Light）</strong></span>
+          <span class="meta-pill">晚饭衔接 <strong>马场洞 1++ 韩牛 → 打车 10 分赴 DDP</strong></span>
           <span class="meta-pill">末班车 <strong>跨年夜地铁延至约 02:00</strong></span>
         </div>
       </div>
@@ -65,8 +65,8 @@
     <nav class="toc-bar" aria-label="页内快速导航">
       <a class="toc-pill" href="#sec-map">🗺️ 全景交互地图</a>
       <a class="toc-pill" href="#sec-compare">📊 6 方案一页对比</a>
+      <a class="toc-pill" href="#plan-ddp">✅ 2. DDP 派对（已选）</a>
       <a class="toc-pill" href="#plan-lotte">1. 乐天烟花</a>
-      <a class="toc-pill" href="#plan-ddp">2. DDP 派对</a>
       <a class="toc-pill" href="#plan-myeongdong">3. 明洞大屏</a>
       <a class="toc-pill" href="#plan-bosingak">4. 普信阁敲钟</a>
       <a class="toc-pill" href="#plan-hanriver">5. 汉江游船</a>
@@ -98,8 +98,8 @@
         <!-- Touch-Friendly Map Selector Pills -->
         <div class="map-pill-bar" role="group" aria-label="切换缩放查看跨年方案路线">
           <button type="button" class="map-pill" data-plan="all" aria-pressed="false">🗺️ 全城总览</button>
-          <button type="button" class="map-pill is-active" data-plan="lotte" aria-pressed="true">① 蚕室乐天烟花</button>
-          <button type="button" class="map-pill" data-plan="ddp" aria-pressed="false">② DDP 灯光派对</button>
+          <button type="button" class="map-pill is-active" data-plan="ddp" aria-pressed="true">✅ ② DDP 灯光派对（已选）</button>
+          <button type="button" class="map-pill" data-plan="lotte" aria-pressed="false">① 蚕室乐天烟花</button>
           <button type="button" class="map-pill" data-plan="myeongdong" aria-pressed="false">③ 明洞新世界大屏</button>
           <button type="button" class="map-pill" data-plan="bosingak" aria-pressed="false">④ 普信阁敲钟</button>
           <button type="button" class="map-pill" data-plan="hanriver" aria-pressed="false">⑤ 汉江游船</button>
@@ -109,10 +109,10 @@
         <!-- Live Route Inspector Bar -->
         <div class="map-inspector" aria-live="polite">
           <div class="map-inspector-info">
-            <div class="map-inspector-title" data-inspector-title>蚕室 · 乐天世界塔跨年烟花（① 年度首选 · 2 号线直达 20 站）</div>
-            <p class="map-inspector-meta" data-inspector-meta>10 周年历代最大 28,000 发烟花 + 激光秀 + 圣诞集市；含步行单程约 55-60 分钟。</p>
+            <div class="map-inspector-title" data-inspector-title>东大门 · DDP 灯光秀 &amp; DJ 派对（✅ 已选方案 · 2 号线 9 站约 20 分）</div>
+            <p class="map-inspector-meta" data-inspector-meta>2027 First Light：张基河 Live + 222m 外墙倒数 &amp; 零点屋顶烟花 + 电音 After Party；先吃马场洞 1++ 韩牛再打车 10 分钟直达。</p>
           </div>
-          <a class="map-inspector-cta" href="#plan-lotte" data-inspector-cta>看路线与图文详情 ↓</a>
+          <a class="map-inspector-cta" href="#plan-ddp" data-inspector-cta>看已选方案详情 ↓</a>
         </div>
       </div>
     </section>
@@ -139,18 +139,18 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><a href="#plan-lotte"><strong>① 蚕室乐天塔</strong></a> <span class="badge best">年度首选</span></th>
+              <th scope="row"><a href="#plan-lotte"><strong>① 蚕室乐天塔</strong></a> <span class="badge neutral">烟花最大</span></th>
               <td>2 号线 20 站<br />共约 55-60 分钟</td>
               <td><strong>28,000 发烟花</strong> + 激光秀 + 圣诞集市</td>
               <td>22:30 前可在 Mall 吹暖气；散场极挤</td>
               <td>想看此生难忘大场面烟花</td>
             </tr>
-            <tr>
-              <th scope="row"><a href="#plan-ddp"><strong>② 东大门 DDP</strong></a> <span class="badge good">最潮</span></th>
+            <tr class="is-chosen-row">
+              <th scope="row"><a href="#plan-ddp"><strong>② 东大门 DDP</strong></a> <span class="badge best">✅ 最终选择</span></th>
               <td>2 号线 9 站<br />共约 32-36 分钟</td>
-              <td>曲面巨幕灯光秀 + 午夜烟花 + DJ 派对</td>
-              <td>全程户外偏冷；人多但动线较开阔</td>
-              <td>喜欢电音/时尚/拍照且想近一点</td>
+              <td><strong>张基河 Live + 222m 巨幕倒数 + 屋顶烟花 + DJ 派对</strong></td>
+              <td>旁边 Doota 开至 24:00 取暖；广场开阔</td>
+              <td>顺路吃马场洞韩牛 + 潮流派对 + 返程快</td>
             </tr>
             <tr>
               <th scope="row"><a href="#plan-myeongdong"><strong>③ 明洞广场</strong></a> <span class="badge rose">氛围稳</span></th>
@@ -196,13 +196,13 @@
       <div class="nye-plan-list">
 
         <!-- PLAN 1: LOTTE WORLD TOWER -->
-        <article class="nye-plan-card is-featured" id="plan-lotte">
+        <article class="nye-plan-card" id="plan-lotte">
           <div class="nye-plan-media">
             <picture>
               <source srcset="./assets/images/nye-lotte.webp" type="image/webp" />
               <img src="./assets/images/nye-lotte.jpg" alt="蚕室乐天世界塔与东石村湖跨年烟花插画" width="1200" height="675" loading="lazy" />
             </picture>
-            <span class="nye-plan-rank is-gold">🥇 方案 1 · 10 周年历代最大烟花</span>
+            <span class="nye-plan-rank is-gold">🥇 备选方案 1 · 10 周年历代最大烟花</span>
           </div>
           <div class="nye-plan-body">
             <div class="nye-plan-head">
@@ -293,28 +293,28 @@
           </div>
         </article>
 
-        <!-- PLAN 2: DDP -->
-        <article class="nye-plan-card" id="plan-ddp">
+        <!-- PLAN 2: DDP (CHOSEN FINAL PLAN) -->
+        <article class="nye-plan-card is-chosen" id="plan-ddp">
           <div class="nye-plan-media">
             <picture>
               <source srcset="./assets/images/nye-ddp.webp" type="image/webp" />
               <img src="./assets/images/nye-ddp.jpg" alt="首尔东大门 DDP 跨年灯光投影与烟花派对插画" width="1200" height="675" loading="lazy" />
             </picture>
-            <span class="nye-plan-rank">🥈 方案 2 · 最潮灯光秀 + 烟花派对</span>
+            <span class="nye-plan-rank is-chosen">✅ 我们的最终选择 · 2027 First Light</span>
           </div>
           <div class="nye-plan-body">
             <div class="nye-plan-head">
-              <h3>东大门 · DDP 灯光秀 &amp; DJ 派对</h3>
-              <span class="nye-plan-kr">서울라이트 DDP 새해맞이 카운트다운</span>
+              <h3>东大门 · DDP 灯光秀 &amp; 跨年派对（已选方案）</h3>
+              <span class="nye-plan-kr">서울라이트 DDP 2026 겨울 · 2027 First Light</span>
             </div>
             <p class="nye-plan-lead">
-              扎哈·哈迪德设计的巨型银色曲面建筑化身 222 米户外巨幕：<strong>超震撼裸眼媒体投影 + 零点屋顶烟花 + 现场乐队 &amp; DJ 电音倒数</strong>，全场最年轻潮流，而且离弘大只有蚕室一半路程。
+              <strong>免费免预约、离弘大只有蚕室一半路程！</strong>222 米银色曲面外墙化身跨年裸眼巨幕：<strong>22:30 张基河现场 Live → 23:55 巨幕倒数 &amp; 零点屋顶烟花 → 00:02 HYPNOSIS THERAPY / nævis 电音 After Party</strong>。晚饭顺路先去 3.3 公里外的<strong>马场洞吃 1++ 韩牛</strong>，4 人打车 10 分钟直达 DDP。
             </p>
             <div class="nye-metrics">
-              <div class="nye-metric"><span class="nye-metric-k">民宿单程</span><span class="nye-metric-v">约 32-36 分钟</span></div>
-              <div class="nye-metric"><span class="nye-metric-k">烟花规模</span><span class="nye-metric-v">★★★☆☆ 屋顶烟花</span></div>
-              <div class="nye-metric"><span class="nye-metric-k">避寒友好</span><span class="nye-metric-v">★★☆☆☆ 户外广场</span></div>
-              <div class="nye-metric"><span class="nye-metric-k">拥挤程度</span><span class="nye-metric-v">★★★☆☆ 广场开阔</span></div>
+              <div class="nye-metric"><span class="nye-metric-k">回民宿时间</span><span class="nye-metric-v">2 号线 9 站 · 约 20 分</span></div>
+              <div class="nye-metric"><span class="nye-metric-k">晚饭衔接</span><span class="nye-metric-v">马场洞打车 8-12 分</span></div>
+              <div class="nye-metric"><span class="nye-metric-k">取暖去处</span><span class="nye-metric-v">Doota Mall 开至 24:00</span></div>
+              <div class="nye-metric"><span class="nye-metric-k">门票费用</span><span class="nye-metric-v">免费 · 无需预约</span></div>
             </div>
 
             <div class="route-box">
@@ -370,18 +370,22 @@
 
             <div class="nye-detail-grid">
               <div class="nye-subbox">
-                <div class="nye-subbox-title">✨ 玩法节奏 &amp; 晚饭推荐</div>
+                <div class="nye-subbox-title">✨ 我们的 12/31 最终节奏</div>
                 <ul>
-                  <li><strong>晚饭超顺路：</strong>走去附近「陈玉华一只鸡」或广藏市场吃热乎宵夜，也可在旁边的东大门现代奥莱 / Doota 吹暖气逛街。</li>
-                  <li><strong>23:00 - 00:30 倒数：</strong>主广场看外墙投影、倒数烟花与 DJ 蹦迪，氛围像露天跨年音乐节。</li>
+                  <li><strong>18:00 - 20:50 晚饭：</strong>马场洞畜产品市场 1 楼挑 <strong>1++ 韩牛拼盘</strong>上 2 楼炭火代烤（自然畜产 / 天空畜产 / 88 黄金韩牛 / 人生韩牛），人均约 250-320 元。</li>
+                  <li><strong>21:00 - 22:15 取暖回血：</strong>马场洞西门 4 人打车 10 分钟到 DDP，先去马路对面 <strong>Doota Mall（营业至 24:00）</strong>喝热饮上厕所。</li>
+                  <li><strong>22:30 - 01:00 跨年：</strong>和谐广场看 <strong>张基河 Live → 零点屋顶烟花 → 电音 After Party</strong>，散场绕 13/14 号口 2 号线直达弘大。</li>
                 </ul>
               </div>
               <div class="nye-subbox warn">
                 <div class="nye-subbox-title">⚠️ 真实避坑提醒</div>
                 <ul>
-                  <li>烟花是建筑屋顶燃放，<strong>体量远小于乐天世界塔 28,000 发</strong>；亮点核心在灯光艺术 + DJ 氛围。</li>
-                  <li>23:00 后广场无遮挡，同样需要做好全套防风保暖。</li>
+                  <li>烟花是建筑屋顶燃放，体量小于蚕室乐天 28,000 发，但胜在 <strong>222m 巨幕投影 + Live 派对 + 返程少花一半时间</strong>。</li>
+                  <li>22:15 出去占机位前务必贴满暖宝宝，散场切记避开 1 号口改走 13/14 号口。</li>
                 </ul>
+                <div style="margin-block-start:0.65rem;">
+                  <a class="map-ext-btn" href="./index.html#phase-nye" style="border-color:var(--sage);color:var(--sage);font-weight:700;">去总攻略看 4 家韩牛店实景图 &amp; 完整时间表 →</a>
+                </div>
               </div>
             </div>
           </div>
@@ -747,28 +751,28 @@
       </div>
     </section>
 
-    <!-- Section 4: Decision Guide & NYE Survival Checklist -->
+    <!-- Section 4: Final Choice Summary & NYE Survival Checklist -->
     <section class="section" id="sec-prep">
       <div class="section-header">
         <span class="section-num">04</span>
-        <h2>4 人投票参考 &amp; 跨年夜保命清单</h2>
+        <h2>最终方案与备选切换 &amp; 跨夜保命清单</h2>
       </div>
 
       <div class="grid-3" style="margin-block-end:1rem;">
-        <div class="rule-card">
-          <div class="rule-kicker">最推荐 · 仪式感拉满</div>
-          <h3>选 ① 蚕室乐天世界塔</h3>
-          <p>今年刚好 10 周年 28,000 发历代最大烟花，错过再等很多年；22:30 前躲在乐天 Mall 吃饭逛集市吹暖气，再出去看烟花。</p>
+        <div class="rule-card" style="border-color:var(--sage);background:#f6fbf8;">
+          <div class="rule-kicker" style="color:var(--sage);">✅ 已选方案 · 马场洞 + DDP</div>
+          <h3>② 东大门 DDP 跨年派对</h3>
+          <p>18:00 赴马场洞吃 1++ 韩牛 → 打车 10 分钟直达 DDP，Doota 取暖后看张基河 Live 与零点屋顶烟花，散场 20 分钟回弘大。</p>
         </div>
         <div class="rule-card">
-          <div class="rule-kicker">平衡派 · 近一半路程</div>
-          <h3>选 ② DDP 或 ③ 明洞</h3>
-          <p>想要烟花 + 电音派对选 DDP（20 分钟直达）；想顺便搞定明洞换钱逛吃看大屏选明洞广场（14 分钟直达）。</p>
+          <div class="rule-kicker">备选大场面 · 烟花控</div>
+          <h3>① 蚕室乐天 或 ③ 明洞</h3>
+          <p>若临时改主意想看 28,000 发超大烟花可切蚕室（单程约 1 小时）；想顺路逛夜市看 3D 大屏可切明洞（14 分钟直达）。</p>
         </div>
         <div class="rule-card">
-          <div class="rule-kicker">护体派 · 体力优先</div>
-          <h3>选 ⑥ 延南 / 弘大</h3>
-          <p>04:30 红眼落地怕扛不住零下寒风？留延南洞吃顿好烤肉 + 小酒馆干杯跨年，随时 10 分钟回床睡到自然醒。</p>
+          <div class="rule-kicker">备选护体 · 体力优先</div>
+          <h3>⑥ 延南 / 弘大本地跨年</h3>
+          <p>若红眼落地当天实在扛不住零下寒风，留在延南洞吃烤肉小酒馆干杯跨年，10 分钟回床睡到自然醒。</p>
         </div>
       </div>
 

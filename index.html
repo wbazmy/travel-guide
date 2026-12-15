@@ -9,11 +9,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=10" />
+  <link rel="stylesheet" href="./assets/style.css?v=11" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=5"></script>
-  <script defer src="./assets/maps.js?v=3"></script>
+  <script defer src="./assets/maps.js?v=4"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -103,9 +103,9 @@
             </picture>
           </div>
           <div class="portal-body">
-            <span class="badge good" style="width:fit-content;">12/31 跨年选址</span>
+            <span class="badge good" style="width:fit-content;">12/31 跨年 · 已选 DDP</span>
             <h3>首尔跨年 6 大方案对比</h3>
-            <p>蚕室乐天 28,000 发烟花、DDP 灯光派对、明洞大屏、普信阁敲钟、汉江游船与延南躺平全对比，附全景交互地图与民宿路线图。</p>
+            <p>已锁定「② 东大门 DDP 跨年派对（先吃马场洞韩牛）」；保留全 6 套方案地图与路线对比，方便随时查备选。</p>
             <span class="portal-cta">进入跨年方案对比 →</span>
           </div>
         </a>
@@ -167,8 +167,8 @@
           <span class="day-tab-top">
             <span class="day-tab-kicker">DAY 1 · 12/31 周四</span>
           </span>
-          <span class="day-tab-title">弘大 &amp; 延南零折返 + 跨年</span>
-          <span class="day-tab-sub">落地咖啡 -> 弘大逛吃 -> 延南买包吃盐面包 -> 补觉跨年</span>
+          <span class="day-tab-title">弘大 &amp; 延南 + 马场洞 DDP 跨年</span>
+          <span class="day-tab-sub">早饭咖啡 -> 弘大延南逛买 -> 马场洞 1++ 韩牛 -> DDP 跨年</span>
         </button>
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">
@@ -709,19 +709,333 @@
           </article>
         </div>
 
-        <!-- PHASE 4: NYE EVENING BRIDGE -->
-        <div class="phase-heading">
-          <span class="phase-pill">🎆 阶段四 · 18:00 - 01:30｜2026 -> 2027 首尔跨年夜</span>
+        <!-- PHASE 4: NYE EVENING FULL GUIDE (MAJANG-DONG HANWOO + DDP COUNTDOWN) -->
+        <div class="phase-heading" id="phase-nye">
+          <span class="phase-pill">🎆 阶段四 · 18:00 - 01:30｜马场洞 1++ 韩牛晚餐 &amp; 东大门 DDP 跨年</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
-        <div class="nye-bridge-card">
-          <div class="nye-bridge-copy">
-            <div class="nye-bridge-kicker">NEW YEAR'S EVE COUNTDOWN · 6 OPTIONS READY</div>
-            <h3>跨年夜去哪儿？先看 6 大方案全景对比</h3>
-            <p>已整理蚕室乐天 28,000 发烟花、东大门 DDP 派对、明洞大屏、普信阁敲钟、汉江游船与延南躺平 6 套完整方案，每套附从延南民宿出发的地铁/打车路线图。</p>
+        <!-- Day 1 Evening Interactive Map (Yeonnam -> Majang-dong 4 Shops -> DDP / Doota -> Return) -->
+        <div class="d1-map-card" data-d1-nye-leaflet style="margin-block-end:0.95rem;">
+          <div class="map-toolbar">
+            <div class="nye-map-legend" style="margin-block-end:0;" aria-label="跨年夜路线图例">
+              <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>去程 &amp; 散场地铁 2 号线</span>
+              <span class="legend-item"><span class="legend-line" style="background:#c46246;border-bottom:2px dashed #c46246;height:0;"></span>马场洞 → DDP 4 人打车（约 10 分钟）</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#315675;"></span>DDP 跨年 &amp; 取暖点</span>
+            </div>
           </div>
-          <a class="nye-bridge-cta" href="./nye.html">进入跨年方案对比页 →</a>
+
+          <div class="nye-map-stage">
+            <div id="d1-nye-leaflet-map" class="leaflet-canvas" role="region" aria-label="12/31 跨年夜延南洞至马场洞与东大门 DDP 真实交互路线地图"></div>
+          </div>
+
+          <div class="map-pill-bar" role="group" aria-label="按跨夜阶段缩放地图">
+            <button type="button" class="map-pill is-active" data-nyefilter="all" aria-pressed="true">🗺️ 跨夜全程闭环</button>
+            <button type="button" class="map-pill" data-nyefilter="majang" aria-pressed="false">🥩 马场洞 4 家店位置</button>
+            <button type="button" class="map-pill" data-nyefilter="ddp" aria-pressed="false">🎆 DDP 广场 · Doota 取暖 · 13/14 号口</button>
+          </div>
+
+          <div class="map-inspector" aria-live="polite">
+            <div class="map-inspector-info">
+              <div class="map-inspector-title" data-d1nye-title>18:00 延南出发 → 马场洞 1++ 韩牛 → 打车 10 分钟赴东大门 DDP 跨年</div>
+              <p class="map-inspector-meta" data-d1nye-meta>2 号线至往十里转马场洞西门吃韩牛，饭后 4 人拼车 3.3 公里直达 DDP；散场走 13/14 号口 2 号线 20 分钟直达弘大。</p>
+            </div>
+            <a class="map-inspector-cta" href="#stop-majang" data-d1nye-cta>看晚间详情 ↓</a>
+          </div>
+        </div>
+
+        <div class="stop-list">
+          <!-- Stop 11: Majang-dong 1++ Hanwoo -->
+          <article class="stop-card is-meal" id="stop-majang">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d1-majang-westgate.webp" type="image/webp" />
+                <img src="./assets/images/d1-majang-westgate.jpg" alt="首尔马场畜产品市场西门入口实景与 3F 炭火代烤招牌" width="801" height="600" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge is-meal">⑪ 18:00 - 20:50 · 跨年大餐</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚇 弘大 2 号线 → 往十里（12 站 24 分）→ 换 5 号线 1 站马场站，或往十里打车 5 分直达西门</span>
+                  <span class="badge rose">1++ 顶级韩牛自由</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>马场畜产品市场 · 1 楼挑肉 2 楼炭烤</h3>
+                  <span class="stop-kr" id="kr-majang">마장축산물시장 서문</span>
+                </div>
+                <p class="stop-desc">
+                  18:00 准时从延南洞出发，约 <strong>18:40 抵达市场西门</strong>。在 1 楼认准口碑精肉铺亲手挑一盒现切 <strong>1++（No.9）雪花拼盘</strong>，老板会直接带你上 2/3 楼合作炭火餐厅（如西门旁的 <strong>고기익는마을</strong>）开烤，比明洞/江南同级别韩牛省近一半。
+                </p>
+              </div>
+              <div class="stop-foot">
+                <span>1F 精肉铺多开至 20:30-21:00 · 建议 19:30 前挑完肉上楼</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-westgate">📍 地图看西门</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-majang">复制西门韩文</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EC%84%9C%EB%AC%B8" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4 Vetted Majang-dong Butcher Shops with Real Storefront Photos -->
+        <div class="majang-block" id="majang-shops">
+          <div class="majang-block-head">
+            <div>
+              <h4>🥩 马场洞 4 家高口碑门店实景图（认招牌进店，避开路边拉客摊）</h4>
+              <p class="majang-block-sub">前 3 家为「1 楼挑 1++ 拼盘 → 2/3 楼炭火代烤」；第 4 家为西门外独立冷柜精肉餐厅（环境更干净）。</p>
+            </div>
+            <span class="badge best">人均约 250-320 元</span>
+          </div>
+
+          <div class="majang-grid">
+            <!-- Shop A: Jayeon -->
+            <article class="majang-shop-card is-primary" id="shop-jayeon">
+              <div class="majang-shop-photo">
+                <picture>
+                  <source srcset="./assets/images/d1-majang-jayeon.webp" type="image/webp" />
+                  <img src="./assets/images/d1-majang-jayeon.jpg" alt="马场洞自然畜产真实门店红底招牌实景" width="840" height="612" loading="lazy" />
+                </picture>
+                <span class="majang-shop-tag is-top">首选 · 双端口碑王</span>
+              </div>
+              <div class="majang-shop-body">
+                <div>
+                  <div class="majang-shop-title">
+                    <h5>自然畜产</h5>
+                    <span class="stop-kr" id="kr-jayeon">자연축산</span>
+                  </div>
+                  <div class="majang-shop-meta">营业 09:00-21:00 · 고산자로24길 13, 1F（西门内侧）</div>
+                  <p class="majang-shop-desc">小红书与本地老牌人气店，对外国游客熟门熟路、明码标价。1++ 雪花拼盘品质稳，买完常送生拌牛肉或牛胸肉，老板亲自带上合作炭火店（고기익는마을）。</p>
+                </div>
+                <div class="majang-shop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-jayeon">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-jayeon">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9E%90%EC%97%B0%EC%B6%95%EC%82%B0" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Shop B: Haneul -->
+            <article class="majang-shop-card" id="shop-haneul">
+              <div class="majang-shop-photo">
+                <picture>
+                  <source srcset="./assets/images/d1-majang-haneul.webp" type="image/webp" />
+                  <img src="./assets/images/d1-majang-haneul.jpg" alt="马场洞天空畜产真实门店蓝字招牌实景" width="879" height="600" loading="lazy" />
+                </picture>
+                <span class="majang-shop-tag">自然畜产隔壁 · 无缝平替</span>
+              </div>
+              <div class="majang-shop-body">
+                <div>
+                  <div class="majang-shop-title">
+                    <h5>天空畜产</h5>
+                    <span class="stop-kr" id="kr-haneul">하늘축산</span>
+                  </div>
+                  <div class="majang-shop-meta">营业 09:00-21:00 · 고산자로24길 11, 1F（西门 3 区）</div>
+                  <p class="majang-shop-desc">就在自然畜产隔壁两步！1++ 肋眼、雪花肩胛与稀有虾肉（새우살）部位全、送肉大方。如果自然畜产排队等切肉，直接进这家即可。</p>
+                </div>
+                <div class="majang-shop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-haneul">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-haneul">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%ED%95%98%EB%8A%98%EC%B6%95%EC%82%B0" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Shop C: 88 Golden Hanwoo -->
+            <article class="majang-shop-card" id="shop-gold88">
+              <div class="majang-shop-photo">
+                <picture>
+                  <source srcset="./assets/images/d1-majang-gold88.webp" type="image/webp" />
+                  <img src="./assets/images/d1-majang-gold88.jpg" alt="马场洞 88 黄金韩牛真实门店招牌与鲜肉柜台实景" width="504" height="576" style="object-position:center 12%;" loading="lazy" />
+                </picture>
+                <span class="majang-shop-tag">零套路口碑黑马</span>
+              </div>
+              <div class="majang-shop-body">
+                <div>
+                  <div class="majang-shop-title">
+                    <h5>88 黄金韩牛</h5>
+                    <span class="stop-kr" id="kr-gold88">팔팔황금한우</span>
+                  </div>
+                  <div class="majang-shop-meta">营业 09:00-20:30（建议 19:30 前到）· 마장로37길 43, 1F</div>
+                  <p class="majang-shop-desc">本地与海外游客清一色好评“完全不硬推贵肉、甚至会劝你少买点够吃就行”。店面整洁明亮，专攻顶级 1++ No.9 现挑现切，买完同样带去合作 2 楼炭烤。</p>
+                </div>
+                <div class="majang-shop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-gold88">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-gold88">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%8C%94%ED%8C%94%ED%99%A9%EA%B8%88%ED%95%9C%EC%9A%B0" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Shop D: Insaeng Hanwoo -->
+            <article class="majang-shop-card" id="shop-insaeng">
+              <div class="majang-shop-photo">
+                <picture>
+                  <source srcset="./assets/images/d1-majang-insaeng.webp" type="image/webp" />
+                  <img src="./assets/images/d1-majang-insaeng.jpg" alt="马场洞人生韩牛真实门店入口标牌实景" width="900" height="675" loading="lazy" />
+                </picture>
+                <span class="majang-shop-tag">干净环境 · 晚到备选</span>
+              </div>
+              <div class="majang-shop-body">
+                <div>
+                  <div class="majang-shop-title">
+                    <h5>人生韩牛</h5>
+                    <span class="stop-kr" id="kr-insaeng">인생한우</span>
+                  </div>
+                  <div class="majang-shop-meta">营业 11:00-21:50（最后点单 20:40）· 마장로31길 43, 2F</div>
+                  <p class="majang-shop-desc">西门外主路边英智大厦 2F。不用拎肉穿市场找楼，进店在冷柜自选 1++ 水熟拼盘直接坐下炭烤，环境比市场 2 楼干净，送生拌牛肉与全套泡菜/茗荑叶。</p>
+                </div>
+                <div class="majang-shop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-insaeng">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-insaeng">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9D%B8%EC%83%9D%ED%95%9C%EC%9A%B0" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4-Person Buying Formula & Pitfall Tips -->
+          <div class="order-formula-grid">
+            <div class="order-box">
+              <div class="order-box-title">⚖️ 4 人买肉克重与预算公式</div>
+              <ul>
+                <li><strong>买肉量：</strong>1++ 韩牛油脂极厚很顶饱，<strong>4 人买 900g-1.2kg 拼盘</strong>（约 15-19 万韩元）最舒服。</li>
+                <li><strong>2 楼代烤费：</strong>席位炭火费 <strong>6,000-7,000 韩元/人</strong>（生菜、泡菜、洋葱丝无限续），再点 1-2 锅大酱汤 / 冷面 / 白米饭。</li>
+                <li><strong>合计花销：</strong><strong>人均约 250-320 元人民币</strong>（备一点韩元现金，部分 1 楼铺子现金更好抹零或加送肉，刷卡也均支持）。</li>
+              </ul>
+            </div>
+            <div class="order-box is-warn">
+              <div class="order-box-title">🔥 烤肉顺序 &amp; 防踩雷 3 铁律</div>
+              <ul>
+                <li><strong>先瘦后肥：</strong>先烤菲力（<code>안심</code>）和西冷（<code>채끝</code>），最后烤油脂炸裂的雪花肩胛（<code>살치살</code>）和虾肉（<code>새우살</code>）。</li>
+                <li><strong>5-6 分熟即夹：</strong>炭火极旺，<strong>吃一片烤一片</strong>、表面微粉立刻入口，切忌全盘倒上去烤老。</li>
+                <li><strong>隐藏吃法：</strong>把老板送的边角汤肉交给 2 楼姨母煮一锅 <strong>韩牛大酱汤（된장찌개）</strong>配米饭，解腻封神！</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- One-tap Korean Ordering Sentence -->
+          <div class="kr-order-bar">
+            <div class="kr-order-copy">
+              <div class="kr-order-label">💬 挑肉直接给老板看 / 复制这段韩文</div>
+              <p class="kr-order-kr" id="kr-majang-order">투뿔(1++) 한우 모듬 4명 먹을 만큼 추천해 주세요. 안심, 채끝, 꽃등심, 살치살(새우살) 넣어주세요.</p>
+              <p class="kr-order-zh">中文意思：请按 4 人份推荐 1++ 韩牛拼盘，帮我们搭一点菲力、西冷、雪花肋眼和雪花肩胛/虾肉。</p>
+            </div>
+            <div class="stop-actions">
+              <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-majang-order">复制韩文点单句</button><span class="copy-toast" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 12: Dongdaemun DDP Countdown 2027 First Light -->
+        <div class="stop-list" style="margin-block-start:1rem;">
+          <article class="stop-card" id="stop-ddp">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/nye-ddp.webp" type="image/webp" />
+                <img src="./assets/images/nye-ddp.jpg" alt="首尔东大门 DDP 跨年 222 米外墙灯光投影与屋顶烟花派对插画" width="1200" height="675" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge" style="background:rgba(49,86,117,0.94);">⑫ 20:50 - 01:20 · 跨年主会场</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚕 马场洞西门 4 人打车 8-12 分钟直达 DDP（约 6,000-8,000 韩元/车，人均不到 10 元）</span>
+                  <span class="badge good">免费 · 免预约</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>东大门 DDP 跨年派对 · 2027 First Light</h3>
+                  <span class="stop-kr" id="kr-ddp">동대문디자인플라자 어울림광장</span>
+                </div>
+                <p class="stop-desc">
+                  吃完韩牛从马场洞西门叫车仅 3.3 公里即达！222 米巨型银色曲面外墙化身跨年裸眼巨幕：<strong>张基河现场 Live + 零点外墙倒数 &amp; 屋顶烟花 + 电音 After Party</strong>。到达太早别在户外吹冷风，先钻马路对面 <strong>Doota Mall（开至 24:00）</strong>喝热饮吹暖气。
+                </p>
+              </div>
+              <div class="stop-foot">
+                <span>主场地：DDP 和谐广场（어울림광장）· 散场地铁延至约 02:00</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-nye="nye-ddp">📍 地图看 DDP</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-ddp">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- DDP 2026/12/31 Detailed Execution Timetable & Logistics -->
+        <div class="majang-block" id="ddp-guide">
+          <div class="majang-block-head">
+            <div>
+              <h4>🎇 2026/12/31 DDP 跨年夜逐时段实操手册</h4>
+              <p class="majang-block-sub">按「室内取暖 → 占机位 → 零点烟花 → 避堵进站」四步执行，少吹 1 小时冷风、散场快人一步。</p>
+            </div>
+            <span class="badge best">2 号线 20 分钟直达弘大</span>
+          </div>
+
+          <div class="nye-timetable">
+            <div class="nye-slot">
+              <span class="nye-slot-time">21:00 - 22:15</span>
+              <div class="nye-slot-content">
+                <strong>先看冬季灯光秀 → 进 Doota Mall 取暖上厕所：</strong>抵达后先拍一轮 DDP 常规冬季媒体外墙（18:00-22:00），随后直接过街进 <strong>Doota Mall（营业至 24:00）</strong>吹暖气（2F 星巴克 / 4F Twosome Place / B1 Compose Coffee）。<strong>务必在 22:10 前去 Doota 各层或 DDP 市场 B2 层上好洗手间</strong>，并给脚底和手机背面贴上暖宝宝。
+              </div>
+            </div>
+            <div class="nye-slot">
+              <span class="nye-slot-time">22:15 - 22:30</span>
+              <div class="nye-slot-content">
+                <strong>选对观演机位：</strong>想要露天音乐节氛围冲 <strong>和谐广场（어울림광장）正前方</strong>；想把 <strong>222 米巨幕倒数 + 屋顶烟花</strong> 完整拍进同框且不被挤，站 <strong>设计街外侧开阔处或广场后方微高缓坡</strong> 体验最佳。
+              </div>
+            </div>
+            <div class="nye-slot">
+              <span class="nye-slot-time">22:30 - 23:55</span>
+              <div class="nye-slot-content">
+                <strong>跨年主舞台 Live：</strong>韩国人气音乐人 <strong>张基河（장기하）</strong> 现场演出，气氛逐步拉满。
+              </div>
+            </div>
+            <div class="nye-slot is-peak">
+              <span class="nye-slot-time">23:55 - 00:02</span>
+              <div class="nye-slot-content">
+                <strong>🎆 2027 零点倒数 &amp; 屋顶烟花秀：</strong>Kakao Friends × Hechi「Counting Stars」巨幕倒数同步绽放零点屋顶烟花，一起迎接 2027 年！
+              </div>
+            </div>
+            <div class="nye-slot">
+              <span class="nye-slot-time">00:02 - 01:00</span>
+              <div class="nye-slot-content">
+                <strong>跨年电音 After Party：</strong><strong>HYPNOSIS THERAPY</strong> 舞台 &amp; SM 虚拟艺人 <strong>nævis</strong> 媒体投影 DJ 秀；蹦完过瘾后随时撤离，不必硬撑到散场最高峰。
+              </div>
+            </div>
+            <div class="nye-slot">
+              <span class="nye-slot-time">00:35 - 01:20</span>
+              <div class="nye-slot-content">
+                <strong>🚇 散场避堵回延南：</strong>别去人挤人的地铁 1 号口！步行 3 分钟绕至 <strong>13 / 14 号口（Doota / 现代奥莱侧）</strong>进站，乘 <strong>2 号线内线 9 站约 20 分钟直达弘大入口站</strong>（跨年夜地铁延至约 02:00，T-money 提前留足 10,000 韩元以上余额，免排队充值）。
+              </div>
+            </div>
+          </div>
+
+          <div class="order-formula-grid">
+            <div class="order-box">
+              <div class="order-box-title">🧣 户外站立 2 小时防寒要点</div>
+              <ul>
+                <li>长款防风羽绒服 + 保暖内衣 + 帽子/围巾/手套全副武装；</li>
+                <li>脚底暖贴 + 身上暖贴 + <strong>手机背面贴一片暖宝宝</strong>（零下拍视频掉电极快）；</li>
+                <li>满电充电宝随身带，出发前检查 T-money 余额。</li>
+              </ul>
+            </div>
+            <div class="order-box">
+              <div class="order-box-title">📍 关键地标快速导航</div>
+              <ul>
+                <li><strong>Doota Mall 取暖点：</strong>开至 24:00，紧邻 DDP 西北侧 <button type="button" class="stop-copy-btn" data-focus-nye="nye-doota" style="margin-inline-start:0.25rem;">地图定位</button></li>
+                <li><strong>避堵返程进站口：</strong>东大门历史文化公园站 13/14 号口 <button type="button" class="stop-copy-btn" data-focus-nye="nye-exit14" style="margin-inline-start:0.25rem;">地图定位</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="nye-alt-footer-bar">
+          <p>想顺便看蚕室乐天烟花、明洞大屏、普信阁等其他 5 套首尔跨年备选对比？</p>
+          <a class="map-ext-btn" href="./nye.html">查看 6 大跨年方案全景对比 →</a>
         </div>
       </div>
 

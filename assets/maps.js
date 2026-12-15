@@ -316,6 +316,219 @@
   }
 
   /* ========================================================================
+     1B. DAY 1 EVENING NYE LOOP MAP: YEONNAM -> MAJANG-DONG -> DDP (index.html)
+     ======================================================================== */
+  const d1NyeContainer = document.querySelector('[data-d1-nye-leaflet]');
+  if (d1NyeContainer) {
+    const mapEl = d1NyeContainer.querySelector('#d1-nye-leaflet-map');
+    const map = L.map(mapEl, {
+      center: [37.565, 126.985],
+      zoom: 12,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+    addWarmBaseLayer(map);
+
+    const ORIGIN = [37.56230, 126.92240]; // General Yeonnam-dong area (privacy-safe)
+    const HONGIK = [37.55752, 126.92495];
+    const WANGSIMNI = [37.56113, 127.03547];
+    const MAJANG_WEST = [37.57040, 127.03820];
+    const DDP_PLAZA = [37.56707, 127.00990];
+    const DOOTA = [37.56883, 127.00877];
+    const EXIT14 = [37.56665, 127.00765];
+
+    // Outbound Line 2 Hongdae -> Wangsimni -> Majang West Gate
+    const ROUTE_OUT = [
+      ORIGIN, HONGIK,
+      [37.55513, 126.93689], // Sinchon
+      [37.55673, 126.94589], // Ewha
+      [37.55734, 126.95614], // Ahyeon
+      [37.55970, 126.96367], // Chungjeongno
+      [37.56323, 126.97484], // City Hall
+      [37.56590, 126.98178], // Euljiro 1-ga
+      [37.56630, 126.99100], // Euljiro 3-ga
+      [37.56694, 126.99808], // Euljiro 4-ga
+      [37.56514, 127.00790], // DDP Station
+      [37.56597, 127.01782], // Sindang
+      WANGSIMNI,
+      [37.56610, 127.04297], // Majang Station (Line 5)
+      MAJANG_WEST,
+    ];
+
+    // Taxi 4 people Majang West Gate -> DDP / Doota (3.3 km, 8-12 min)
+    const ROUTE_TAXI = [
+      MAJANG_WEST,
+      [37.57060, 127.03050],
+      [37.56980, 127.02200],
+      [37.56920, 127.01400],
+      DDP_PLAZA,
+    ];
+
+    const polyOut = L.polyline(ROUTE_OUT, { color: '#2d8a56', weight: 4, opacity: 0.85 }).addTo(map);
+    const polyTaxi = L.polyline(ROUTE_TAXI, { color: '#c46246', weight: 4.5, dashArray: '8 6', opacity: 0.95 }).addTo(map);
+
+    const NYE_EVENING_STOPS = [
+      {
+        id: 'nye-origin', group: 'all', label: '宿', variant: 'ink',
+        coords: ORIGIN,
+        time: '18:00 出发 · 01:20 返回',
+        title: '延南洞民宿片区（弘大 3 号口）',
+        desc: '18:00 坐 2 号线赴马场洞吃韩牛；跨完年从 DDP 13/14 号口 2 号线 20 分钟直达回来。',
+        anchor: 'stop-checkin',
+      },
+      {
+        id: 'nye-westgate', group: 'majang', label: '西', variant: 'terra',
+        coords: MAJANG_WEST,
+        time: '⑪ 18:40 抵达 · 认准大牛头拱门',
+        title: '马场畜产品市场西门（마장축산물시장 서문）',
+        desc: '从往十里打车 5 分钟直达西门；自然畜产与天空畜产就在西门进去的 3 区内侧。',
+        img: './assets/images/d1-majang-westgate.webp',
+        anchor: 'stop-majang',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EC%84%9C%EB%AC%B8',
+      },
+      {
+        id: 'nye-jayeon', group: 'majang', label: '自', variant: 'rose',
+        coords: [37.56985, 127.03909],
+        time: '推荐 ① · 09:00-21:00',
+        title: '自然畜产（자연축산）',
+        desc: '고산자로24길 13, 1F｜口碑最稳老牌 1++ 精肉铺，买完老板亲带去 2/3 楼炭火店。',
+        img: './assets/images/d1-majang-jayeon.webp',
+        anchor: 'shop-jayeon',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9E%90%EC%97%B0%EC%B6%95%EC%82%B0',
+      },
+      {
+        id: 'nye-haneul', group: 'majang', label: '天', variant: 'cobalt',
+        coords: [37.56975, 127.03892],
+        time: '推荐 ② · 09:00-21:00',
+        title: '天空畜产（하늘축산）',
+        desc: '고산자로24길 11, 1F｜就在自然畜产隔壁，1++ 雪花与虾肉全，排队时无缝平替。',
+        img: './assets/images/d1-majang-haneul.webp',
+        anchor: 'shop-haneul',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%ED%95%98%EB%8A%98%EC%B6%95%EC%82%B0',
+      },
+      {
+        id: 'nye-gold88', group: 'majang', label: '88', variant: 'amber',
+        coords: [37.56933, 127.04107],
+        time: '推荐 ③ · 09:00-20:30',
+        title: '88 黄金韩牛（팔팔황금한우）',
+        desc: '마장로37길 43, 1F｜主打顶级 1++ No.9 现挑现切，零套路实在推荐。',
+        img: './assets/images/d1-majang-gold88.webp',
+        anchor: 'shop-gold88',
+        naver: 'https://map.naver.com/p/search/%ED%8C%94%ED%8C%94%ED%99%A9%EA%B8%88%ED%95%9C%EC%9A%B0',
+      },
+      {
+        id: 'nye-insaeng', group: 'majang', label: '人', variant: 'sage',
+        coords: [37.56840, 127.03950],
+        time: '推荐 ④ · 11:00-21:50',
+        title: '人生韩牛（인생한우）',
+        desc: '마장로31길 43, 2F｜西门外独立冷柜精肉餐厅，环境干净且营业更晚（最后点单 20:40）。',
+        img: './assets/images/d1-majang-insaeng.webp',
+        anchor: 'shop-insaeng',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9D%B8%EC%83%9D%ED%95%9C%EC%9A%B0',
+      },
+      {
+        id: 'nye-ddp', group: 'ddp', label: '⑫', variant: 'cobalt',
+        coords: DDP_PLAZA,
+        time: '⑫ 22:30 - 01:00 · 跨年主会场',
+        title: '东大门 DDP 和谐广场（2027 First Light）',
+        desc: '张基河 Live + 222m 外墙倒数 & 零点屋顶烟花 + 电音 After Party（免费免预约）。',
+        img: './assets/images/nye-ddp.webp',
+        anchor: 'stop-ddp',
+        naver: 'https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90',
+      },
+      {
+        id: 'nye-doota', group: 'ddp', label: '暖', variant: 'amber',
+        coords: DOOTA,
+        time: '21:00 - 22:15 取暖 & 洗手间',
+        title: 'Doota Mall（营业至 24:00）',
+        desc: '紧邻 DDP 西北侧！2F 星巴克 / 4F Twosome Place 喝热饮吹暖气，22:10 前在此上好厕所。',
+        anchor: 'ddp-guide',
+        naver: 'https://map.naver.com/p/search/%EB%91%90%ED%83%80%EB%AA%B0',
+      },
+      {
+        id: 'nye-exit14', group: 'ddp', label: '14', variant: 'metro',
+        coords: EXIT14,
+        time: '00:35 - 01:20 · 散场避堵进站口',
+        title: '东大门历史文化公园站 13 / 14 号口',
+        desc: '避开极挤的 1 号口，步行 3 分钟绕至 13/14 号口进 2 号线，9 站约 20 分钟直达弘大！',
+        anchor: 'ddp-guide',
+        naver: 'https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD%EC%82%AC%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90%EC%97%AD+14%EB%B2%88%EC%B6%9C%EA%B5%AC',
+      },
+    ];
+
+    const nyeMarkerById = new Map();
+    const nyeTitleEl = d1NyeContainer.querySelector('[data-d1nye-title]');
+    const nyeMetaEl = d1NyeContainer.querySelector('[data-d1nye-meta]');
+    const nyeCtaEl = d1NyeContainer.querySelector('[data-d1nye-cta]');
+
+    function updateNyeInspector(stop) {
+      if (nyeTitleEl) nyeTitleEl.textContent = `${stop.time}｜${stop.title}`;
+      if (nyeMetaEl) nyeMetaEl.textContent = stop.desc;
+      if (nyeCtaEl && stop.anchor) nyeCtaEl.setAttribute('href', `#${stop.anchor}`);
+    }
+
+    NYE_EVENING_STOPS.forEach((stop) => {
+      const m = L.marker(stop.coords, {
+        icon: makePinIcon(stop.label, stop.variant, false),
+        zIndexOffset: stop.id === 'nye-ddp' || stop.id === 'nye-jayeon' ? 200 : 0,
+      })
+        .addTo(map)
+        .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
+      m.on('click', () => updateNyeInspector(stop));
+      nyeMarkerById.set(stop.id, { marker: m, stop });
+    });
+
+    const fullEveningBounds = L.latLngBounds([ORIGIN, [37.5715, 127.0445], [37.5540, 126.9220]]);
+    map.fitBounds(fullEveningBounds, { padding: [28, 28] });
+
+    const nyePills = Array.from(d1NyeContainer.querySelectorAll('.map-pill[data-nyefilter]'));
+    function applyNyeFilter(group) {
+      nyePills.forEach((pill) => {
+        const on = pill.dataset.nyefilter === group;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      if (group === 'all') {
+        polyOut.setStyle({ opacity: 0.85 });
+        polyTaxi.setStyle({ opacity: 0.95 });
+        nyeMarkerById.forEach(({ marker }) => marker.setOpacity(1));
+        map.flyToBounds(fullEveningBounds, { padding: [28, 28], duration: 0.7 });
+        return;
+      }
+
+      const pts = [];
+      nyeMarkerById.forEach(({ marker, stop }) => {
+        const active = stop.group === group;
+        marker.setOpacity(active ? 1 : 0.35);
+        if (active) pts.push(stop.coords);
+      });
+      if (pts.length) {
+        map.flyToBounds(L.latLngBounds(pts), { padding: [44, 44], maxZoom: 17, duration: 0.7 });
+      }
+    }
+
+    nyePills.forEach((pill) => {
+      pill.addEventListener('click', () => applyNyeFilter(pill.dataset.nyefilter));
+    });
+
+    document.querySelectorAll('[data-focus-nye]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = nyeMarkerById.get(btn.dataset.focusNye);
+        if (!entry) return;
+        d1NyeContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(entry.stop.coords, 17, { duration: 0.65 });
+        setTimeout(() => entry.marker.openPopup(), 450);
+        updateNyeInspector(entry.stop);
+      });
+    });
+
+    document.querySelectorAll('.day-tab[data-day="1"]').forEach((tab) => {
+      tab.addEventListener('click', () => setTimeout(() => map.invalidateSize(), 60));
+    });
+  }
+
+  /* ========================================================================
      2. NYE COUNTDOWN PANORAMIC SEOUL REAL MAP (nye.html)
      ======================================================================== */
   const nyeContainer = document.querySelector('[data-nye-leaflet]');
@@ -379,7 +592,7 @@
         id: 'lotte', label: '1', variant: 'terra',
         coords: [37.512554, 127.102679],
         route: LINE2_TO_LOTTE, color: '#2d8a56', dash: null,
-        time: '① 年度首选 · 2 号线直达 20 站（约 40 分）',
+        time: '① 备选烟花之王 · 2 号线直达 20 站（约 40 分）',
         title: '蚕室 · 乐天世界塔跨年烟花',
         desc: '10 周年历代最大 28,000 发烟花 + 激光秀 + 圣诞集市；含步行单程约 55-60 分钟。',
         img: './assets/images/nye-lotte.webp',
@@ -390,9 +603,9 @@
         id: 'ddp', label: '2', variant: 'sage',
         coords: [37.567069, 127.009899],
         route: LINE2_TO_DDP, color: '#2d8a56', dash: null,
-        time: '② 最潮派对 · 2 号线直达 9 站（约 20 分）',
-        title: '东大门 · DDP 灯光秀 & DJ 派对',
-        desc: '曲面巨幕裸眼投影 + 午夜屋顶烟花 + 现场乐队电音，含步行单程约 32-36 分钟。',
+        time: '✅ 已选方案 · 2 号线直达 9 站（约 20 分）',
+        title: '东大门 · DDP 灯光秀 & 跨年派对',
+        desc: '2027 First Light：张基河 Live + 222m 外墙倒数 & 零点屋顶烟花 + 电音 After Party；先吃马场洞 1++ 韩牛再打车 10 分钟直达。',
         img: './assets/images/nye-ddp.webp',
         anchor: 'plan-ddp',
         naver: 'https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90',
@@ -524,8 +737,8 @@
       pill.addEventListener('click', () => selectNyePlan(pill.dataset.plan, true));
     });
 
-    // Default: show all Seoul bounds with Lotte highlighted cleanly
+    // Default: show all Seoul bounds with chosen DDP plan highlighted cleanly
     map.fitBounds(allSeoulBounds, { padding: [32, 32] });
-    selectNyePlan('lotte', false);
+    selectNyePlan('ddp', false);
   }
 })();
