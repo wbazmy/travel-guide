@@ -100,9 +100,41 @@
         } catch {
           // Ignore storage quota / private mode errors
         }
+        document.dispatchEvent(new CustomEvent('checklist:updated'));
       });
     });
   });
+
+  // Aggregate progress bar for multi-group checklists (checklist.html)
+  const progressRoot = document.querySelector('[data-checklist-progress]');
+  if (progressRoot) {
+    const countEl = progressRoot.querySelector('[data-progress-count]');
+    const fillEl = progressRoot.querySelector('[data-progress-fill]');
+    const resetBtn = progressRoot.querySelector('[data-progress-reset]');
+    const scope = progressRoot.dataset.checklistProgress;
+    const boxes = Array.from(document.querySelectorAll(`.checklist[data-checklist^="${scope}"] input[type="checkbox"]`));
+
+    function updateProgress() {
+      const total = boxes.length;
+      const done = boxes.filter((b) => b.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      if (countEl) countEl.textContent = `${done} / ${total} (${pct}%)`;
+      if (fillEl) fillEl.style.inlineSize = `${pct}%`;
+    }
+
+    document.addEventListener('checklist:updated', updateProgress);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        boxes.forEach((box) => {
+          if (box.checked) {
+            box.checked = false;
+            box.dispatchEvent(new Event('change'));
+          }
+        });
+      });
+    }
+    updateProgress();
+  }
 
   // NYE Overview Interactive Map (nye.html)
   const mapCard = document.querySelector('[data-nye-map]');

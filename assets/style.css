@@ -2459,3 +2459,237 @@ tbody tr:last-child td {
     padding-inline: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   Pre-Trip Packing & Entry Checklist Page (checklist.html)
+   ========================================================================== */
+
+.progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-block-end: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  margin-block-end: 0.55rem;
+}
+
+.progress-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.progress-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+.progress-reset-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  min-block-size: max(28px, var(--target-size));
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.progress-reset-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.progress-track {
+  inline-size: 100%;
+  block-size: 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  block-size: 100%;
+  inline-size: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--terracotta) 0%, var(--sage) 100%);
+  transition: inline-size 0.25s ease;
+}
+
+/* Paper Arrival Card Mockup Table */
+.arrival-card-box {
+  background: #fffdf8;
+  border: 1.5px solid #d9cbb6;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-block-start: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.arrival-card-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  background: #23384d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.arrival-card-banner span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #cddceb;
+}
+
+.arrival-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.arrival-field {
+  padding: 0.7rem 0.95rem;
+  border-block-end: 1px dashed var(--border);
+  border-inline-end: 1px dashed var(--border);
+}
+
+.arrival-field:nth-child(even) {
+  border-inline-end: none;
+}
+
+.arrival-field:nth-last-child(-n+2) {
+  border-block-end: none;
+}
+
+.arrival-field-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cobalt);
+  letter-spacing: 0.02em;
+}
+
+.arrival-field-zh {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.1rem 0 0.15rem;
+}
+
+.arrival-field-ex {
+  font-size: 0.79rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Essential App Grid */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.app-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.app-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.app-name {
+  font-weight: 800;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.app-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* Checklist Category Cards */
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.pack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pack-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.7rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.pack-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  color: var(--ink);
+}
+
+@media (max-width: 52em) {
+  .app-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 45em) {
+  .arrival-fields,
+  .pack-grid,
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arrival-field {
+    border-inline-end: none;
+  }
+
+  .arrival-field:nth-last-child(2) {
+    border-block-end: 1px dashed var(--border);
+  }
+}
