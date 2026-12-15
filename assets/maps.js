@@ -332,12 +332,12 @@
     const ORIGIN = [37.56230, 126.92240]; // General Yeonnam-dong area (privacy-safe)
     const HONGIK = [37.55752, 126.92495];
     const WANGSIMNI = [37.56113, 127.03547];
-    const MAJANG_WEST = [37.57040, 127.03820];
+    const MAJANG_NORTH = [37.57030, 127.04220];
     const DDP_PLAZA = [37.56707, 127.00990];
     const DOOTA = [37.56883, 127.00877];
     const EXIT14 = [37.56665, 127.00765];
 
-    // Outbound Line 2 Hongdae -> Wangsimni -> Majang West Gate
+    // Outbound Line 2 Hongdae -> Wangsimni -> Majang North Gate
     const ROUTE_OUT = [
       ORIGIN, HONGIK,
       [37.55513, 126.93689], // Sinchon
@@ -352,13 +352,13 @@
       [37.56597, 127.01782], // Sindang
       WANGSIMNI,
       [37.56610, 127.04297], // Majang Station (Line 5)
-      MAJANG_WEST,
+      MAJANG_NORTH,
     ];
 
-    // Taxi 4 people Majang West Gate -> DDP / Doota (3.3 km, 8-12 min)
+    // Taxi 4 people Majang North Gate -> DDP / Doota (3.5 km, 8-12 min)
     const ROUTE_TAXI = [
-      MAJANG_WEST,
-      [37.57060, 127.03050],
+      MAJANG_NORTH,
+      [37.57060, 127.03300],
       [37.56980, 127.02200],
       [37.56920, 127.01400],
       DDP_PLAZA,
@@ -373,45 +373,54 @@
         coords: ORIGIN,
         time: '18:00 出发 · 01:20 返回',
         title: '延南洞民宿片区（弘大 3 号口）',
-        desc: '18:00 坐 2 号线赴马场洞吃韩牛；跨完年从 DDP 13/14 号口 2 号线 20 分钟直达回来。',
+        desc: '18:00 坐 2 号线赴马场洞北门吃韩牛；跨完年从 DDP 13/14 号口 2 号线 20 分钟直达回来。',
         anchor: 'stop-checkin',
       },
       {
-        id: 'nye-westgate', group: 'majang', label: '西', variant: 'terra',
-        coords: MAJANG_WEST,
-        time: '⑪ 18:40 抵达 · 认准大牛头拱门',
-        title: '马场畜产品市场西门（마장축산물시장 서문）',
-        desc: '从往十里打车 5 分钟直达西门；自然畜产与天空畜产就在西门进去的 3 区内侧。',
-        img: './assets/images/d1-majang-westgate.webp',
+        id: 'nye-northgate', group: 'majang', label: '北', variant: 'terra',
+        coords: MAJANG_NORTH,
+        time: '⑪ 18:40 抵达 · 认准北门与现代商街',
+        title: '马场畜产品市场北门（마장축산물시장 북문）',
+        desc: '从往十里打车 5 分钟直达北门；左侧即现代商街（肉朋友 1F + 와&우 2F），进门 50m 右侧即石信韩牛。',
+        img: './assets/images/d1-majang-northgate.webp',
         anchor: 'stop-majang',
-        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EC%84%9C%EB%AC%B8',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EC%B6%95%EC%82%B0%EB%AC%BC%EC%8B%9C%EC%9E%A5+%EB%B6%81%EB%AC%B8',
       },
       {
-        id: 'nye-jayeon', group: 'majang', label: '自', variant: 'rose',
-        coords: [37.56985, 127.03909],
-        time: '推荐 ① · 09:00-21:00',
-        title: '自然畜产（자연축산）',
-        desc: '고산자로24길 13, 1F｜口碑最稳老牌 1++ 精肉铺，买完老板亲带去 2/3 楼炭火店。',
-        img: './assets/images/d1-majang-jayeon.webp',
-        anchor: 'shop-jayeon',
-        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9E%90%EC%97%B0%EC%B6%95%EC%82%B0',
+        id: 'nye-seokshin', group: 'majang', label: '石', variant: 'rose',
+        coords: [37.56985, 127.04215],
+        time: '首选 ① · 本地 4.7★ · 09:00-21:00',
+        title: '石信韩牛（석신한우）',
+        desc: '마장로35나길 9｜北门进 50m 右侧，主打熟成 1++ 韩牛，韩国本地实名高分王，买完步行 1 分上 2F 와&우。',
+        img: './assets/images/d1-majang-seokshin.webp',
+        anchor: 'shop-seokshin',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%84%9D%EC%8B%A0%ED%95%9C%EC%9A%B0',
       },
       {
-        id: 'nye-haneul', group: 'majang', label: '天', variant: 'cobalt',
-        coords: [37.56975, 127.03892],
-        time: '推荐 ② · 09:00-21:00',
-        title: '天空畜产（하늘축산）',
-        desc: '고산자로24길 11, 1F｜就在自然畜产隔壁，1++ 雪花与虾肉全，排队时无缝平替。',
-        img: './assets/images/d1-majang-haneul.webp',
-        anchor: 'shop-haneul',
-        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%ED%95%98%EB%8A%98%EC%B6%95%EC%82%B0',
+        id: 'nye-gogifriend', group: 'majang', label: '肉', variant: 'cobalt',
+        coords: [37.57060, 127.04250],
+        time: '首选 ② · Naver 4.64★ · 现代商街 1F',
+        title: '肉朋友（고기친구 · 대명）',
+        desc: '마장로35길 76 현대상가 104호｜Naver 4.64★（310 评），买完直接上同一栋楼 2F 와&우 开烤。',
+        img: './assets/images/d1-majang-gogifriend.webp',
+        anchor: 'shop-gogifriend',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EA%B3%A0%EA%B8%B0%EC%B9%9C%EA%B5%AC',
+      },
+      {
+        id: 'nye-wau', group: 'majang', label: '烤', variant: 'sage',
+        coords: [37.57072, 127.04266],
+        time: '2F 炭火代烤推荐 · 12:00-22:00',
+        title: 'Wine & 牛（와&우 · 现代商街 2F）',
+        desc: '就在肉朋友正楼上 2F！清吧风炭火代烤，干净明亮排烟好，最后点单 21:20。',
+        anchor: 'majang-grill',
+        naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%99%80%EC%95%A4%EC%9A%B0',
       },
       {
         id: 'nye-gold88', group: 'majang', label: '88', variant: 'amber',
         coords: [37.56933, 127.04107],
-        time: '推荐 ③ · 09:00-20:30',
+        time: '备选 ③ · 4.5+★ · 09:00-20:30',
         title: '88 黄金韩牛（팔팔황금한우）',
-        desc: '마장로37길 43, 1F｜主打顶级 1++ No.9 现挑现切，零套路实在推荐。',
+        desc: '마장로37길 43, 1F｜Reddit 散客口碑第 1，主打 1++ No.9 现挑现切、绝不硬推。',
         img: './assets/images/d1-majang-gold88.webp',
         anchor: 'shop-gold88',
         naver: 'https://map.naver.com/p/search/%ED%8C%94%ED%8C%94%ED%99%A9%EA%B8%88%ED%95%9C%EC%9A%B0',
@@ -419,7 +428,7 @@
       {
         id: 'nye-insaeng', group: 'majang', label: '人', variant: 'sage',
         coords: [37.56840, 127.03950],
-        time: '推荐 ④ · 11:00-21:50',
+        time: '备选 ④ · 4.4-4.5★ · 11:00-21:50',
         title: '人生韩牛（인생한우）',
         desc: '마장로31길 43, 2F｜西门外独立冷柜精肉餐厅，环境干净且营业更晚（最后点单 20:40）。',
         img: './assets/images/d1-majang-insaeng.webp',
@@ -470,7 +479,7 @@
     NYE_EVENING_STOPS.forEach((stop) => {
       const m = L.marker(stop.coords, {
         icon: makePinIcon(stop.label, stop.variant, false),
-        zIndexOffset: stop.id === 'nye-ddp' || stop.id === 'nye-jayeon' ? 200 : 0,
+        zIndexOffset: stop.id === 'nye-ddp' || stop.id === 'nye-seokshin' ? 200 : 0,
       })
         .addTo(map)
         .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
