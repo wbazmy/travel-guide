@@ -70,24 +70,23 @@
     ];
 
     const ROUTE_SOUTH = [
-      [37.55753, 126.92547], [37.55769, 126.92504], [37.55848, 126.9261],
-      [37.55863, 126.92596], [37.55524, 126.92146], [37.55429, 126.92257],
-      [37.55374, 126.92217], [37.55426, 126.9224], [37.55285, 126.92427],
-      [37.55215, 126.92363], [37.5507, 126.92307], [37.55079, 126.92078],
-      [37.55137, 126.92085], [37.55163, 126.92109], [37.55021, 126.92105],
-      [37.54883, 126.92044], [37.54936, 126.91941], [37.5508, 126.92043],
-      [37.55076, 126.92216], [37.55153, 126.92248], [37.55199, 126.92281],
-      [37.55237, 126.92262], [37.55293, 126.92165], [37.55389, 126.91991],
-      [37.55769, 126.92504], [37.55742, 126.92578], [37.55721, 126.92666],
-      [37.55667, 126.9277], [37.55624, 126.92898], [37.55584, 126.92983],
+      [37.55753, 126.92547], [37.55769, 126.92504], [37.55848, 126.92610],
+      [37.55524, 126.92146], [37.55431, 126.92225], [37.55285, 126.92220],
+      [37.55156, 126.92109], // Blue Elephant
+      [37.55180, 126.91990], // COYSEIO HOUSE
+      [37.55040, 126.91960],
+      [37.54936, 126.91941], // Gentle Monster
+      [37.54890, 126.92200], // SCULPTOR
+      [37.55060, 126.92235],
+      [37.55229, 126.92261], // Gukbogam Lunch
     ];
 
     const ROUTE_NORTH = [
-      [37.55584, 126.92983], [37.55624, 126.92898], [37.55689, 126.92814],
-      [37.55748, 126.9271], [37.55742, 126.92578], [37.55769, 126.92504],
-      [37.5586, 126.92534], [37.55868, 126.92489], [37.55841, 126.92379],
-      [37.55913, 126.92476], [37.5597, 126.92443], [37.56033, 126.92389],
-      [37.56225, 126.92194], [37.56237, 126.92218],
+      [37.55229, 126.92261], [37.55460, 126.92350], [37.55680, 126.92440],
+      [37.55769, 126.92504], [37.55855, 126.92525], // Hetras
+      [37.55910, 126.92480], // CARLYN
+      [37.55966, 126.92437], // Salt Bread
+      [37.56033, 126.92389], [37.56230, 126.92240], // Yeonnam Homestay
     ];
 
     const ROUTE_OATS = [
@@ -142,9 +141,19 @@
         naver: 'https://map.naver.com/p/search/%EB%B8%94%EB%A3%A8%EC%97%98%EB%A6%AC%ED%8E%80%ED%8A%B8+%ED%99%8D%EB%8C%80',
       },
       {
-        id: 'stop-gm', phase: 'south', label: '5', variant: 'terra',
+        id: 'stop-coyseio', phase: 'south', label: '5', variant: 'terra',
+        coords: [37.55180, 126.91990],
+        time: '⑤ 12:00 - 12:25 · 12:00 开门',
+        title: 'COYSEIO HOUSE 弘大旗舰店',
+        desc: '距 Blue Elephant 仅步 2 分！甜酷风蝴蝶结包、猫咪 Tee 与针织开衫首尔最全旗舰店。',
+        img: './assets/images/d1-coyseio.webp',
+        anchor: 'stop-coyseio',
+        naver: 'https://map.naver.com/p/search/%EC%BD%94%EC%9D%B4%EC%84%B8%EC%9D%B4%EC%98%A4+%ED%95%98%EC%9A%B0%EC%8A%A4',
+      },
+      {
+        id: 'stop-gm', phase: 'south', label: '6', variant: 'terra',
         coords: [37.549362, 126.919414],
-        time: '⑤ 12:05 - 12:25 · 只试戴记型号',
+        time: '⑥ 12:30 - 12:50 · 只试戴记型号',
         title: 'Gentle Monster 弘大旗舰店',
         desc: '最西南端艺术展厅：只试戴拍型号，回免税店 App 叠金卡买更省几百块！',
         img: './assets/images/d1-gm.webp',
@@ -152,29 +161,29 @@
         naver: 'https://map.naver.com/p/search/%EC%A0%A0%ED%8B%80%EB%AA%AC%EC%8A%A4%ED%84%B0+%ED%99%8D%EB%8C%80',
       },
       {
-        id: 'stop-gukbogam', phase: 'south', label: '6', variant: 'rose',
+        id: 'stop-sculptor', phase: 'south', label: '7', variant: 'terra',
+        coords: [37.54890, 126.92200],
+        time: '⑦ 13:00 - 13:25 · 13:00 刚开门',
+        title: 'SCULPTOR 弘大/上水旗舰店',
+        desc: '距 GM 向东仅步 3 分！美式复古 Y2K 卫衣与帽饰唯一常驻旗舰店，逛完北走吃午饭。',
+        img: './assets/images/d1-sculptor.webp',
+        anchor: 'stop-sculptor',
+        naver: 'https://map.naver.com/p/search/%EC%8A%A4%EC%BB%AC%ED%94%84%ED%84%B0+%ED%99%8D%EB%8C%80',
+      },
+      {
+        id: 'stop-gukbogam', phase: 'south', label: '8', variant: 'rose',
         coords: [37.552287, 126.922610],
-        time: '⑥ 12:30 - 13:35 · Day 1 午饭',
+        time: '⑧ 13:30 - 14:35 · Day 1 午饭',
         title: '国宝鉴 弘大本店（국보감）',
-        desc: '离 GM 仅步 3-5 分！4 人必点土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭。',
+        desc: '从 SCULPTOR 北步 4 分！完美错峰吃土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭。',
         img: './assets/images/d1-gukbogam.webp',
         anchor: 'stop-gukbogam',
         naver: 'https://map.naver.com/p/search/%EA%B5%AD%EB%B3%B4%EA%B0%90+%ED%99%8D%EB%8C%80%EB%B3%B8%EC%A0%90',
       },
       {
-        id: 'stop-object', phase: 'south', label: '7', variant: 'amber',
-        coords: [37.555792, 126.929792],
-        time: '⑦ 13:45 - 14:15 · 弹性备选',
-        title: 'Object 弘大总店（7 号口）',
-        desc: '4F Wappen 刺绣贴 DIY + 3F 韩国独立文创；视精力时间随机应变。',
-        img: './assets/images/d1-object.webp',
-        anchor: 'stop-object',
-        naver: 'https://map.naver.com/p/search/%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8+%EC%84%9C%EA%B5%90%EC%A0%90',
-      },
-      {
-        id: 'stop-hetras', phase: 'north', label: '8', variant: 'sage',
+        id: 'stop-hetras', phase: 'north', label: '9', variant: 'sage',
         coords: [37.55855, 126.92525],
-        time: '⑧ 14:20 - 14:35 · 香氛伴手礼',
+        time: '⑨ 14:45 - 15:00 · 香氛伴手礼',
         title: 'Hetras 弘大/延南香氛店',
         desc: '2026 新开集装箱风香氛店，Hotel Wood 无火香薰和护手霜伴手礼必闻。',
         img: './assets/images/d1-hetras.webp',
@@ -182,9 +191,9 @@
         naver: 'https://map.naver.com/p/search/%ED%97%A4%ED%8A%B8%EB%9D%BC%EC%8A%A4+%ED%99%8D%EB%8C%80%EC%A0%90',
       },
       {
-        id: 'stop-carlyn', phase: 'north', label: '9', variant: 'sage',
+        id: 'stop-carlyn', phase: 'north', label: '10', variant: 'sage',
         coords: [37.55910, 126.92480],
-        time: '⑨ 14:35 - 14:50 · 云朵包旗舰店',
+        time: '⑩ 15:00 - 15:15 · 云朵包旗舰店',
         title: 'CARLYN 延南新旗舰店',
         desc: '2026 新搬来的云朵包旗舰店（距 Hetras 仅步 2 分，注意 19:00 关门）。',
         img: './assets/images/d1-carlyn.webp',
@@ -192,9 +201,9 @@
         naver: 'https://map.naver.com/p/search/%EC%B9%BC%EB%A6%B0+%ED%99%8D%EB%8C%80',
       },
       {
-        id: 'stop-saltbread', phase: 'north', label: '10', variant: 'sage',
+        id: 'stop-saltbread', phase: 'north', label: '11', variant: 'sage',
         coords: [37.55966, 126.92437],
-        time: '⑩ 14:50 - 15:00 · 现烤盐面包',
+        time: '⑪ 15:15 - 15:25 · 现烤盐面包',
         title: '自然岛盐面包 延南店',
         desc: '一袋 4 个约 12,000 韩元，刚好一人一个现烤热黄油盐面包带回民宿吃！',
         img: './assets/images/d1-saltbread.webp',
@@ -204,7 +213,7 @@
       {
         id: 'stop-checkin', phase: 'north', label: '宿', variant: 'ink',
         coords: [37.56230, 126.92240],
-        time: '🏠 15:00 - 18:00 · 入住补觉',
+        time: '🏠 15:30 - 18:00 · 入住补觉',
         title: '延南洞民宿（弘大 3 号口）',
         desc: '弘大 3 号口取 4 个箱子步行 8-11 分钟入住，洗澡午睡回血至 18:00 跨年！',
         anchor: 'stop-checkin',
@@ -379,7 +388,7 @@
       {
         id: 'nye-northgate', group: 'majang', label: '北', variant: 'terra',
         coords: MAJANG_NORTH,
-        time: '⑪ 18:40 抵达 · 认准北门与现代商街',
+        time: '⑫ 18:40 抵达 · 认准北门与现代商街',
         title: '马场畜产品市场北门（마장축산물시장 북문）',
         desc: '从往十里打车 5 分钟直达北门；左侧即现代商街（肉朋友 1F + 와&우 2F），进门 50m 右侧即石信韩牛。',
         img: './assets/images/d1-majang-northgate.webp',
@@ -436,9 +445,9 @@
         naver: 'https://map.naver.com/p/search/%EB%A7%88%EC%9E%A5%EB%8F%99+%EC%9D%B8%EC%83%9D%ED%95%9C%EC%9A%B0',
       },
       {
-        id: 'nye-ddp', group: 'ddp', label: '⑫', variant: 'cobalt',
+        id: 'nye-ddp', group: 'ddp', label: '⑬', variant: 'cobalt',
         coords: DDP_PLAZA,
-        time: '⑫ 22:30 - 01:00 · 跨年主会场',
+        time: '⑬ 22:30 - 01:00 · 跨年主会场',
         title: '东大门 DDP 和谐广场（2027 First Light）',
         desc: '张基河 Live + 222m 外墙倒数 & 零点屋顶烟花 + 电音 After Party（免费免预约）。',
         img: './assets/images/nye-ddp.webp',

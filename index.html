@@ -13,7 +13,7 @@
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
   <script defer src="./assets/app.js?v=5"></script>
-  <script defer src="./assets/maps.js?v=5"></script>
+  <script defer src="./assets/maps.js?v=6"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -203,8 +203,8 @@
           <div class="map-toolbar">
             <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 1 路线地图图例">
               <span class="legend-item"><span class="legend-line" style="background:#315675;border-bottom:2px dashed #315675;height:0;"></span>早间地铁（孔德 Fritz）</span>
-              <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>弘大南区步行（②-⑦）</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>下午延南洞逛买 -> 回民宿（⑧-🏠）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>弘大南区步行（②-⑧）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#3f6651;"></span>下午延南洞逛买 -> 回民宿（⑨-🏠）</span>
             </div>
           </div>
 
@@ -216,15 +216,15 @@
           <div class="map-pill-bar" role="group" aria-label="按时段缩放聚焦路线">
             <button type="button" class="map-pill is-active" data-filter="all" aria-pressed="true">🗺️ 弘大 &amp; 延南全景</button>
             <button type="button" class="map-pill" data-filter="morning" aria-pressed="false">🌅 含孔德 Fritz 早饭（①）</button>
-            <button type="button" class="map-pill" data-filter="south" aria-pressed="false">🛍️ 弘大南区逛吃（②-⑦）</button>
-            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 下午延南洞逛买 &amp; 入住（⑧-🏠）</button>
+            <button type="button" class="map-pill" data-filter="south" aria-pressed="false">🛍️ 弘大南区逛吃（②-⑧）</button>
+            <button type="button" class="map-pill" data-filter="north" aria-pressed="false">🥐 下午延南洞逛买 &amp; 入住（⑨-🏠）</button>
           </div>
 
           <!-- Live Selected Stop Inspector -->
           <div class="map-inspector" aria-live="polite">
             <div class="map-inspector-info">
-              <div class="map-inspector-title" data-d1-title>⑥ 12:30 - 13:35｜午饭：国宝鉴 弘大本店（국보감）</div>
-              <p class="map-inspector-meta" data-d1-meta>离 GM 步行仅 3-5 分钟，4 人必点土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭。</p>
+              <div class="map-inspector-title" data-d1-title>⑧ 13:30 - 14:35｜午饭：国宝鉴 弘大本店（국보감）</div>
+              <p class="map-inspector-meta" data-d1-meta>从 SCULPTOR 向北步行 4 分钟，完美错峰吃土豆脊骨汤 + 白切菜包肉 + 爆浆芝士炒饭。</p>
             </div>
             <a class="map-inspector-cta" href="#stop-gukbogam" data-d1-cta>跳到该店图文卡 ↓</a>
           </div>
@@ -463,26 +463,58 @@
             </div>
           </article>
 
-          <!-- Stop 5: Gentle Monster -->
+          <!-- Stop 5: COYSEIO HOUSE -->
+          <article class="stop-card" id="stop-coyseio">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d1-coyseio.webp" type="image/webp" />
+                <img src="./assets/images/d1-coyseio.jpg" alt="COYSEIO HOUSE 弘大旗舰店插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑤ 12:00 - 12:25</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 Blue Elephant 向西步行仅 2 分钟！</span>
+                  <span class="badge best">12:00 踩点开门</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>COYSEIO HOUSE 弘大旗舰店</h3>
+                  <span class="stop-kr" id="kr-coyseio">코이세이오 하우스</span>
+                </div>
+                <p class="stop-desc">韩国超火甜酷少女风设计师品牌首尔唯一独立旗舰店！两层白砖空间像逛好友衣帽间，招牌<strong>蝴蝶结抽绳包、猫咪印花 T 恤、软糯针织开衫与格纹单品</strong>都在这里最全，踩 12:00 开门第一波好拍好试。</p>
+              </div>
+              <div class="stop-foot">
+                <span>营业 12:00-21:00 · 잔다리로 30（1-2F）</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-coyseio">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-coyseio">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%BD%94%EC%9D%B4%EC%84%B8%EC%9D%B4%EC%98%A4+%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 6: Gentle Monster -->
           <article class="stop-card" id="stop-gm">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d1-gm.webp" type="image/webp" />
                 <img src="./assets/images/d1-gm.jpg" alt="Gentle Monster 弘大旗舰店艺术展厅墨镜插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑤ 12:05 - 12:25</span>
+              <span class="stop-num-badge">⑥ 12:30 - 12:50</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 从 Blue Elephant 步行 4 分钟（最西南端）</span>
+                  <span class="stop-transfer">🚶 从 COYSEIO 向南步行 3 分钟（最西南端）</span>
                   <span class="badge warn">只试戴记型号！</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
                   <h3>Gentle Monster 弘大旗舰店</h3>
                   <span class="stop-kr" id="kr-gm">젠틀몬스터 홍대 플래그십</span>
                 </div>
-                <p class="stop-desc">12:00 刚开门人少好拍艺术装置！<strong>省钱铁律：实体店只试戴拍镜腿型号</strong>，之后在「乐天/新罗/新世界免税店 App」叠加金卡和积分下单、机场提货，通常比门店退税便宜几百块（<a href="./tax-refund.html" style="color:var(--terracotta);font-weight:700;text-decoration:underline;">看退税省钱攻略 →</a>）。</p>
+                <p class="stop-desc">艺术装置展厅超好拍！<strong>省钱铁律：实体店只试戴拍镜腿型号</strong>，之后在「乐天/新罗/新世界免税店 App」叠加金卡和积分下单、机场提货，通常比门店退税便宜几百块（<a href="./tax-refund.html" style="color:var(--terracotta);font-weight:700;text-decoration:underline;">看退税省钱攻略 →</a>）。斜对面 30 米就是 Miseki Seoul 弘大店，路过也可瞄一眼。</p>
               </div>
               <div class="stop-foot">
                 <span>营业 12:00-22:00 · 독막로7길 54</span>
@@ -495,19 +527,51 @@
             </div>
           </article>
 
-          <!-- Stop 6: Gukbogam Lunch -->
+          <!-- Stop 7: SCULPTOR -->
+          <article class="stop-card" id="stop-sculptor">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d1-sculptor.webp" type="image/webp" />
+                <img src="./assets/images/d1-sculptor.jpg" alt="SCULPTOR 弘大上水旗舰店美式复古潮牌插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑦ 13:00 - 13:25</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 Gentle Monster 向东步行 3 分钟</span>
+                  <span class="badge best">13:00 刚开门第一波</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>SCULPTOR 弘大 / 上水旗舰店</h3>
+                  <span class="stop-kr" id="kr-sculptor">스컬프터 플래그십</span>
+                </div>
+                <p class="stop-desc">韩国人气美式复古 / Y2K 街头潮牌首尔唯一常驻旗舰店（圣水与汉南均无固定大店）。主打<strong>做旧连帽卫衣、棒球夹克、复古印花 Tee 与针织/棒球帽</strong>，刚好踩 13:00 开门逛完直接北走 4 分钟吃午饭！</p>
+              </div>
+              <div class="stop-foot">
+                <span>营业 13:00-20:00（周末至 21:00）· 와우산로11길 16</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-sculptor">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-sculptor">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%8A%A4%EC%BB%AC%ED%94%84%ED%84%B0+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 8: Gukbogam Lunch -->
           <article class="stop-card is-meal" id="stop-gukbogam">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d1-gukbogam.webp" type="image/webp" />
                 <img src="./assets/images/d1-gukbogam.jpg" alt="国宝鉴弘大本店土豆脊骨汤菜包肉芝士炒饭插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge is-meal">⑥ 12:30 - 13:35 · 午饭</span>
+              <span class="stop-num-badge is-meal">⑧ 13:30 - 14:35 · 午饭</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 从 Gentle Monster 步行仅 3-5 分钟！</span>
+                  <span class="stop-transfer">🚶 从 SCULPTOR 向北步行 4 分钟（完美错峰！）</span>
                   <span class="badge rose">Day 1 午饭</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
@@ -516,7 +580,7 @@
                 </div>
                 <ul class="stop-tips">
                   <li><strong>4 人黄金点单：</strong>大锅<strong>土豆脊骨汤（감자탕）</strong> + <strong>白切菜包肉（보쌈）</strong> + 一定要留肚子收尾的<strong>爆浆芝士炒饭</strong>！</li>
-                  <li><strong>加菜彩蛋：</strong>想尝鲜可加一份「清道水芹菜生拌牛肉拌饭」；店内烧酒/啤酒仅 1,900 韩元/瓶，装修新且干净。</li>
+                  <li><strong>加菜彩蛋：</strong>想尝鲜可加一份「清道水芹菜生拌牛肉拌饭」；店内烧酒/啤酒仅 1,900 韩元/瓶，13:30 错开午高峰基本免等位。</li>
                 </ul>
               </div>
               <div class="stop-foot">
@@ -529,60 +593,28 @@
               </div>
             </div>
           </article>
-
-          <!-- Stop 7: Object (Optional) -->
-          <article class="stop-card is-optional" id="stop-object">
-            <div class="stop-media">
-              <picture>
-                <source srcset="./assets/images/d1-object.webp" type="image/webp" />
-                <img src="./assets/images/d1-object.jpg" alt="Object 弘大总店文创杂货与 Wappen 刺绣贴插画" width="800" height="450" loading="lazy" />
-              </picture>
-              <span class="stop-num-badge">⑦ 13:45 - 14:15 · 弹性</span>
-            </div>
-            <div class="stop-body">
-              <div>
-                <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 吃饱向东北走 7-8 分钟（7 号口方向顺路）</span>
-                  <span class="badge warn">视时间随机应变</span>
-                </div>
-                <div class="stop-title-row" style="margin-block-start:0.35rem;">
-                  <h3>Object 弘大总店</h3>
-                  <span class="stop-kr" id="kr-object">오브젝트 서교점</span>
-                </div>
-                <p class="stop-desc">韩国知名独立文创买手店：<strong>4F Wappen House</strong> 可挑各种可爱刺绣贴现场热压 DIY 在小包/卡包上，3F 汇集本土插画明信片、手机壳、环保袋和器皿。若午饭吃得久或犯困，可直接跳过奔 3 号口。</p>
-              </div>
-              <div class="stop-foot">
-                <span>营业 11:00-21:00 · 와우산로35길 13</span>
-                <div class="stop-actions">
-                  <button type="button" class="stop-copy-btn" data-focus-stop="stop-object">📍 地图看位置</button>
-                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-object">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
-                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8+%EC%84%9C%EA%B5%90%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
 
         <!-- PHASE 3: EXIT 3 GOLDEN CLUSTER & CHECK-IN -->
         <div class="phase-heading">
-          <span class="phase-pill is-sage">🥐 阶段三 · 14:20 - 18:00｜延南入口逛香氛/云朵包/盐面包 -> 入住补觉</span>
+          <span class="phase-pill is-sage">🥐 阶段三 · 14:45 - 18:00｜延南入口逛香氛/云朵包/盐面包 -> 入住补觉</span>
           <span class="phase-line" aria-hidden="true"></span>
         </div>
 
         <div class="stop-list">
-          <!-- Stop 8: Hetras -->
+          <!-- Stop 9: Hetras -->
           <article class="stop-card" id="stop-hetras">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d1-hetras.webp" type="image/webp" />
                 <img src="./assets/images/d1-hetras.jpg" alt="Hetras 弘大延南香氛旗舰店插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑧ 14:20 - 14:35</span>
+              <span class="stop-num-badge">⑨ 14:45 - 15:00</span>
             </div>
             <div class="stop-body">
               <div>
                 <div class="stop-top-meta">
-                  <span class="stop-transfer">🚶 跨过阳花路到 3 号口步行约 4 分钟</span>
+                  <span class="stop-transfer">🚶 从国宝鉴向北走过阳花路到 3 号口约 8 分钟</span>
                   <span class="badge best">香氛伴手礼</span>
                 </div>
                 <div class="stop-title-row" style="margin-block-start:0.35rem;">
@@ -602,14 +634,14 @@
             </div>
           </article>
 
-          <!-- Stop 9: CARLYN -->
+          <!-- Stop 10: CARLYN -->
           <article class="stop-card" id="stop-carlyn">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d1-carlyn.webp" type="image/webp" />
                 <img src="./assets/images/d1-carlyn.jpg" alt="CARLYN 延南新旗舰店云朵包展示插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑨ 14:35 - 14:50</span>
+              <span class="stop-num-badge">⑩ 15:00 - 15:15</span>
             </div>
             <div class="stop-body">
               <div>
@@ -634,14 +666,14 @@
             </div>
           </article>
 
-          <!-- Stop 10: Jayeondo Salt Bread -->
+          <!-- Stop 11: Jayeondo Salt Bread -->
           <article class="stop-card" id="stop-saltbread">
             <div class="stop-media">
               <picture>
                 <source srcset="./assets/images/d1-saltbread.webp" type="image/webp" />
                 <img src="./assets/images/d1-saltbread.jpg" alt="自然岛盐面包延南店刚出炉黄油盐面包插画" width="800" height="450" loading="lazy" />
               </picture>
-              <span class="stop-num-badge">⑩ 14:50 - 15:00</span>
+              <span class="stop-num-badge">⑪ 15:15 - 15:25</span>
             </div>
             <div class="stop-body">
               <div>
@@ -668,7 +700,7 @@
         </div>
 
         <div class="milestone-strip" id="stop-checkin" style="margin-block-start:0.95rem;">
-          <span class="milestone-time">15:00 - 18:00</span>
+          <span class="milestone-time">15:30 - 18:00</span>
           <div class="milestone-body">
             <div class="milestone-title">🏠 取回行李 -> 入住延南洞民宿 -> 强制补觉回血 2.5 小时！</div>
             <p class="milestone-desc">从弘大 3 号口取 4 个箱子步行 <strong>8-11 分钟</strong>回延南洞民宿办理入住，把战利品归置好、洗个热水澡、吃掉热盐面包，<strong>务必睡到 17:45-18:00</strong>，满血迎接跨年夜零下寒风！</p>
@@ -752,7 +784,7 @@
                 <source srcset="./assets/images/d1-majang-northgate.webp" type="image/webp" />
                 <img src="./assets/images/d1-majang-northgate.jpg" alt="首尔马场畜产品市场北门入口与左侧现代商街实景" width="900" height="640" loading="lazy" />
               </picture>
-              <span class="stop-num-badge is-meal">⑪ 18:00 - 20:50 · 跨年大餐</span>
+              <span class="stop-num-badge is-meal">⑫ 18:00 - 20:50 · 跨年大餐</span>
             </div>
             <div class="stop-body">
               <div>
@@ -951,7 +983,7 @@
                 <source srcset="./assets/images/nye-ddp.webp" type="image/webp" />
                 <img src="./assets/images/nye-ddp.jpg" alt="首尔东大门 DDP 跨年 222 米外墙灯光投影与屋顶烟花派对插画" width="1200" height="675" loading="lazy" />
               </picture>
-              <span class="stop-num-badge" style="background:rgba(49,86,117,0.94);">⑫ 20:50 - 01:20 · 跨年主会场</span>
+              <span class="stop-num-badge" style="background:rgba(49,86,117,0.94);">⑬ 20:50 - 01:20 · 跨年主会场</span>
             </div>
             <div class="stop-body">
               <div>
