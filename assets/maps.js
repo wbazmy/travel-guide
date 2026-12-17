@@ -776,7 +776,7 @@
 
     const ORIGIN = [37.56230, 126.92240]; // General Yeonnam-dong area (privacy-safe)
     const HONGIK = [37.55752, 126.92495];
-    const ARTIST_BAKERY = [37.57910, 126.98480];
+    const LONDON_BAGEL = [37.57925, 126.98620];
     const GYEONGBOK = [37.57960, 126.97700];
     const TOSOKCHON = [37.57860, 126.96980];
     const SEONGSU_CORE = [37.54250, 127.05580];
@@ -785,15 +785,15 @@
     const CHEONGGYECHEON = [37.56910, 126.98380];
     const SHINSEGAE_MD = [37.56090, 126.98100];
 
-    // Morning: Yeonnam taxi -> Artist Bakery -> Gyeongbokgung -> Tosokchon
+    // Morning: Yeonnam taxi -> London Bagel Anguk -> Gyeongbokgung -> Tosokchon
     const ROUTE_D2_TAXI_AM = [
       ORIGIN,
       [37.5680, 126.9520],
       [37.5758, 126.9740],
-      ARTIST_BAKERY,
+      LONDON_BAGEL,
     ];
     const ROUTE_D2_WALK_AM = [
-      ARTIST_BAKERY,
+      LONDON_BAGEL,
       [37.5793, 126.9798], // Gyeongbokgung East Gate (Geonchunmun)
       GYEONGBOK,
       [37.5787, 126.9735], // Gyeongbokgung West Gate (Yeongchumun)
@@ -849,17 +849,17 @@
         coords: ORIGIN,
         time: '09:15 出发 · 21:30 返回',
         title: '延南洞民宿片区（弘大 3 号口）',
-        desc: '09:15 4 人打车 18 分钟直达安国 Artist Bakery；晚间从乙支路入口坐 2 号线 12 分钟直回。',
+        desc: '09:15 4 人打车 18 分钟直达安国伦敦贝果；晚间从乙支路入口坐 2 号线 12 分钟直回。',
       },
       {
-        id: 'd2-artist', group: 'morning', label: '1', variant: 'terra',
-        coords: ARTIST_BAKERY,
+        id: 'd2-bagel', group: 'morning', label: '1', variant: 'terra',
+        coords: LONDON_BAGEL,
         time: '① 09:30 - 10:25 · 元旦早饭',
-        title: 'Artist Bakery 安国店（아티스트베이커리）',
-        desc: '율곡로 45｜1/1 正常营业（07:30-20:00）。09:00 起床先看 CatchTable 排队，吃松露盐面包 + 热浓汤 + 咖啡。',
-        img: './assets/images/d2-artist-bakery.webp',
-        anchor: 'stop-d2-artist',
-        naver: 'https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%ED%8A%B8%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC+%EC%95%88%EA%B5%AD',
+        title: 'London Bagel Museum 安国店（런던베이글뮤지엄）',
+        desc: '북촌로4길 20｜1/1 正常营业（07:30-19:00）。08:58 蹲 CatchTable 远程取号，必吃葱香碱水/土豆芝士贝果 + 松露蘑菇汤。',
+        img: './assets/images/d2-london-bagel.webp',
+        anchor: 'stop-d2-bagel',
+        naver: 'https://map.naver.com/p/search/%EB%9F%B0%EB%8D%98%EB%B2%A0%EC%9D%B4%EA%B8%80%EB%AE%A4%EC%A7%80%EC%97%84+%EC%95%88%EA%B5%AD',
       },
       {
         id: 'd2-palace', group: 'morning', label: '2', variant: 'cobalt',
