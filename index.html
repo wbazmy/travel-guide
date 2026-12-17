@@ -9,10 +9,10 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=11" />
+  <link rel="stylesheet" href="./assets/style.css?v=12" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
-  <script defer src="./assets/app.js?v=6"></script>
+  <script defer src="./assets/app.js?v=7"></script>
   <script defer src="./assets/maps.js?v=8"></script>
 </head>
 <body>
@@ -24,6 +24,7 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-link" href="./index.html" aria-current="page">总攻略</a>
+        <a class="nav-link" href="./food.html">美食咖啡</a>
         <a class="nav-link" href="./checklist.html">行前清单</a>
         <a class="nav-link" href="./nye.html">跨年方案</a>
         <a class="nav-link" href="./tax-refund.html">购物 &amp; 退税</a>
@@ -68,6 +69,27 @@
         <h2>专题攻略</h2>
       </div>
       <div class="grid-2">
+        <a class="portal-card" href="./food.html">
+          <div class="portal-thumb">
+            <picture>
+              <source srcset="./assets/images/food-hero.webp" type="image/webp" />
+              <img
+                src="./assets/images/food-hero.jpg"
+                alt="首尔美食与咖啡甜品攻略封面"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="portal-body">
+            <span class="badge best" style="width:fit-content;">4 人点单 · 排队预警</span>
+            <h3>首尔美食 &amp; 咖啡甜品攻略</h3>
+            <p>汇总全行程餐厅与咖啡甜品：每家配齐招牌推荐菜、4 人点单公式、人均预算、营业时间与 CatchTable / 现场排队攻略。</p>
+            <span class="portal-cta">进入美食 &amp; 咖啡攻略 →</span>
+          </div>
+        </a>
+
         <a class="portal-card" href="./checklist.html">
           <div class="portal-thumb">
             <picture>
@@ -1599,6 +1621,7 @@
   <footer class="site-footer">
     <span>首尔跨年 4 日游（2026.12.31 - 2027.01.03）</span>
     <div class="footer-links">
+      <a href="./food.html">美食 &amp; 咖啡攻略</a>
       <a href="./checklist.html">行前清单</a>
       <a href="./nye.html">跨年方案</a>
       <a href="./tax-refund.html">购物 &amp; 退税攻略</a>

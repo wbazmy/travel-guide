@@ -213,6 +213,35 @@
     }
   }
 
+  // Food & Cafe Guide Filter Pills (food.html)
+  const foodFilterRoot = document.querySelector('[data-food-filters]');
+  if (foodFilterRoot) {
+    const pills = Array.from(foodFilterRoot.querySelectorAll('.map-pill[data-food-filter]'));
+    const cards = Array.from(document.querySelectorAll('.food-card[data-food-tags]'));
+    const countEl = foodFilterRoot.querySelector('[data-food-count]');
+
+    function applyFoodFilter(filter) {
+      let visible = 0;
+      pills.forEach((pill) => {
+        const on = pill.dataset.foodFilter === filter;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach((card) => {
+        const tags = (card.dataset.foodTags || '').split(/\s+/);
+        const show = filter === 'all' || tags.includes(filter);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) countEl.textContent = `当前显示 ${visible} / ${cards.length} 家`;
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => applyFoodFilter(pill.dataset.foodFilter));
+    });
+    applyFoodFilter('all');
+  }
+
   // Day 1 Hongdae -> Yeonnam Interactive Route Map (index.html)
   const d1Map = document.querySelector('[data-d1-map]');
   if (d1Map) {
