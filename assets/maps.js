@@ -894,7 +894,7 @@
       {
         id: 'd2-neungdong', group: 'evening', label: '10', variant: 'sage',
         coords: NEUNGDONG_EULJIRO,
-        time: '⑩ 19:05 - 20:05 · Day 2 晚饭首选',
+        time: '⑩ 19:05 - 20:05 · Day 2 晚饭',
         title: '陵洞水芹菜 乙支路店（능동미나리 을지로점）',
         desc: '을지로 120｜圣水 2 号线 12 分直达乙支路三街 10 号口门口！1/1 写字楼放假排队少，必吃水芹菜生牛肉拌饭、韩牛汤饭 + 限定炭烤牛肉。',
         img: './assets/images/d2-neungdong.webp',
@@ -1058,8 +1058,8 @@
         id: 'ss-west', group: 'west', label: '4', variant: 'terra',
         coords: [37.54338, 127.05225],
         time: '④ 13:25 - 14:15 · 西段三连起点',
-        title: 'Tamburins · Marithé · EMIS（旁可选 Milky Shop）',
-        desc: '연무장5길 8 / 연무장길 20 / 29-17｜香氛护手霜、法式复古卫衣与爆款棒球帽全在 80 米内顺路扫完。',
+        title: 'Tamburins · Marithé · EMIS',
+        desc: '연무장5길 8 / 연무장길 20 / 29-17｜香氛护手霜、法式复古卫衣与爆款棒球帽全在 80 米内连逛。',
         img: './assets/images/d2-seongsu-west.webp',
         anchor: 'stop-d2-ss-west',
         naver: 'https://map.naver.com/p/search/%ED%83%AC%EB%B2%84%EB%A6%B0%EC%A6%88+%EC%84%B1%EC%88%98',
@@ -1137,21 +1137,12 @@
       {
         id: 'ss-haus', group: 'east', label: '9', variant: 'ink',
         coords: [37.53960, 127.05950],
-        time: '⑨ 18:10 - 18:45 · 只逛 1-4F 艺术空间',
+        time: '⑨ 18:10 - 18:45 · 1-4F 艺术空间',
         title: 'HAUS NOWHERE SEOUL（하우스 노웨어 서울）',
-        desc: '뚝섬로 433（11:00-21:00）｜震撼混凝土未来感装置总部，逛 1-4F（跳过 5F 甜品），随后步 8 分去圣水站坐 2 号线吃乙支路晚饭。',
+        desc: '뚝섬로 433（11:00-21:00）｜震撼混凝土未来感装置总部，逛 1-4F 艺术与品牌空间，随后步 8 分去圣水站坐 2 号线吃晚饭。',
         img: './assets/images/d2-haus-nowhere.webp',
         anchor: 'stop-d2-haus',
         naver: 'https://map.naver.com/p/search/%ED%95%98%EC%9A%B0%EC%8A%A4+%EB%85%B8%EC%9B%A8%EC%96%B4+%EC%84%9C%EC%9A%B8',
-      },
-      {
-        id: 'ss-neungdong-alt', group: 'west', label: '备', variant: 'sage',
-        coords: [37.54268, 127.05410],
-        time: '晚饭机动备选 · 09:00-24:00',
-        title: '陵洞水芹菜 圣水店（능동미나리 성수점）',
-        desc: '연무장길 42（Rockfish 正隔壁）｜若逛完太饿或跳过明洞灯会，可直接在圣水店吃晚饭回民宿。',
-        anchor: 'stop-d2-neungdong',
-        naver: 'https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC+%EC%84%B1%EC%88%98%EC%A0%90',
       },
     ];
 
