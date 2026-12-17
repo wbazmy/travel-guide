@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="./assets/style.css?v=11" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
-  <script defer src="./assets/app.js?v=5"></script>
-  <script defer src="./assets/maps.js?v=6"></script>
+  <script defer src="./assets/app.js?v=6"></script>
+  <script defer src="./assets/maps.js?v=7"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -173,10 +173,10 @@
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">
           <span class="day-tab-top">
-            <span class="day-tab-kicker">DAY 2 · 01/01 周五</span>
+            <span class="day-tab-kicker">DAY 2 · 01/01 周五 元旦</span>
           </span>
-          <span class="day-tab-title">安国韩屋 &amp; 圣水洞</span>
-          <span class="day-tab-sub">景福宫/安国面包 -> Olive Young N &amp; 圣水大店</span>
+          <span class="day-tab-title">景福宫参鸡汤 &amp; 圣水洞 + 灯光秀</span>
+          <span class="day-tab-sub">Artist Bakery -> 景福宫 &amp; 土俗村 -> 圣水逛买海礼咖啡 -> 乙支路水芹菜 &amp; 灯会</span>
         </button>
 
         <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">
@@ -1085,18 +1085,483 @@
         </div>
       </div>
 
-      <!-- ==================== DAY 2 PANEL ==================== -->
+      <!-- ==================== DAY 2 PANEL (FULL ILLUSTRATED ROUTE) ==================== -->
       <div class="day-panel" role="tabpanel" data-day-panel="2" hidden>
-        <div class="card">
-          <h3 style="margin:0 0 0.45rem;font-family:var(--font-serif);">DAY 2 · 01/01（周五 元旦）：安国韩屋 &amp; 圣水洞旗舰逛买</h3>
-          <p style="margin:0 0 0.85rem;color:var(--ink-secondary);font-size:0.9rem;">
-            元旦正常营业路线：避开 1/1 闭馆的现代百货/乐天/新世界，专心逛<strong>安国景福宫北村</strong>和<strong>全线开门的圣水洞大店</strong>。
-          </p>
-          <ul class="stop-tips">
-            <li><strong>上午（安国 / 景福宫）：</strong>Artist Bakery / London Bagel / Cafe Onion 选一家早午餐 -> 景福宫 &amp; 北村韩屋 / 三清洞 -> 午饭可选黄生家刀切面或三清洞面片汤（米其林必比登）。</li>
-            <li><strong>下午（圣水洞顺时针环线）：</strong><strong>Olive Young N 圣水</strong> -> Stand Oil -> Dior 圣水 &amp; 对面 Tamburins -> Musinsa / 大林仓库 -> <strong>Haus Nowhere Seoul</strong>（红番茄地标）。</li>
-            <li><strong>晚饭候选：</strong>传闻圣水土豆排骨汤（24h 首尔天花板） / Ilmirack 烤肉 / 圣水猪蹄。</li>
-          </ul>
+        <!-- Day 2 Interactive Full-City Map -->
+        <div class="d1-map-card" data-d2-city-leaflet>
+          <div class="map-toolbar">
+            <div class="nye-map-legend" style="margin-block-end:0;" aria-label="Day 2 全天路线图例">
+              <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>上午西向步行（安国 -> 景福宫 -> 土俗村）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#9c6416;border-bottom:2px dashed #9c6416;height:0;"></span>午后打车直奔圣水（25 分）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#2d8a56;"></span>晚间 2 号线（圣水 -> 乙支路 -> 弘大）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#9d435a;"></span>清溪川灯笼节 -> 明洞 3D 灯光秀</span>
+            </div>
+          </div>
+
+          <div class="nye-map-stage">
+            <div id="d2-city-leaflet-map" class="leaflet-canvas" role="region" aria-label="Day 2 安国景福宫、圣水洞与乙支路冬季灯会全城路线图"></div>
+          </div>
+
+          <div class="map-pill-bar" role="group" aria-label="按时段缩放聚焦 Day 2 路线">
+            <button type="button" class="map-pill is-active" data-d2filter="all" aria-pressed="true">🗺️ Day 2 全城大闭环</button>
+            <button type="button" class="map-pill" data-d2filter="morning" aria-pressed="false">🌅 上午：安国 -> 景福宫 -> 土俗村（①-③）</button>
+            <button type="button" class="map-pill" data-d2filter="seongsu" aria-pressed="false">🛍️ 下午：圣水练武场路（④-⑨）</button>
+            <button type="button" class="map-pill" data-d2filter="evening" aria-pressed="false">✨ 晚间：乙支路水芹菜 &amp; 冬季灯会（⑩-⑪）</button>
+          </div>
+
+          <div class="map-inspector" aria-live="polite">
+            <div class="map-inspector-info">
+              <div class="map-inspector-title" data-d2city-title>①-③ 上午西向零折返 -> ④-⑨ 圣水练武场路 -> ⑩-⑪ 乙支路水芹菜 &amp; 灯光秀</div>
+              <p class="map-inspector-meta" data-d2city-meta>避开 1/1 元旦闭店的百货，全天所有核心店均正常营业，晚间一条 2 号线顺路串完晚饭与冬季限定灯光秀。</p>
+            </div>
+            <a class="map-inspector-cta" href="#stop-d2-artist" data-d2city-cta>跳到第 ① 站 ↓</a>
+          </div>
+          <p class="map-tip-note">💡 跨年夜 01:30 返程休息后，Day 2 从容安排 09:15 延南打车出发，既睡饱又避开各大热门店高峰排队。</p>
+        </div>
+
+        <!-- DAY 2 PHASE 1: ANGUK BREAKFAST -> GYEONGBOKGUNG -> TOSOKCHON -->
+        <div class="phase-heading">
+          <span class="phase-pill is-cobalt">🌅 阶段一 · 09:15 - 12:55｜安国烘焙早餐 -> 景福宫（东进西出）-> 土俗村参鸡汤</span>
+          <span class="phase-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="stop-list">
+          <!-- D2 Stop 1: Artist Bakery -->
+          <article class="stop-card" id="stop-d2-artist">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-artist-bakery.webp" type="image/webp" />
+                <img src="./assets/images/d2-artist-bakery.jpg" alt="安国 Artist Bakery 现烤盐面包与热浓汤早餐插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">① 09:30 - 10:25</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚕 09:15 延南民宿 4 人打车直达安国 1 号口（约 18 分钟 / 10,000 韩元）</span>
+                  <span class="badge best">元旦暖胃早餐</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Artist Bakery 安国店</h3>
+                  <span class="stop-kr" id="kr-d2-artist">아티스트베이커리 안국</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>排号小技巧：</strong>09:00 起床洗漱时先打开 <strong>CatchTable</strong> 看一眼实时排队并远程取号；比伦敦贝果好排不少，外带队通常更快。</li>
+                  <li><strong>必点组合：</strong><strong>松露盐面包</strong>、<strong>葱香芝士盐面包</strong>、土豆黄油盐面包，配一碗热蘑菇/南瓜浓汤和拿铁，开启元旦早晨。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 07:30-20:00（1/1 正常）· 율곡로 45</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-artist">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-artist">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%ED%8A%B8%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC+%EC%95%88%EA%B5%AD" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 2: Gyeongbokgung Palace -->
+          <article class="stop-card" id="stop-d2-palace">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-gyeongbokgung.webp" type="image/webp" />
+                <img src="./assets/images/d2-gyeongbokgung.jpg" alt="首尔冬日景福宫丹青屋檐与雪山背景插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">② 10:30 - 11:40</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 Artist Bakery 向西步行 5 分钟直达建春门（东门）</span>
+                  <span class="badge neutral">东进西出 · 零折返</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>景福宫</h3>
+                  <span class="stop-kr" id="kr-d2-palace">경복궁</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>省腿穿宫路线：</strong>从<strong>东门（建春门）</strong>入宫，一路向西打卡<strong>勤政殿</strong>、<strong>庆会楼</strong>与冬日红墙松柏，最后从<strong>西门（迎秋门）</strong>出来直奔午饭，一步回头路都不走。</li>
+                  <li><strong>门票信息：</strong>1/1 正常开放，成人门票仅 3,000 韩元（穿韩服免费入场）；冬日宫内空旷风大，戴好帽子手套。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 09:00-17:00（16:00 停止入场）· 사직로 161</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-palace">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-palace">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 3: Tosokchon Samgyetang -->
+          <article class="stop-card is-highlight" id="stop-d2-tosokchon">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-tosokchon.webp" type="image/webp" />
+                <img src="./assets/images/d2-tosokchon.jpg" alt="韩屋土俗村参鸡汤人参酒与海鲜葱饼插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge is-lunch">③ 11:45 - 12:45 · 午饭</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从景福宫西门步行 6 分钟即达韩屋大院</span>
+                  <span class="badge rose">冬日滋补名店</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>午饭：土俗村参鸡汤</h3>
+                  <span class="stop-kr" id="kr-d2-tosokchon">토속촌삼계탕</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>抢峰入座：</strong>11:45 赶在 12:30 午间最高峰前落座，翻台快；汤头加了南瓜籽、松子与坚果，浓香丝滑，每人还会附赠一小杯<strong>人参酒</strong>（可直接喝或倒进汤里提香）。</li>
+                  <li><strong>4 人点单建议：</strong>可点 2-3 份招牌原味参鸡汤 + 1 份乌骨鸡参鸡汤，再加一份<strong>海鲜葱饼（해물파전）</strong>或电烤整鸡分着吃；饭后想喝纯手冲，走 3 分钟还可外带韩屋名店 <strong>Namusairo（나무사이로）</strong>。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 10:00-22:00（1/1 正常）· 자하문로5길 5</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-tosokchon">📍 地图看位置</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-tosokchon">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%86%A0%EC%86%8D%EC%B4%8C%EC%82%BC%EA%B3%84%ED%83%95" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Transfer Milestone: Taxi to Seongsu -->
+          <div class="milestone-card">
+            <span class="milestone-time">12:55 - 13:20</span>
+            <p class="milestone-text"><strong>🚕 吃完参鸡汤直接打车去圣水洞：</strong>4 人一车从土俗村门口直奔圣水练武场路西段（车程约 25 分钟 / 约 13,000-15,000 韩元），比转乘地铁省 20 分钟体力，留足整个下午慢逛圣水！</p>
+          </div>
+        </div>
+
+        <!-- DAY 2 PHASE 2: SEONGSU YEONMUJANG-GIL 600M SWEEP -->
+        <div class="phase-heading" id="phase-d2-seongsu">
+          <span class="phase-pill is-warm">🛍️ 阶段二 · 13:25 - 18:45｜圣水洞练武场路 600 米零折返一线（高性价比潮牌 + 经典海礼咖啡）</span>
+          <span class="phase-line" aria-hidden="true"></span>
+        </div>
+
+        <!-- Dedicated Seongsu Street-Level Micro Map -->
+        <div class="d1-map-card" data-d2-seongsu-leaflet>
+          <div class="map-toolbar">
+            <div class="nye-map-legend" style="margin-block-end:0;" aria-label="圣水洞练武场路微距图例">
+              <span class="legend-item"><span class="legend-line" style="background:#c46246;"></span>西段：香氛 + 海礼咖啡 + OY N（④-⑥）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#315675;"></span>东段：鞋包 + 服装四连 + HAUS NOWHERE（⑦-⑨）</span>
+              <span class="legend-item"><span class="legend-line" style="background:#2d8a56;border-bottom:2px dashed #2d8a56;height:0;"></span>步回圣水站坐 2 号线（12 分到乙支路）</span>
+            </div>
+          </div>
+
+          <div class="nye-map-stage">
+            <div id="d2-seongsu-leaflet-map" class="leaflet-canvas" role="region" aria-label="圣水洞练武场路 600 米逐店微距地图"></div>
+          </div>
+
+          <div class="map-pill-bar" role="group" aria-label="按圣水洞东西段聚焦">
+            <button type="button" class="map-pill is-active" data-ssfilter="all" aria-pressed="true">🗺️ 练武场路全景（④-⑨）</button>
+            <button type="button" class="map-pill" data-ssfilter="west" aria-pressed="false">☕ 西段：Tamburins / 海礼咖啡 / OY N（④-⑥）</button>
+            <button type="button" class="map-pill" data-ssfilter="east" aria-pressed="false">🧥 东段：Rockfish / Musinsa / EQL / HAUS（⑦-⑨）</button>
+          </div>
+
+          <div class="map-inspector" aria-live="polite">
+            <div class="map-inspector-info">
+              <div class="map-inspector-title" data-d2ss-title>⑤ 14:15 - 14:50｜经典海礼咖啡 Classic Haerye Coffee 圣水本店</div>
+              <p class="map-inspector-meta" data-d2ss-meta>연무장길 28-20｜正好夹在 EMIS 与 Olive Young N 正中间，零绕路喝蓝丝带海礼拿铁 + 吃吉拿甜甜圈。</p>
+            </div>
+            <a class="map-inspector-cta" href="#stop-d2-haerye" data-d2ss-cta>跳到该店卡片 ↓</a>
+          </div>
+          <p class="map-tip-note">💡 圣水主战场全部锁在 150-800 元高性价比好买款，带好护照（满 15,000 韩元现场或机场退税）；大件战利品可在圣水站寄存柜暂存。</p>
+        </div>
+
+        <div class="stop-list">
+          <!-- D2 Stop 4: Tamburins + Marithe + EMIS -->
+          <article class="stop-card" id="stop-d2-ss-west">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-seongsu-west.webp" type="image/webp" />
+                <img src="./assets/images/d2-seongsu-west.jpg" alt="圣水洞香氛旗舰店与韩系针织帽饰街角插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">④ 13:25 - 14:15</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">📍 练武场路西段 80 米内门对门连逛</span>
+                  <span class="badge neutral">香氛 + 复古卫衣帽饰</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Tamburins · Marithé · EMIS</h3>
+                  <span class="stop-kr" id="kr-d2-tamburins">탬버린즈 성수</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>Tamburins 圣水（연무장5길 8）：</strong>极简水泥建筑感空间，试闻蛋壳护手霜、固体香膏与木质调香水，送人自用都高级。</li>
+                  <li><strong>Marithé（연무장길 20）+ EMIS（연무장길 29-17）：</strong>走 1 分钟顺逛经典法式 Logo 卫衣/针织（400-700 元）与爆款棒球帽（200-250 元）。<em>顺路甜品彩蛋：</em>旁 2 分钟 <strong>Milky Shop 圣水（12:00-21:00）</strong>的焦糖布蕾黄油夹心饼干可顺手买盒当伴手礼！</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 11:00/11:30-21:00 · 满额现场退税</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-west">📍 圣水图定位</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-tamburins">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%83%AC%EB%B2%84%EB%A6%B0%EC%A6%88+%EC%84%B1%EC%88%98" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 5: Classic Haerye Coffee -->
+          <article class="stop-card is-highlight" id="stop-d2-haerye">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-haerye.webp" type="image/webp" />
+                <img src="./assets/images/d2-haerye.jpg" alt="圣水洞经典海礼咖啡红砖手冲与吉拿甜甜圈插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge is-lunch">⑤ 14:15 - 14:50 · 蓝丝带下午茶</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 EMIS 正对面走 1 分钟（Seoul Brewery 巷内红砖 1F）</span>
+                  <span class="badge best">韩国蓝丝带认证</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>经典海礼咖啡 Classic Haerye Coffee</h3>
+                  <span class="stop-kr" id="kr-d2-haerye">클래식해례커피 성수본점</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>必喝招牌：</strong>香滑浓醇的<strong>海礼拿铁（해례라떼）</strong>，偏爱黑咖的直接点蓝丝带认证<strong>精品手冲</strong>，风味干净有层次。</li>
+                  <li><strong>必吃甜品：</strong>招牌 <strong>Churronut 吉拿甜甜圈（츄로넛）</strong>——吉拿棒的酥脆焦香外皮加上甜甜圈松软内里，首推海盐牛奶/肉桂口味，正好给下午逛街充能！</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 11:30-22:00（全年无休）· 연무장길 28-20</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-haerye">📍 圣水图定位</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-haerye">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%81%B4%EB%9E%98%EC%8B%9D%ED%95%B4%EB%A1%80%EC%BB%A4%ED%94%BC+%EC%84%B1%EC%88%98" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 6: Olive Young N Seongsu -->
+          <article class="stop-card" id="stop-d2-oyn">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-oyn.webp" type="image/webp" />
+                <img src="./assets/images/d2-oyn.jpg" alt="Olive Young N 圣水 5 层未来感美妆旗舰店插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑥ 14:55 - 15:50</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从经典海礼咖啡向东步行 2 分钟</span>
+                  <span class="badge good">全韩最大 5 层旗舰</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Olive Young N 圣水</h3>
+                  <span class="stop-kr" id="kr-d2-oyn">올리브영N 성수</span>
+                </div>
+                <p class="stop-desc">Day 1 弘大特意省下来的韩妆主力采购站！1-5 层涵盖热门彩妆、院线护肤、小众香氛、男士专区与超全限定礼盒，货最齐且空间宽敞，<strong>务必带护照直接现场退税</strong>（4 人可拼单凑满减）。</p>
+              </div>
+              <div class="stop-foot">
+                <span>营业 10:00-22:00（1/1 正常）· 연무장7길 13</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-oyn">📍 圣水图定位</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-oyn">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N+%EC%84%B1%EC%88%98" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 7: Rockfish 3F + Stand Oil -->
+          <article class="stop-card" id="stop-d2-rockfish">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-rockfish-standoil.webp" type="image/webp" />
+                <img src="./assets/images/d2-rockfish-standoil.jpg" alt="圣水洞高颜值纯素皮腋下包雪地靴与玛丽珍鞋陈列插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑦ 15:55 - 16:40</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 Olive Young N 顺主街向东步 2-4 分钟连逛</span>
+                  <span class="badge neutral">350-650 元鞋包高性价比</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Rockfish 3F + Stand Oil 旗舰店</h3>
+                  <span class="stop-kr" id="kr-d2-standoil">스탠드오일 성수</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>Rockfish Weatherwear（연무장길 40）：</strong>3 层旗舰店，1 月强推保暖<strong>雪地靴、毛毛拖、玛丽珍鞋</strong>（350-650 元）和针织围巾手套（150-300 元），买完当天就能换上保暖。</li>
+                  <li><strong>Stand Oil（연무장11길 19）：</strong>走 3 分钟即达，韩国口碑最好的平价高颜值纯素皮腋下包/托特包（350-600 元），经典酒红、奶黄和黑金款最抢手。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>营业 11:00/11:30-20:00 · 均支持退税</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-rockfish">📍 看 Rockfish</button>
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-standoil">📍 看 Stand Oil</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-standoil">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%8A%A4%ED%83%A0%EB%93%9C%EC%98%A4%EC%9D%BC+%EC%84%B1%EC%88%98" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 8: Musinsa @Daelim + EQL GROVE + Musinsa Standard + SATUR -->
+          <article class="stop-card is-highlight" id="stop-d2-musinsa">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-musinsa-eql.webp" type="image/webp" />
+                <img src="./assets/images/d2-musinsa-eql.jpg" alt="圣水洞红砖仓库大型韩潮牌买手店与极简衣架插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑧ 16:45 - 18:05</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 Stand Oil 步 3 分钟，四家服装大店全在 150 米内！</span>
+                  <span class="badge best">服装主力四连逛</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>Musinsa @大林仓库 · EQL · Standard · SATUR</h3>
+                  <span class="stop-kr" id="kr-d2-musinsa">무신사 스토어 성수 대림창고</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>Musinsa @大林仓库（성수이로 74, 11:00-22:00）：</strong>红砖仓库必去头牌，集合上百个 200-650 元热门韩潮牌，男女通吃且现场退税最丝滑。</li>
+                  <li><strong>EQL GROVE（연무장15길 11）：</strong>走 2 分钟即达！超大工业风先锋买手百货，1 月初正好有秋冬折扣区，300-700 元能淘到超高审美独立设计师卫衣与配饰。</li>
+                  <li><strong>Musinsa Standard（연무장길 83）+ SATUR（연무장17길 6）：</strong>150-450 元神级显比例西装裤/针织/羽绒服 + 隔壁 1 分钟松弛感韩剧针织卫衣（450-800 元）。<em>顺路彩蛋：</em>大林仓库旁 2-3 分钟还有 <strong>fwee 彩妆布丁墙</strong> 与 <strong>Musinsa EMPTY</strong>，时间充裕可顺脚进。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>主力区间 150-800 元 · 记得带护照现场退税</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-musinsa">📍 看大林仓库</button>
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-eql">📍 看 EQL</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-musinsa">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC+%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%84%B1%EC%88%98+%EB%8C%80%EB%A6%BC%EC%B0%BD%EA%B3%A0" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 9: HAUS NOWHERE SEOUL (1-4F only) -->
+          <article class="stop-card" id="stop-d2-haus">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-haus-nowhere.webp" type="image/webp" />
+                <img src="./assets/images/d2-haus-nowhere.jpg" alt="圣水洞 HAUS NOWHERE 未来感混凝土艺术空间与动态装置插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑨ 18:10 - 18:45</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 从 SATUR 向南步行 5 分钟</span>
+                  <span class="badge neutral">只逛 1-4F 艺术空间</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>HAUS NOWHERE SEOUL</h3>
+                  <span class="stop-kr" id="kr-d2-haus">하우스 노웨어 서울</span>
+                </div>
+                <p class="stop-desc">Gentle Monster 母公司全新落成的地标级混凝土总部空间，1-4F 集结震撼巨型动态艺术装置、GM、Tamburins 与爆火帽子牌 Atiissu，像免费逛一场前卫现代艺术展！<strong>直接跳过 5F 甜品</strong>，逛完轻装北步 8 分钟到圣水站坐 2 号线吃晚饭。</p>
+              </div>
+              <div class="stop-foot">
+                <span>营业 11:00-21:00（全年无休）· 뚝섬로 433</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-ss="ss-haus">📍 圣水图定位</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-haus">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%ED%95%98%EC%9A%B0%EC%8A%A4+%EB%85%B8%EC%9B%A8%EC%96%B4+%EC%84%9C%EC%9A%B8" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- DAY 2 PHASE 3: LINE 2 TO EULJIRO DINNER -> WINTER LIGHTS -> HOME -->
+        <div class="phase-heading">
+          <span class="phase-pill is-sage">✨ 阶段三 · 18:55 - 21:30｜2 号线直达乙支路吃水芹菜 -> 清溪川灯笼节 &amp; 明洞 3D 灯光秀 -> 2 号线回延南</span>
+          <span class="phase-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="stop-list">
+          <!-- D2 Stop 10: Neungdong Minari Euljiro (Primary) + Seongsu (Backup) -->
+          <article class="stop-card is-highlight" id="stop-d2-neungdong">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-neungdong.webp" type="image/webp" />
+                <img src="./assets/images/d2-neungdong.jpg" alt="陵洞水芹菜生牛肉拌饭、水芹菜韩牛清汤饭与炭烤牛肉插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge is-lunch">⑩ 19:05 - 20:05 · 晚饭</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚇 圣水站 2 号线 5 站（12 分钟）-> 乙支路三街站 10 号口正门口！</span>
+                  <span class="badge best">米其林必比登 · 元旦少排队</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>晚饭：陵洞水芹菜 乙支路店</h3>
+                  <span class="stop-kr" id="kr-d2-neungdong">능동미나리 을지로점</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>为什么首选乙支路店：</strong>1/1 写字楼放假排队比圣水少很多，1-2 层空间更新更宽敞，还独有乙支路限定<strong>炭火烤牛肉（석쇠 불고기）</strong>；吃完直接走路 5 分钟看清溪川花灯，全程零折返。</li>
+                  <li><strong>4 人必点组合：</strong>招牌<strong>水芹菜生牛肉拌饭（육회비빔밥）</strong> + 热乎清甜的<strong>水芹菜韩牛清汤饭（능동미나리곰탕）</strong> + 炭火烤牛肉，清爽鲜甜完美解腻！</li>
+                  <li><strong>圣水店机动备选：</strong>若逛完圣水太饿或不想看灯会，也可直接在 Rockfish 隔壁的 <strong>圣水店（연무장길 42, 09:00-24:00）</strong>吃（注意 4 人需全员到齐方可入座）。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>周五营业 10:00-次日 03:00（全年无休）· 을지로 120</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-neungdong">📍 地图看乙支路店</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-neungdong">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC+%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- D2 Stop 11: Cheonggyecheon Lantern Festival + Shinsegae Myeongdong 3D Light Show -->
+          <article class="stop-card" id="stop-d2-lights">
+            <div class="stop-media">
+              <picture>
+                <source srcset="./assets/images/d2-winter-lights.webp" type="image/webp" />
+                <img src="./assets/images/d2-winter-lights.jpg" alt="首尔清溪川冬季灯笼节花灯与明洞百货金色灯光秀夜景插画" width="800" height="450" loading="lazy" />
+              </picture>
+              <span class="stop-num-badge">⑪ 20:15 - 21:15</span>
+            </div>
+            <div class="stop-body">
+              <div>
+                <div class="stop-top-meta">
+                  <span class="stop-transfer">🚶 饭后向北步行 5 分钟串清溪川 -> 往南步 8 分钟拍新世界 3D 大屏</span>
+                  <span class="badge rose">1 月冬季限定 · 免费</span>
+                </div>
+                <div class="stop-title-row" style="margin-block-start:0.35rem;">
+                  <h3>清溪川冬季灯笼节 + 明洞新世界 3D 灯光秀</h3>
+                  <span class="stop-kr" id="kr-d2-shinsegae">신세계백화점 본점</span>
+                </div>
+                <ul class="stop-tips">
+                  <li><strong>20:15-20:45 清溪川首尔灯笼节（18:00-23:00）：</strong>1 月底前每晚亮灯，沿水岸向西漫步消食，拍传统花灯与水面星光倒影。</li>
+                  <li><strong>20:50-21:15 明洞新世界百货 3D 巨幕（17:00-24:00）：</strong>最佳拍摄机位在马路斜对面的<strong>首尔中央邮局一侧人行道</strong>，每轮循环播放约 3 分钟，15 分钟即可拍完大片！</li>
+                  <li><strong>轻松返程：</strong>拍完向北步 6 分钟至<strong>乙支路入口站</strong>，乘 2 号线 6 站约 12 分钟直回弘大延南休息（当天若走累，也可随时留到 Day 3 晚再看）。</li>
+                </ul>
+              </div>
+              <div class="stop-foot">
+                <span>1 月全月每晚亮灯 · 2 号线 12 分钟直回弘大</span>
+                <div class="stop-actions">
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-cheonggye">📍 看清溪川</button>
+                  <button type="button" class="stop-copy-btn" data-focus-d2="d2-shinsegae">📍 看新世界 3D</button>
+                  <button type="button" class="stop-copy-btn" command="--copy" commandfor="kr-d2-shinsegae">复制韩文名</button><span class="copy-toast" role="status" aria-live="polite"></span>
+                  <a class="map-ext-btn" href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90+%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener noreferrer">Naver ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 

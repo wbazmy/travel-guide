@@ -759,4 +759,490 @@
     map.fitBounds(allSeoulBounds, { padding: [32, 32] });
     selectNyePlan('ddp', false);
   }
+
+  /* ========================================================================
+     3. DAY 2 FULL-CITY ROUTE MAP: ANGUK -> PALACE -> TOSOKCHON -> SEONGSU -> EULJIRO / LIGHTS
+     ======================================================================== */
+  const d2CityContainer = document.querySelector('[data-d2-city-leaflet]');
+  if (d2CityContainer) {
+    const mapEl = d2CityContainer.querySelector('#d2-city-leaflet-map');
+    const map = L.map(mapEl, {
+      center: [37.562, 126.995],
+      zoom: 12,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+    addWarmBaseLayer(map);
+
+    const ORIGIN = [37.56230, 126.92240]; // General Yeonnam-dong area (privacy-safe)
+    const HONGIK = [37.55752, 126.92495];
+    const ARTIST_BAKERY = [37.57910, 126.98480];
+    const GYEONGBOK = [37.57960, 126.97700];
+    const TOSOKCHON = [37.57860, 126.96980];
+    const SEONGSU_CORE = [37.54250, 127.05580];
+    const SEONGSU_STN = [37.54444, 127.05611];
+    const NEUNGDONG_EULJIRO = [37.56630, 126.98880];
+    const CHEONGGYECHEON = [37.56910, 126.98380];
+    const SHINSEGAE_MD = [37.56090, 126.98100];
+
+    // Morning: Yeonnam taxi -> Artist Bakery -> Gyeongbokgung -> Tosokchon
+    const ROUTE_D2_TAXI_AM = [
+      ORIGIN,
+      [37.5680, 126.9520],
+      [37.5758, 126.9740],
+      ARTIST_BAKERY,
+    ];
+    const ROUTE_D2_WALK_AM = [
+      ARTIST_BAKERY,
+      [37.5793, 126.9798], // Gyeongbokgung East Gate (Geonchunmun)
+      GYEONGBOK,
+      [37.5787, 126.9735], // Gyeongbokgung West Gate (Yeongchumun)
+      TOSOKCHON,
+    ];
+    // Midday taxi: Tosokchon -> Seongsu Yeonmujang-gil (~25 min)
+    const ROUTE_D2_TAXI_PM = [
+      TOSOKCHON,
+      [37.5745, 126.9960],
+      [37.5640, 127.0260],
+      [37.5515, 127.0430],
+      SEONGSU_CORE,
+    ];
+    // Evening Line 2: Seongsu -> Euljiro 3-ga -> Cheonggyecheon -> Shinsegae -> Line 2 Hongdae
+    const ROUTE_D2_LINE2 = [
+      SEONGSU_STN,
+      [37.54718, 127.04737], // Ttukseom
+      [37.56113, 127.03547], // Wangsimni
+      [37.56597, 127.01782], // Sindang
+      [37.56514, 127.00790], // DDP
+      [37.56694, 126.99808], // Euljiro 4-ga
+      [37.56620, 126.99100], // Euljiro 3-ga
+      NEUNGDONG_EULJIRO,
+    ];
+    const ROUTE_D2_WALK_PM = [
+      NEUNGDONG_EULJIRO,
+      CHEONGGYECHEON,
+      [37.5688, 126.9795],
+      [37.5658, 126.9818], // Euljiro 1-ga
+      SHINSEGAE_MD,
+    ];
+    const ROUTE_D2_HOME = [
+      [37.56590, 126.98178], // Euljiro 1-ga
+      [37.56323, 126.97484], // City Hall
+      [37.55970, 126.96367], // Chungjeongno
+      [37.55734, 126.95614], // Ahyeon
+      [37.55673, 126.94589], // Ewha
+      [37.55513, 126.93689], // Sinchon
+      HONGIK,
+      ORIGIN,
+    ];
+
+    const polyTaxiAm = L.polyline(ROUTE_D2_TAXI_AM, { color: '#315675', weight: 3.5, dashArray: '7 6', opacity: 0.72 }).addTo(map);
+    const polyWalkAm = L.polyline(ROUTE_D2_WALK_AM, { color: '#c46246', weight: 4.5, opacity: 0.95 }).addTo(map);
+    const polyTaxiPm = L.polyline(ROUTE_D2_TAXI_PM, { color: '#9c6416', weight: 3.5, dashArray: '7 6', opacity: 0.78 }).addTo(map);
+    const polyLine2 = L.polyline(ROUTE_D2_LINE2, { color: '#2d8a56', weight: 4, opacity: 0.88 }).addTo(map);
+    const polyWalkPm = L.polyline(ROUTE_D2_WALK_PM, { color: '#9d435a', weight: 4.5, opacity: 0.95 }).addTo(map);
+    const polyHome = L.polyline(ROUTE_D2_HOME, { color: '#2d8a56', weight: 3.5, dashArray: '5 6', opacity: 0.65 }).addTo(map);
+
+    const D2_CITY_STOPS = [
+      {
+        id: 'd2-origin', group: 'all', label: '宿', variant: 'ink',
+        coords: ORIGIN,
+        time: '09:15 出发 · 21:30 返回',
+        title: '延南洞民宿片区（弘大 3 号口）',
+        desc: '09:15 4 人打车 18 分钟直达安国 Artist Bakery；晚间从乙支路入口坐 2 号线 12 分钟直回。',
+      },
+      {
+        id: 'd2-artist', group: 'morning', label: '1', variant: 'terra',
+        coords: ARTIST_BAKERY,
+        time: '① 09:30 - 10:25 · 元旦早饭',
+        title: 'Artist Bakery 安国店（아티스트베이커리）',
+        desc: '율곡로 45｜1/1 正常营业（07:30-20:00）。09:00 起床先看 CatchTable 排队，吃松露盐面包 + 热浓汤 + 咖啡。',
+        img: './assets/images/d2-artist-bakery.webp',
+        anchor: 'stop-d2-artist',
+        naver: 'https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%ED%8A%B8%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC+%EC%95%88%EA%B5%AD',
+      },
+      {
+        id: 'd2-palace', group: 'morning', label: '2', variant: 'cobalt',
+        coords: GYEONGBOK,
+        time: '② 10:30 - 11:40 · 东门进西门出',
+        title: '景福宫（경복궁）',
+        desc: '사직로 161｜从安国步 5 分经东门（建春门）入宫，游勤政殿与庆会楼拍冬日红墙，西门（迎秋门）出零折返。',
+        img: './assets/images/d2-gyeongbokgung.webp',
+        anchor: 'stop-d2-palace',
+        naver: 'https://map.naver.com/p/search/%EA%B2%BD%EB%B3%B5%EA%B6%81',
+      },
+      {
+        id: 'd2-tosokchon', group: 'morning', label: '3', variant: 'rose',
+        coords: TOSOKCHON,
+        time: '③ 11:45 - 12:45 · Day 2 午饭',
+        title: '土俗村参鸡汤（토속촌삼계탕）',
+        desc: '자하문로5길 5｜景福宫西门步 6 分即达，抢在 12:30 高峰前喝热参鸡汤配人参酒 + 海鲜葱饼；饭后直打车去圣水。',
+        img: './assets/images/d2-tosokchon.webp',
+        anchor: 'stop-d2-tosokchon',
+        naver: 'https://map.naver.com/p/search/%ED%86%A0%EC%86%8D%EC%B4%8C%EC%82%BC%EA%B3%84%ED%83%95',
+      },
+      {
+        id: 'd2-seongsu-hub', group: 'seongsu', label: '圣', variant: 'amber',
+        coords: SEONGSU_CORE,
+        time: '④-⑨ 13:20 - 18:45 · 圣水练武场路一线',
+        title: '圣水洞练武场路 600 米逛吃圈',
+        desc: 'Tamburins / Marithé / EMIS -> 经典海礼咖啡 -> Olive Young N -> Rockfish & Stand Oil -> Musinsa / EQL / SATUR -> HAUS NOWHERE（详见下方微距图）。',
+        img: './assets/images/d2-musinsa-eql.webp',
+        anchor: 'phase-d2-seongsu',
+        naver: 'https://map.naver.com/p/search/%EC%84%B1%EC%88%98+%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8',
+      },
+      {
+        id: 'd2-neungdong', group: 'evening', label: '10', variant: 'sage',
+        coords: NEUNGDONG_EULJIRO,
+        time: '⑩ 19:05 - 20:05 · Day 2 晚饭首选',
+        title: '陵洞水芹菜 乙支路店（능동미나리 을지로점）',
+        desc: '을지로 120｜圣水 2 号线 12 分直达乙支路三街 10 号口门口！1/1 写字楼放假排队少，必吃水芹菜生牛肉拌饭、韩牛汤饭 + 限定炭烤牛肉。',
+        img: './assets/images/d2-neungdong.webp',
+        anchor: 'stop-d2-neungdong',
+        naver: 'https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC+%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90',
+      },
+      {
+        id: 'd2-cheonggye', group: 'evening', label: '灯', variant: 'amber',
+        coords: CHEONGGYECHEON,
+        time: '⑪a 20:15 - 20:45 · 1 月冬季限定',
+        title: '清溪川首尔冬季灯笼节（청계천 빛초롱축제）',
+        desc: '从陵洞水芹菜乙支路店步 5 分钟即达清溪川，沿水岸赏传统花灯与光影装置一路向西消食。',
+        img: './assets/images/d2-winter-lights.webp',
+        anchor: 'stop-d2-lights',
+        naver: 'https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C',
+      },
+      {
+        id: 'd2-shinsegae', group: 'evening', label: '11', variant: 'rose',
+        coords: SHINSEGAE_MD,
+        time: '⑪b 20:50 - 21:15 · 冬季 3D 巨幕',
+        title: '明洞新世界百货本馆 3D 圣诞灯光秀',
+        desc: '1 月每晚 17:00-24:00 持续亮灯！最佳机位在马路斜对面首尔中央邮局一侧，拍完到乙支路入口 2 号线 12 分回弘大。',
+        img: './assets/images/nye-myeongdong.webp',
+        anchor: 'stop-d2-lights',
+        naver: 'https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90+%EB%B3%B8%EC%A0%90',
+      },
+    ];
+
+    const cityMarkerById = new Map();
+    const cityTitleEl = d2CityContainer.querySelector('[data-d2city-title]');
+    const cityMetaEl = d2CityContainer.querySelector('[data-d2city-meta]');
+    const cityCtaEl = d2CityContainer.querySelector('[data-d2city-cta]');
+
+    function updateD2CityInspector(stop) {
+      if (cityTitleEl) cityTitleEl.textContent = `${stop.time}｜${stop.title}`;
+      if (cityMetaEl) cityMetaEl.textContent = stop.desc;
+      if (cityCtaEl && stop.anchor) cityCtaEl.setAttribute('href', `#${stop.anchor}`);
+    }
+
+    D2_CITY_STOPS.forEach((stop) => {
+      const m = L.marker(stop.coords, {
+        icon: makePinIcon(stop.label, stop.variant, false),
+        zIndexOffset: stop.id === 'd2-tosokchon' || stop.id === 'd2-neungdong' ? 200 : 0,
+      })
+        .addTo(map)
+        .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
+      m.on('click', () => updateD2CityInspector(stop));
+      cityMarkerById.set(stop.id, { marker: m, stop });
+    });
+
+    const fullD2Bounds = L.latLngBounds([ORIGIN, [37.5825, 127.0630], [37.5380, 126.9200]]);
+    map.fitBounds(fullD2Bounds, { padding: [26, 26] });
+
+    const d2CityPills = Array.from(d2CityContainer.querySelectorAll('.map-pill[data-d2filter]'));
+    function applyD2CityFilter(group) {
+      d2CityPills.forEach((pill) => {
+        const on = pill.dataset.d2filter === group;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      polyTaxiAm.setStyle({ opacity: group === 'all' || group === 'morning' ? 0.75 : 0.14 });
+      polyWalkAm.setStyle({ opacity: group === 'all' || group === 'morning' ? 0.95 : 0.16 });
+      polyTaxiPm.setStyle({ opacity: group === 'all' || group === 'seongsu' ? 0.78 : 0.14 });
+      polyLine2.setStyle({ opacity: group === 'all' || group === 'evening' ? 0.88 : 0.16 });
+      polyWalkPm.setStyle({ opacity: group === 'all' || group === 'evening' ? 0.95 : 0.16 });
+      polyHome.setStyle({ opacity: group === 'all' || group === 'evening' ? 0.65 : 0.12 });
+
+      if (group === 'all') {
+        cityMarkerById.forEach(({ marker }) => marker.setOpacity(1));
+        map.flyToBounds(fullD2Bounds, { padding: [26, 26], duration: 0.7 });
+        return;
+      }
+
+      const pts = [];
+      cityMarkerById.forEach(({ marker, stop }) => {
+        const active = stop.group === group;
+        marker.setOpacity(active ? 1 : 0.3);
+        if (active) pts.push(stop.coords);
+      });
+      if (pts.length) {
+        map.flyToBounds(L.latLngBounds(pts), { padding: [46, 46], maxZoom: 15, duration: 0.7 });
+      }
+    }
+
+    d2CityPills.forEach((pill) => {
+      pill.addEventListener('click', () => applyD2CityFilter(pill.dataset.d2filter));
+    });
+
+    document.querySelectorAll('[data-focus-d2]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = cityMarkerById.get(btn.dataset.focusD2);
+        if (!entry) return;
+        d2CityContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(entry.stop.coords, 16, { duration: 0.65 });
+        setTimeout(() => entry.marker.openPopup(), 450);
+        updateD2CityInspector(entry.stop);
+      });
+    });
+
+    let d2CityFitted = false;
+    document.querySelectorAll('.day-tab[data-day="2"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        setTimeout(() => {
+          map.invalidateSize();
+          if (!d2CityFitted) {
+            map.fitBounds(fullD2Bounds, { padding: [26, 26] });
+            d2CityFitted = true;
+          }
+        }, 70);
+      });
+    });
+  }
+
+  /* ========================================================================
+     4. DAY 2 SEONGSU YEONMUJANG-GIL STREET-LEVEL MICRO MAP (index.html)
+     ======================================================================== */
+  const d2SeongsuContainer = document.querySelector('[data-d2-seongsu-leaflet]');
+  if (d2SeongsuContainer) {
+    const mapEl = d2SeongsuContainer.querySelector('#d2-seongsu-leaflet-map');
+    const map = L.map(mapEl, {
+      center: [37.5422, 127.0558],
+      zoom: 16,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+    addWarmBaseLayer(map);
+
+    // Real West -> East Yeonmujang-gil + Seongsui-ro walking path
+    const SS_WEST_PATH = [
+      [37.54338, 127.05170], // Marithé (연무장길 20)
+      [37.54355, 127.05255], // Tamburins (연무장5길 8)
+      [37.54345, 127.05315], // EMIS (연무장길 29-17)
+      [37.54308, 127.05310], // Classic Haerye Coffee (연무장길 28-20)
+      [37.54295, 127.05425], // Olive Young N (연무장7길 13)
+    ];
+
+    const SS_EAST_PATH = [
+      [37.54295, 127.05425], // Olive Young N
+      [37.54279, 127.05385], // Rockfish 3F (연무장길 40)
+      [37.54238, 127.05545], // Stand Oil (연무장11길 19)
+      [37.54215, 127.05632], // Musinsa @Daelim Changgo (성수이로 74)
+      [37.54215, 127.05925], // EQL GROVE (연무장15길 11)
+      [37.54153, 127.05886], // Musinsa Standard (연무장길 83)
+      [37.54135, 127.05995], // SATUR (연무장17길 6)
+      [37.53960, 127.05950], // HAUS NOWHERE SEOUL (뚝섬로 433)
+    ];
+
+    const SS_TO_METRO = [
+      [37.53960, 127.05950],
+      [37.54180, 127.05640],
+      [37.54444, 127.05611], // Seongsu Station Exit 3
+    ];
+
+    const polySsWest = L.polyline(SS_WEST_PATH, { color: '#c46246', weight: 4.5, opacity: 0.94 }).addTo(map);
+    const polySsEast = L.polyline(SS_EAST_PATH, { color: '#315675', weight: 4.5, opacity: 0.94 }).addTo(map);
+    const polySsMetro = L.polyline(SS_TO_METRO, { color: '#2d8a56', weight: 3.5, dashArray: '6 6', opacity: 0.8 }).addTo(map);
+
+    const SEONGSU_STOPS = [
+      {
+        id: 'ss-west', group: 'west', label: '4', variant: 'terra',
+        coords: [37.54338, 127.05225],
+        time: '④ 13:25 - 14:15 · 西段三连起点',
+        title: 'Tamburins · Marithé · EMIS（旁可选 Milky Shop）',
+        desc: '연무장5길 8 / 연무장길 20 / 29-17｜香氛护手霜、法式复古卫衣与爆款棒球帽全在 80 米内顺路扫完。',
+        img: './assets/images/d2-seongsu-west.webp',
+        anchor: 'stop-d2-ss-west',
+        naver: 'https://map.naver.com/p/search/%ED%83%AC%EB%B2%84%EB%A6%B0%EC%A6%88+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-haerye', group: 'west', label: '5', variant: 'amber',
+        coords: [37.54308, 127.05310],
+        time: '⑤ 14:15 - 14:50 · 蓝丝带咖啡甜品',
+        title: '经典海礼咖啡 Classic Haerye Coffee',
+        desc: '연무장길 28-20（11:30-22:00）｜EMIS 正对面红砖屋！必点海礼拿铁、蓝丝带手冲 + 招牌吉拿甜甜圈（Churronut）。',
+        img: './assets/images/d2-haerye.webp',
+        anchor: 'stop-d2-haerye',
+        naver: 'https://map.naver.com/p/search/%ED%81%B4%EB%9E%98%EC%8B%9D%ED%95%B4%EB%A1%80%EC%BB%A4%ED%94%BC+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-oyn', group: 'west', label: '6', variant: 'sage',
+        coords: [37.54295, 127.05425],
+        time: '⑥ 14:55 - 15:50 · 5 层美妆旗舰',
+        title: 'Olive Young N 圣水（올리브영N 성수）',
+        desc: '연무장7길 13（10:00-22:00）｜海礼走 2 分即达，全韩最大 5 层概念旗舰，护肤彩妆与伴手礼一站扫完现场退税。',
+        img: './assets/images/d2-oyn.webp',
+        anchor: 'stop-d2-oyn',
+        naver: 'https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-rockfish', group: 'east', label: '7', variant: 'rose',
+        coords: [37.54279, 127.05385],
+        time: '⑦a 15:55 - 16:20 · 3 层鞋帽旗舰',
+        title: 'Rockfish Weatherwear 圣水 3F',
+        desc: '연무장길 40（11:30-20:00）｜保暖雪地靴、玛丽珍鞋、冬日围巾手套 350-650 元高性价比好买。',
+        img: './assets/images/d2-rockfish-standoil.webp',
+        anchor: 'stop-d2-rockfish',
+        naver: 'https://map.naver.com/p/search/%EB%9D%BD%ED%94%BC%EC%89%AC%EC%9B%A8%EB%8D%94%EC%9B%A8%EC%96%B4+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-standoil', group: 'east', label: '包', variant: 'rose',
+        coords: [37.54238, 127.05545],
+        time: '⑦b 16:20 - 16:40 · 爆款腋下包',
+        title: 'Stand Oil 圣水旗舰店（스탠드오일）',
+        desc: '연무장11길 19（11:00-20:00）｜350-600 元纯素皮高颜值腋下包与托特包，圣水店款式最全。',
+        img: './assets/images/d2-rockfish-standoil.webp',
+        anchor: 'stop-d2-rockfish',
+        naver: 'https://map.naver.com/p/search/%EC%8A%A4%ED%83%A0%EB%93%9C%EC%98%A4%EC%9D%BC+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-musinsa', group: 'east', label: '8', variant: 'cobalt',
+        coords: [37.54215, 127.05632],
+        time: '⑧a 16:45 - 17:25 · 已锁必去大仓库',
+        title: 'Musinsa Store 圣水 @大林仓库',
+        desc: '성수이로 74（11:00-22:00）｜红砖仓库巨型潮牌买手店，主力价位 200-650 元，男女通吃现场退税。',
+        img: './assets/images/d2-musinsa-eql.webp',
+        anchor: 'stop-d2-musinsa',
+        naver: 'https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC+%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%84%B1%EC%88%98+%EB%8C%80%EB%A6%BC%EC%B0%BD%EA%B3%A0',
+      },
+      {
+        id: 'ss-eql', group: 'east', label: 'E', variant: 'cobalt',
+        coords: [37.54215, 127.05925],
+        time: '⑧b 17:25 - 17:45 · 先锋买手百货',
+        title: 'EQL GROVE 圣水（이큐엘）',
+        desc: '연무장15길 11｜超高审美韩国独立设计师集合百货，1 月初正好逛秋冬折扣区与 300-700 元卫衣配饰。',
+        img: './assets/images/d2-musinsa-eql.webp',
+        anchor: 'stop-d2-musinsa',
+        naver: 'https://map.naver.com/p/search/EQL+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-std-satur', group: 'east', label: 'S', variant: 'cobalt',
+        coords: [37.54145, 127.05935],
+        time: '⑧c 17:45 - 18:05 · 基础款 & 针织',
+        title: 'Musinsa Standard & SATUR House 圣水',
+        desc: '연무장길 83 / 연무장17길 6｜150-450 元神级剪裁基础款 + 韩剧松弛感针织卫衣，两家相隔 1 分钟。',
+        img: './assets/images/d2-musinsa-eql.webp',
+        anchor: 'stop-d2-musinsa',
+        naver: 'https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC+%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C+%EC%84%B1%EC%88%98',
+      },
+      {
+        id: 'ss-haus', group: 'east', label: '9', variant: 'ink',
+        coords: [37.53960, 127.05950],
+        time: '⑨ 18:10 - 18:45 · 只逛 1-4F 艺术空间',
+        title: 'HAUS NOWHERE SEOUL（하우스 노웨어 서울）',
+        desc: '뚝섬로 433（11:00-21:00）｜震撼混凝土未来感装置总部，逛 1-4F（跳过 5F 甜品），随后步 8 分去圣水站坐 2 号线吃乙支路晚饭。',
+        img: './assets/images/d2-haus-nowhere.webp',
+        anchor: 'stop-d2-haus',
+        naver: 'https://map.naver.com/p/search/%ED%95%98%EC%9A%B0%EC%8A%A4+%EB%85%B8%EC%9B%A8%EC%96%B4+%EC%84%9C%EC%9A%B8',
+      },
+      {
+        id: 'ss-neungdong-alt', group: 'west', label: '备', variant: 'sage',
+        coords: [37.54268, 127.05410],
+        time: '晚饭机动备选 · 09:00-24:00',
+        title: '陵洞水芹菜 圣水店（능동미나리 성수점）',
+        desc: '연무장길 42（Rockfish 正隔壁）｜若逛完太饿或跳过明洞灯会，可直接在圣水店吃晚饭回民宿。',
+        anchor: 'stop-d2-neungdong',
+        naver: 'https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC+%EC%84%B1%EC%88%98%EC%A0%90',
+      },
+    ];
+
+    const ssMarkerById = new Map();
+    const ssTitleEl = d2SeongsuContainer.querySelector('[data-d2ss-title]');
+    const ssMetaEl = d2SeongsuContainer.querySelector('[data-d2ss-meta]');
+    const ssCtaEl = d2SeongsuContainer.querySelector('[data-d2ss-cta]');
+
+    function updateSsInspector(stop) {
+      if (ssTitleEl) ssTitleEl.textContent = `${stop.time}｜${stop.title}`;
+      if (ssMetaEl) ssMetaEl.textContent = stop.desc;
+      if (ssCtaEl && stop.anchor) ssCtaEl.setAttribute('href', `#${stop.anchor}`);
+    }
+
+    SEONGSU_STOPS.forEach((stop) => {
+      const m = L.marker(stop.coords, {
+        icon: makePinIcon(stop.label, stop.variant, false),
+        zIndexOffset: stop.id === 'ss-haerye' || stop.id === 'ss-musinsa' ? 200 : 0,
+      })
+        .addTo(map)
+        .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
+      m.on('click', () => updateSsInspector(stop));
+      ssMarkerById.set(stop.id, { marker: m, stop });
+    });
+
+    // Seongsu Station 3/4 Exit hub marker
+    L.marker([37.54444, 127.05611], {
+      icon: makePinIcon('圣水站', 'metro', true),
+      zIndexOffset: -50,
+    })
+      .addTo(map)
+      .bindTooltip('圣水站 3/4 号口（2 号线 12 分直达乙支路三街）', { direction: 'top', offset: [0, -14] });
+
+    const ssFullBounds = L.latLngBounds([[37.5390, 127.0510], [37.5449, 127.0608]]);
+    map.fitBounds(ssFullBounds, { padding: [26, 26] });
+
+    const ssPills = Array.from(d2SeongsuContainer.querySelectorAll('.map-pill[data-ssfilter]'));
+    function applySsFilter(group) {
+      ssPills.forEach((pill) => {
+        const on = pill.dataset.ssfilter === group;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      polySsWest.setStyle({ opacity: group === 'all' || group === 'west' ? 0.94 : 0.18 });
+      polySsEast.setStyle({ opacity: group === 'all' || group === 'east' ? 0.94 : 0.18 });
+      polySsMetro.setStyle({ opacity: group === 'all' || group === 'east' ? 0.8 : 0.18 });
+
+      if (group === 'all') {
+        ssMarkerById.forEach(({ marker }) => marker.setOpacity(1));
+        map.flyToBounds(ssFullBounds, { padding: [26, 26], duration: 0.7 });
+        return;
+      }
+
+      const pts = [];
+      ssMarkerById.forEach(({ marker, stop }) => {
+        const active = stop.group === group;
+        marker.setOpacity(active ? 1 : 0.3);
+        if (active) pts.push(stop.coords);
+      });
+      if (pts.length) {
+        map.flyToBounds(L.latLngBounds(pts), { padding: [42, 42], maxZoom: 17, duration: 0.7 });
+      }
+    }
+
+    ssPills.forEach((pill) => {
+      pill.addEventListener('click', () => applySsFilter(pill.dataset.ssfilter));
+    });
+
+    document.querySelectorAll('[data-focus-ss]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = ssMarkerById.get(btn.dataset.focusSs);
+        if (!entry) return;
+        d2SeongsuContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(entry.stop.coords, 17, { duration: 0.65 });
+        setTimeout(() => entry.marker.openPopup(), 450);
+        updateSsInspector(entry.stop);
+      });
+    });
+
+    let d2SeongsuFitted = false;
+    document.querySelectorAll('.day-tab[data-day="2"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        setTimeout(() => {
+          map.invalidateSize();
+          if (!d2SeongsuFitted) {
+            map.fitBounds(ssFullBounds, { padding: [26, 26] });
+            d2SeongsuFitted = true;
+          }
+        }, 70);
+      });
+    });
+  }
 })();

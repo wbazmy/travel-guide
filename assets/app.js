@@ -205,6 +205,12 @@
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => activateDay(tab.dataset.day));
     });
+
+    const initialDay = new URLSearchParams(window.location.search).get('day');
+    if (initialDay && tabs.some((t) => t.dataset.day === initialDay)) {
+      const targetTab = tabs.find((t) => t.dataset.day === initialDay);
+      setTimeout(() => targetTab.click(), 80);
+    }
   }
 
   // Day 1 Hongdae -> Yeonnam Interactive Route Map (index.html)
