@@ -238,6 +238,16 @@
         anchor: 'stop-ramyeon',
         naver: 'https://map.naver.com/p/search/CU+%ED%99%8D%EB%8C%80%EC%83%81%EC%83%81%EC%A0%90',
       },
+      {
+        id: 'stop-kyochon', phase: 'north', label: '🍗', variant: 'amber',
+        coords: [37.56210, 126.92540],
+        time: '机动点位 · 12:00-24:00 宵夜打包',
+        title: '桥村炸鸡 延南店',
+        desc: '就在弘大 3 号口回延南民宿正路上！蜂蜜/半半组合到店现炸打包，0 配送费且拎回屋还烫嘴酥脆。',
+        img: './assets/images/d1-kyochon.webp',
+        anchor: 'stop-kyochon',
+        naver: 'https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8+%EC%97%B0%EB%82%A8%EC%A0%90',
+      },
     ];
 
     const markerById = new Map();
