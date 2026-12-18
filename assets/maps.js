@@ -1267,7 +1267,7 @@
       attributionControl: true,
     });
 
-    addTiles(map);
+    addWarmBaseLayer(map);
 
     // Golden nightlife route: Thursday Party -> BOXX -> CU Ramyeon Library (30 sec!)
     const ROUTE_GOLDEN = [
@@ -1332,7 +1332,7 @@
         naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EC%8B%B1%ED%81%AC%ED%99%80',
       },
       {
-        id: 'bar-thursday', group: 'pub', label: '6', variant: 'terracotta',
+        id: 'bar-thursday', group: 'pub', label: '6', variant: 'terra',
         coords: [37.55195, 126.92245],
         time: '⑥ 热身第一站 · 五/六 19:00-05:00',
         title: 'Thursday Party 弘大店',
@@ -1341,7 +1341,7 @@
         naver: 'https://map.naver.com/p/search/%EC%8D%B0%EC%8A%A4%EB%8D%B0%EC%9D%B4%ED%8C%8C%ED%8B%B0+%ED%99%8D%EB%8C%80',
       },
       {
-        id: 'bar-ff', group: 'pub', label: '7', variant: 'terracotta',
+        id: 'bar-ff', group: 'pub', label: '7', variant: 'terra',
         coords: [37.55045, 126.92255],
         time: '⑦ 乐队+蹦迪 · 五/六 18:00-06:00',
         title: 'Club FF（클럽 에프에프）',
