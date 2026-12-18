@@ -1256,4 +1256,218 @@
       });
     });
   }
+
+  /* =========================================================================
+     MAP 6: Hongdae & Yeonnam Bars Nightlife Interactive Map (bars.html)
+     ========================================================================= */
+  const barsContainer = document.querySelector('[data-bars-leaflet]');
+  if (barsContainer) {
+    const map = L.map('bars-leaflet-map', {
+      scrollWheelZoom: false,
+      attributionControl: true,
+    });
+
+    addTiles(map);
+
+    // Golden nightlife route: Thursday Party -> BOXX -> CU Ramyeon Library (30 sec!)
+    const ROUTE_GOLDEN = [
+      [37.55195, 126.92245], // Thursday Party
+      [37.55052, 126.92145], // BOXX
+      [37.55068, 126.92165], // CU Ramyeon
+    ];
+    // 17-gil Club Hopping strip: Club B1 -> Club FF -> Purple
+    const ROUTE_17GIL = [
+      [37.55018, 126.92220], // Club B1
+      [37.55045, 126.92255], // Club FF
+      [37.55078, 126.92295], // Purple
+    ];
+
+    const polyGolden = L.polyline(ROUTE_GOLDEN, { color: '#9d435a', weight: 3.5, dashArray: '6 5', opacity: 0.88 }).addTo(map);
+    const poly17gil = L.polyline(ROUTE_17GIL, { color: '#c46246', weight: 3.5, opacity: 0.86 }).addTo(map);
+
+    const BAR_STOPS = [
+      {
+        id: 'bar-boxx', group: 'club', label: '1', variant: 'rose',
+        coords: [37.55052, 126.92145],
+        time: '① 顶流蹦迪 · 每日 22:00-08:00',
+        title: 'BOXX（Box Seoul / 박스 서울）',
+        desc: '小红书弘大第一梯队 Hip-hop & R&B 大场！잔다리로 16 B1，出门步 30 秒就是 CU 拉面图书馆醒酒。',
+        anchor: 'bar-boxx',
+        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EB%B0%95%EC%8A%A4',
+      },
+      {
+        id: 'bar-b1', group: 'club', label: '2', variant: 'rose',
+        coords: [37.55018, 126.92220],
+        time: '② 新手零门槛 · 每日 22:00-08:00+',
+        title: 'Club B1（클럽 비원）',
+        desc: '高频免门票 Hip-hop 大地库！와우산로17길 6 B1，同巷 1 分钟连刷 FF 与 Purple。',
+        anchor: 'bar-b1',
+        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EB%B9%84%EC%9B%90',
+      },
+      {
+        id: 'bar-purple', group: 'club', label: '3', variant: 'rose',
+        coords: [37.55078, 126.92295],
+        time: '③ 紫色社交场 · 周三-日 22:00-07:00+',
+        title: 'Purple（홍대 퍼플）',
+        desc: '小红书高颜值紫色灯光 Lounge/Club！流行 + Hip-hop 兼顾，拍照社交强。',
+        anchor: 'bar-purple',
+        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%8D%BC%ED%94%8C',
+      },
+      {
+        id: 'bar-aura', group: 'club', label: '4', variant: 'rose',
+        coords: [37.55232, 126.92195],
+        time: '④ EDM 大舞台 · 周三-日 22:00-07:00+',
+        title: 'Club Aura（클럽 아우라）',
+        desc: '弘大主流电音 + Hip-hop 大舞台，距 Thursday Party 仅步 1 分钟。',
+        anchor: 'bar-aura',
+        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%81%B4%EB%9F%BD+%EC%95%84%EC%9A%B0%EB%9D%BC',
+      },
+      {
+        id: 'bar-sinkhole', group: 'club', label: '5', variant: 'rose',
+        coords: [37.55025, 126.92115],
+        time: '⑤ BOXX 隔壁 · 每日 22:00-清晨',
+        title: 'Sinkhole（홍대 싱크홀）',
+        desc: '老牌低门槛地下 Hip-hop 练手场，就在 BOXX 隔壁适合顺路串场。',
+        anchor: 'bar-sinkhole',
+        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EC%8B%B1%ED%81%AC%ED%99%80',
+      },
+      {
+        id: 'bar-thursday', group: 'pub', label: '6', variant: 'terracotta',
+        coords: [37.55195, 126.92245],
+        time: '⑥ 热身第一站 · 五/六 19:00-05:00',
+        title: 'Thursday Party 弘大店',
+        desc: '零门票美式飞镖/Beer Pong 社交 Pub，先喝长岛冰茶微醺再进夜店。',
+        anchor: 'bar-thursday',
+        naver: 'https://map.naver.com/p/search/%EC%8D%B0%EC%8A%A4%EB%8D%B0%EC%9D%B4%ED%8C%8C%ED%8B%B0+%ED%99%8D%EB%8C%80',
+      },
+      {
+        id: 'bar-ff', group: 'pub', label: '7', variant: 'terracotta',
+        coords: [37.55045, 126.92255],
+        time: '⑦ 乐队+蹦迪 · 五/六 18:00-06:00',
+        title: 'Club FF（클럽 에프에프）',
+        desc: '前半场听独立乐队 Live，深夜无缝变摇滚/流行蹦迪（约 10,000₩ 含 1 杯酒）。',
+        anchor: 'bar-ff',
+        naver: 'https://map.naver.com/p/search/%ED%81%B4%EB%9F%BD+%EC%97%90%ED%94%84%EC%97%90%ED%94%84',
+      },
+      {
+        id: 'bar-evans', group: 'lounge', label: '8', variant: 'cobalt',
+        coords: [37.54980, 126.92345],
+        time: '⑧ 传奇爵士 · 每日 19:00-23:00',
+        title: 'Club Evans（클럽 에반스）',
+        desc: '2001 年开业老牌爵士俱乐部，每晚 20:00 & 21:20 两场高水准现场演奏。',
+        anchor: 'bar-evans',
+        naver: 'https://map.naver.com/p/search/%ED%81%B4%EB%9F%BD+%EC%97%90%EB%B0%98%EC%8A%A4',
+      },
+      {
+        id: 'bar-5701', group: 'lounge', label: '9', variant: 'cobalt',
+        coords: [37.56085, 126.92140],
+        time: '⑨ 延南爵士 · 周四-日 18:30-23:00',
+        title: '延南 5701（연남5701）',
+        desc: '就在延南民宿圈！Naver 4.5★ 爵士 Live + 葡萄酒西餐，可 CatchTable 预约。',
+        anchor: 'bar-5701',
+        naver: 'https://map.naver.com/p/search/%EC%97%B0%EB%82%A85701',
+      },
+      {
+        id: 'bar-godo', group: 'lounge', label: '10', variant: 'cobalt',
+        coords: [37.56255, 126.92625],
+        time: '⑩ 延南清吧 · 五/六 19:00-06:00',
+        title: '고도 延南店（可自带外食！）',
+        desc: '70+ 鸡尾酒/90+ 威士忌开到清晨，可打包桥村炸鸡带进去配酒，步行回民宿。',
+        anchor: 'bar-godo',
+        naver: 'https://map.naver.com/p/search/%EA%B3%A0%EB%8F%84+%EC%97%B0%EB%82%A8%EC%A0%90',
+      },
+      {
+        id: 'bar-eumryul', group: 'lounge', label: '11', variant: 'cobalt',
+        coords: [37.56530, 126.92610],
+        time: '⑪ 延南黑胶 · 五/六 19:00-01:00',
+        title: '现代音律（현대음률）',
+        desc: 'Naver 4.6★ 复古 LP 黑胶听歌清吧，金汤力 11,000₩ 起，安静聊天微醺绝佳。',
+        anchor: 'bar-eumryul',
+        naver: 'https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9D%8C%EB%A5%A0',
+      },
+    ];
+
+    const barMarkerById = new Map();
+    const bTitle = barsContainer.querySelector('[data-bars-title]');
+    const bMeta = barsContainer.querySelector('[data-bars-meta]');
+    const bCta = barsContainer.querySelector('[data-bars-cta]');
+
+    function updateBarsInspector(stop) {
+      if (bTitle) bTitle.textContent = `${stop.time}｜${stop.title}`;
+      if (bMeta) bMeta.textContent = stop.desc;
+      if (bCta && stop.anchor) bCta.setAttribute('href', `#${stop.anchor}`);
+    }
+
+    BAR_STOPS.forEach((stop) => {
+      const m = L.marker(stop.coords, {
+        icon: makePinIcon(stop.label, stop.variant, false),
+        zIndexOffset: stop.id === 'bar-boxx' ? 220 : 0,
+      })
+        .addTo(map)
+        .bindPopup(popupHtml(stop), { maxWidth: 265, className: 'lf-editorial-popup' });
+
+      m.on('click', () => updateBarsInspector(stop));
+      barMarkerById.set(stop.id, { marker: m, stop });
+    });
+
+    // Helper pins: Yeonnam Homestay Area, Hongdae Stn, CU Ramyeon, Kyochon Yeonnam
+    L.marker([37.56230, 126.92240], { icon: makePinIcon('宿', 'ink', true), zIndexOffset: -20 })
+      .addTo(map)
+      .bindTooltip('延南洞民宿片区（步行回屋）', { direction: 'top', offset: [0, -14] });
+    L.marker([37.55752, 126.92495], { icon: makePinIcon('地铁', 'metro', true), zIndexOffset: -40 })
+      .addTo(map)
+      .bindTooltip('弘大入口站 3/9 号口', { direction: 'top', offset: [0, -14] });
+    L.marker([37.55068, 126.92165], { icon: makePinIcon('🍜', 'amber', true), zIndexOffset: -10 })
+      .addTo(map)
+      .bindTooltip('CU 拉面图书馆（距 BOXX 步 30 秒醒酒！）', { direction: 'top', offset: [0, -14] });
+    L.marker([37.56210, 126.92540], { icon: makePinIcon('🍗', 'amber', true), zIndexOffset: -10 })
+      .addTo(map)
+      .bindTooltip('桥村炸鸡 延南店（打包去 고도 配酒/回民宿）', { direction: 'top', offset: [0, -14] });
+
+    const barsFullBounds = L.latLngBounds([[37.5492, 126.9204], [37.5659, 126.9272]]);
+    map.fitBounds(barsFullBounds, { padding: [26, 26] });
+
+    const bPills = Array.from(barsContainer.querySelectorAll('.map-pill[data-barfilter]'));
+    function applyBarsFilter(group) {
+      bPills.forEach((pill) => {
+        const on = pill.dataset.barfilter === group;
+        pill.classList.toggle('is-active', on);
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      polyGolden.setStyle({ opacity: group === 'all' || group === 'club' || group === 'pub' ? 0.88 : 0.16 });
+      poly17gil.setStyle({ opacity: group === 'all' || group === 'club' || group === 'pub' ? 0.86 : 0.16 });
+
+      if (group === 'all') {
+        barMarkerById.forEach(({ marker }) => marker.setOpacity(1));
+        map.flyToBounds(barsFullBounds, { padding: [26, 26], duration: 0.7 });
+        return;
+      }
+
+      const pts = [];
+      barMarkerById.forEach(({ marker, stop }) => {
+        const active = stop.group === group;
+        marker.setOpacity(active ? 1 : 0.25);
+        if (active) pts.push(stop.coords);
+      });
+      if (pts.length) {
+        map.flyToBounds(L.latLngBounds(pts), { padding: [46, 46], maxZoom: 17, duration: 0.7 });
+      }
+    }
+
+    bPills.forEach((pill) => {
+      pill.addEventListener('click', () => applyBarsFilter(pill.dataset.barfilter));
+    });
+
+    document.querySelectorAll('[data-focus-bar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = barMarkerById.get(btn.dataset.focusBar);
+        if (!entry) return;
+        barsContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.flyTo(entry.stop.coords, 17, { duration: 0.65 });
+        setTimeout(() => entry.marker.openPopup(), 450);
+        updateBarsInspector(entry.stop);
+      });
+    });
+  }
 })();
