@@ -228,6 +228,16 @@
         anchor: 'stop-oats',
         naver: 'https://map.naver.com/p/search/%EC%98%A4%EC%B8%A0%EC%BB%A4%ED%94%BC+%EC%97%B0%EB%82%A8%EC%A0%90',
       },
+      {
+        id: 'stop-ramyeon', phase: 'south', label: '🍜', variant: 'amber',
+        coords: [37.55068, 126.92165],
+        time: '机动点位 · 24 小时随时宵夜',
+        title: 'CU 拉面图书馆 弘大店',
+        desc: '220+ 种泡面墙 + 自动煮面机，距 GM / SCULPTOR / 国宝鉴仅步 3-5 分，人均 15-42 元。',
+        img: './assets/images/d1-cu-ramyeon.webp',
+        anchor: 'stop-ramyeon',
+        naver: 'https://map.naver.com/p/search/CU+%ED%99%8D%EB%8C%80%EC%83%81%EC%83%81%EC%A0%90',
+      },
     ];
 
     const markerById = new Map();
