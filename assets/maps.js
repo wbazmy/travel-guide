@@ -1048,7 +1048,7 @@
   }
 
   /* =========================================================================
-     MAP 6: Hongdae & Yeonnam Bars Nightlife Interactive Map (bars.html)
+     MAP 6: Hongdae Clubs & Yeonnam Lounges Interactive Map (bars.html)
      ========================================================================= */
   const barsContainer = document.querySelector('[data-bars-leaflet]');
   if (barsContainer) {
@@ -1059,29 +1059,26 @@
 
     addWarmBaseLayer(map);
 
-    // Golden nightlife route: Thursday Party -> BOXX -> CU Ramyeon Library (30 sec!)
-    const ROUTE_GOLDEN = [
-      [37.55195, 126.92245], // Thursday Party
+    // BOXX -> CU Ramyeon Library (30 sec walk!) & 17-gil Club strip (B1 <-> Purple)
+    const ROUTE_BOXX = [
       [37.55052, 126.92145], // BOXX
       [37.55068, 126.92165], // CU Ramyeon
     ];
-    // 17-gil Club Hopping strip: Club B1 -> Club FF -> Purple
     const ROUTE_17GIL = [
       [37.55018, 126.92220], // Club B1
-      [37.55045, 126.92255], // Club FF
       [37.55078, 126.92295], // Purple
     ];
 
-    const polyGolden = L.polyline(ROUTE_GOLDEN, { color: '#9d435a', weight: 3.5, dashArray: '6 5', opacity: 0.88 }).addTo(map);
+    const polyBoxx = L.polyline(ROUTE_BOXX, { color: '#9d435a', weight: 3.5, dashArray: '6 5', opacity: 0.88 }).addTo(map);
     const poly17gil = L.polyline(ROUTE_17GIL, { color: '#c46246', weight: 3.5, opacity: 0.86 }).addTo(map);
 
     const BAR_STOPS = [
       {
         id: 'bar-boxx', group: 'club', label: '1', variant: 'rose',
         coords: [37.55052, 126.92145],
-        time: '① 顶流蹦迪 · 每日 22:00-08:00',
+        time: '① 蹦迪首选 · 每日 22:00-08:00',
         title: 'BOXX（Box Seoul / 박스 서울）',
-        desc: '小红书弘大第一梯队 Hip-hop & R&B 大场！잔다리로 16 B1，出门步 30 秒就是 CU 拉面图书馆醒酒。',
+        desc: '小红书弘大蹦迪第一梯队！잔다리로 16 B1，散场步 30 秒直达 CU 拉面图书馆醒酒。',
         img: './assets/images/bar-boxx.webp',
         anchor: 'bar-boxx',
         naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EB%B0%95%EC%8A%A4',
@@ -1089,9 +1086,9 @@
       {
         id: 'bar-b1', group: 'club', label: '2', variant: 'rose',
         coords: [37.55018, 126.92220],
-        time: '② 新手零门槛 · 每日 22:00-08:00+',
+        time: '② 零门槛地库 · 每日 22:00-08:00+',
         title: 'Club B1（클럽 비원）',
-        desc: '高频免门票 Hip-hop 大地库！와우산로17길 6 B1，同巷 1 分钟连刷 FF 与 Purple。',
+        desc: '高频免门票 Hip-hop 大地库！와우산로17길 6 B1，同巷 1 分钟无缝连刷 Purple。',
         img: './assets/images/bar-b1.webp',
         anchor: 'bar-b1',
         naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EB%B9%84%EC%9B%90',
@@ -1101,7 +1098,7 @@
         coords: [37.55078, 126.92295],
         time: '③ 紫色社交场 · 周三-日 22:00-07:00+',
         title: 'Purple（홍대 퍼플）',
-        desc: '小红书高颜值紫色灯光 Lounge/Club！流行 + Hip-hop 兼顾，拍照社交强。',
+        desc: '高颜值紫色灯光社交夜店！流行 + Hip-hop 兼顾，与 B1 同巷步行 1 分钟。',
         img: './assets/images/bar-purple.webp',
         anchor: 'bar-purple',
         naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%8D%BC%ED%94%8C',
@@ -1111,75 +1108,25 @@
         coords: [37.55232, 126.92195],
         time: '④ EDM 大舞台 · 周三-日 22:00-07:00+',
         title: 'Club Aura（클럽 아우라）',
-        desc: '弘大主流电音 + Hip-hop 大舞台，距 Thursday Party 仅步 1 分钟。',
+        desc: '弘大主流电音 + Hip-hop 大舞池，场地宽敞（着装略严，必带实体护照）。',
         img: './assets/images/bar-aura.webp',
         anchor: 'bar-aura',
         naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%ED%81%B4%EB%9F%BD+%EC%95%84%EC%9A%B0%EB%9D%BC',
       },
       {
-        id: 'bar-sinkhole', group: 'club', label: '5', variant: 'rose',
-        coords: [37.55025, 126.92115],
-        time: '⑤ BOXX 隔壁 · 每日 22:00-清晨',
-        title: 'Sinkhole（홍대 싱크홀）',
-        desc: '老牌低门槛地下 Hip-hop 练手场，就在 BOXX 隔壁适合顺路串场。',
-        img: './assets/images/bar-sinkhole.webp',
-        anchor: 'bar-sinkhole',
-        naver: 'https://map.naver.com/p/search/%ED%99%8D%EB%8C%80+%EC%8B%B1%ED%81%AC%ED%99%80',
-      },
-      {
-        id: 'bar-thursday', group: 'pub', label: '6', variant: 'terra',
-        coords: [37.55195, 126.92245],
-        time: '⑥ 热身第一站 · 五/六 19:00-05:00',
-        title: 'Thursday Party 弘大店',
-        desc: '零门票美式飞镖/Beer Pong 社交 Pub，先喝长岛冰茶微醺再进夜店。',
-        img: './assets/images/bar-thursday.webp',
-        anchor: 'bar-thursday',
-        naver: 'https://map.naver.com/p/search/%EC%8D%B0%EC%8A%A4%EB%8D%B0%EC%9D%B4%ED%8C%8C%ED%8B%B0+%ED%99%8D%EB%8C%80',
-      },
-      {
-        id: 'bar-ff', group: 'pub', label: '7', variant: 'terra',
-        coords: [37.55045, 126.92255],
-        time: '⑦ 乐队+蹦迪 · 五/六 18:00-06:00',
-        title: 'Club FF（클럽 에프에프）',
-        desc: '前半场听独立乐队 Live，深夜无缝变摇滚/流行蹦迪（约 10,000₩ 含 1 杯酒）。',
-        img: './assets/images/bar-ff.webp',
-        anchor: 'bar-ff',
-        naver: 'https://map.naver.com/p/search/%ED%81%B4%EB%9F%BD+%EC%97%90%ED%94%84%EC%97%90%ED%94%84',
-      },
-      {
-        id: 'bar-evans', group: 'lounge', label: '8', variant: 'cobalt',
-        coords: [37.54980, 126.92345],
-        time: '⑧ 传奇爵士 · 每日 19:00-23:00',
-        title: 'Club Evans（클럽 에반스）',
-        desc: '2001 年开业老牌爵士俱乐部，每晚 20:00 & 21:20 两场高水准现场演奏。',
-        img: './assets/images/bar-evans.webp',
-        anchor: 'bar-evans',
-        naver: 'https://map.naver.com/p/search/%ED%81%B4%EB%9F%BD+%EC%97%90%EB%B0%98%EC%8A%A4',
-      },
-      {
-        id: 'bar-5701', group: 'lounge', label: '9', variant: 'cobalt',
-        coords: [37.56085, 126.92140],
-        time: '⑨ 延南爵士 · 周四-日 18:30-23:00',
-        title: '延南 5701（연남5701）',
-        desc: '就在延南民宿圈！Naver 4.5★ 爵士 Live + 葡萄酒西餐，可 CatchTable 预约。',
-        img: './assets/images/bar-5701.webp',
-        anchor: 'bar-5701',
-        naver: 'https://map.naver.com/p/search/%EC%97%B0%EB%82%A85701',
-      },
-      {
-        id: 'bar-godo', group: 'lounge', label: '10', variant: 'cobalt',
+        id: 'bar-godo', group: 'lounge', label: '5', variant: 'cobalt',
         coords: [37.56255, 126.92625],
-        time: '⑩ 延南清吧 · 五/六 19:00-06:00',
+        time: '⑤ 延南清吧 · 五/六 19:00-06:00',
         title: '고도 延南店（可自带外食！）',
-        desc: '70+ 鸡尾酒/90+ 威士忌开到清晨，可打包桥村炸鸡带进去配酒，步行回民宿。',
+        desc: 'Naver 1,500+ 好评，70+ 鸡尾酒/90+ 威士忌开到清晨，可拎桥村炸鸡配酒，步行回民宿。',
         img: './assets/images/bar-godo.webp',
         anchor: 'bar-godo',
         naver: 'https://map.naver.com/p/search/%EA%B3%A0%EB%8F%84+%EC%97%B0%EB%82%A8%EC%A0%90',
       },
       {
-        id: 'bar-eumryul', group: 'lounge', label: '11', variant: 'cobalt',
+        id: 'bar-eumryul', group: 'lounge', label: '6', variant: 'cobalt',
         coords: [37.56530, 126.92610],
-        time: '⑪ 延南黑胶 · 五/六 19:00-01:00',
+        time: '⑥ 黑胶清吧 · 五/六 19:00-01:00',
         title: '现代音律（현대음률）',
         desc: 'Naver 4.6★ 复古 LP 黑胶听歌清吧，金汤力 11,000₩ 起，安静聊天微醺绝佳。',
         img: './assets/images/bar-eumryul.webp',
@@ -1225,7 +1172,7 @@
       .addTo(map)
       .bindTooltip('桥村炸鸡 延南店（打包去 고도 配酒/回民宿）', { direction: 'top', offset: [0, -14] });
 
-    const barsFullBounds = L.latLngBounds([[37.5492, 126.9204], [37.5659, 126.9272]]);
+    const barsFullBounds = L.latLngBounds([[37.5495, 126.9206], [37.5659, 126.9272]]);
     map.fitBounds(barsFullBounds, { padding: [26, 26] });
 
     const bPills = Array.from(barsContainer.querySelectorAll('.map-pill[data-barfilter]'));
@@ -1236,8 +1183,8 @@
         pill.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
 
-      polyGolden.setStyle({ opacity: group === 'all' || group === 'club' || group === 'pub' ? 0.88 : 0.16 });
-      poly17gil.setStyle({ opacity: group === 'all' || group === 'club' || group === 'pub' ? 0.86 : 0.16 });
+      polyBoxx.setStyle({ opacity: group === 'all' || group === 'club' ? 0.88 : 0.16 });
+      poly17gil.setStyle({ opacity: group === 'all' || group === 'club' ? 0.86 : 0.16 });
 
       if (group === 'all') {
         barMarkerById.forEach(({ marker }) => marker.setOpacity(1));
