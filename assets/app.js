@@ -136,21 +136,18 @@
     updateProgress();
   }
 
-  // Homepage 4-Day Interactive Tabs + Sticky Switcher + Bottom Pager (index.html)
+  // Homepage 4-Day Interactive Tabs + Bottom Pager (index.html)
   const dayTabGroup = document.querySelector('[data-day-tabs]');
   if (dayTabGroup) {
     const tabs = Array.from(dayTabGroup.querySelectorAll('.day-tab[data-day]'));
     const panels = Array.from(document.querySelectorAll('.day-panel[data-day-panel]'));
-    const stickyBar = document.querySelector('[data-sticky-day-bar]');
-    const stickyPills = stickyBar ? Array.from(stickyBar.querySelectorAll('[data-sticky-day]')) : [];
     const jumpBtns = Array.from(document.querySelectorAll('[data-day-jump]'));
-    const scrollTopBtn = document.querySelector('[data-scroll-itinerary]');
     const itineraryEl = document.getElementById('itinerary');
-    const navInnerEl = document.querySelector('.site-nav .nav-inner');
+    const navEl = document.querySelector('.site-nav');
 
     function scrollToItinerary() {
       if (!itineraryEl) return;
-      const navH = navInnerEl ? navInnerEl.offsetHeight : 64;
+      const navH = navEl ? navEl.offsetHeight : 64;
       const top = Math.max(0, itineraryEl.getBoundingClientRect().top + window.scrollY - navH - 12);
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
@@ -162,11 +159,6 @@
         const active = tab.dataset.day === dayId;
         tab.classList.toggle('is-active', active);
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      stickyPills.forEach((pill) => {
-        const active = pill.dataset.stickyDay === dayId;
-        pill.classList.toggle('is-active', active);
-        pill.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       panels.forEach((panel) => {
         panel.hidden = panel.dataset.dayPanel !== dayId;
@@ -193,40 +185,9 @@
       tab.addEventListener('click', () => activateDay(tab.dataset.day));
     });
 
-    stickyPills.forEach((pill) => {
-      pill.addEventListener('click', () => activateDay(pill.dataset.stickyDay, { scroll: true }));
-    });
-
     jumpBtns.forEach((btn) => {
       btn.addEventListener('click', () => activateDay(btn.dataset.dayJump, { scroll: true }));
     });
-
-    if (scrollTopBtn) {
-      scrollTopBtn.addEventListener('click', scrollToItinerary);
-    }
-
-    // Show compact sticky day bar once the main 4-card day-tabs scrolls past nav
-    if (stickyBar) {
-      let ticking = false;
-      function updateStickyBar() {
-        ticking = false;
-        const navH = navInnerEl ? navInnerEl.offsetHeight : 64;
-        const rect = dayTabGroup.getBoundingClientRect();
-        const shouldShow = rect.bottom < navH - 4;
-        if (stickyBar.hidden === shouldShow) {
-          stickyBar.hidden = !shouldShow;
-        }
-      }
-      function onScroll() {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateStickyBar);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      updateStickyBar();
-    }
 
     const initialDay = new URLSearchParams(window.location.search).get('day');
     if (initialDay && tabs.some((t) => t.dataset.day === initialDay)) {
@@ -238,6 +199,35 @@
         }
       }, 80);
     }
+  }
+
+  // Subtle floating Back-to-Top button across all pages
+  if (document.body) {
+    const topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'back-to-top';
+    topBtn.setAttribute('aria-label', '回到顶部');
+    topBtn.title = '回到顶部';
+    topBtn.textContent = '↑';
+    document.body.appendChild(topBtn);
+
+    topBtn.addEventListener('click', () => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    let ticking = false;
+    function updateTopBtn() {
+      ticking = false;
+      topBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateTopBtn);
+      }
+    }, { passive: true });
+    updateTopBtn();
   }
 
   // Food & Cafe Guide Filter Pills (food.html)
