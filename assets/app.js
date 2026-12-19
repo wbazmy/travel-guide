@@ -136,55 +136,6 @@
     updateProgress();
   }
 
-  // NYE Overview Interactive Map (nye.html)
-  const mapCard = document.querySelector('[data-nye-map]');
-  if (mapCard) {
-    const pins = Array.from(mapCard.querySelectorAll('.map-pin[data-plan]'));
-    const routes = Array.from(mapCard.querySelectorAll('.map-route[data-plan]'));
-    const pills = Array.from(mapCard.querySelectorAll('.map-pill[data-plan]'));
-    const titleEl = mapCard.querySelector('[data-inspector-title]');
-    const metaEl = mapCard.querySelector('[data-inspector-meta]');
-    const ctaEl = mapCard.querySelector('[data-inspector-cta]');
-
-    function selectPlan(planId) {
-      pins.forEach((el) => {
-        const active = el.dataset.plan === planId;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      routes.forEach((el) => {
-        el.classList.toggle('is-active', el.dataset.plan === planId);
-      });
-      pills.forEach((el) => {
-        const active = el.dataset.plan === planId;
-        el.classList.toggle('is-active', active);
-        el.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      const activePill = pills.find((el) => el.dataset.plan === planId);
-      if (activePill && titleEl && metaEl && ctaEl) {
-        titleEl.textContent = activePill.dataset.title || '';
-        metaEl.textContent = activePill.dataset.meta || '';
-        ctaEl.setAttribute('href', '#plan-' + planId);
-      }
-    }
-
-    pins.forEach((pin) => {
-      pin.addEventListener('click', () => selectPlan(pin.dataset.plan));
-      pin.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectPlan(pin.dataset.plan);
-        }
-      });
-    });
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => selectPlan(pill.dataset.plan));
-    });
-
-    selectPlan('lotte');
-  }
-
   // Homepage 4-Day Interactive Tabs (index.html)
   const dayTabGroup = document.querySelector('[data-day-tabs]');
   if (dayTabGroup) {
