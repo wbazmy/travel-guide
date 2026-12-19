@@ -3333,3 +3333,188 @@ tbody tr:last-child td {
     padding: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   Sticky Compact Day Switcher & Bottom Day Pager (index.html)
+   ========================================================================== */
+
+.sticky-day-bar {
+  border-block-start: 1px solid var(--border);
+  background: rgba(250, 247, 242, 0.96);
+}
+
+.sticky-day-bar[hidden] {
+  display: none;
+}
+
+.sticky-day-inner {
+  max-inline-size: 920px;
+  margin-inline: auto;
+  padding: 0.42rem 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sticky-day-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.sticky-day-pill {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  min-block-size: 32px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sticky-day-pill:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.sticky-day-pill.is-active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(196, 98, 70, 0.24);
+}
+
+.sticky-day-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.82;
+  margin-inline-start: 0.12rem;
+}
+
+.sticky-day-pill.is-active .sticky-day-date {
+  opacity: 0.94;
+}
+
+.sticky-day-top {
+  margin-inline-start: auto;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.32rem 0.65rem;
+  min-block-size: 32px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.sticky-day-top:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.day-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.day-pager--single-next {
+  grid-template-columns: 1fr;
+}
+
+.day-pager-btn {
+  font-family: var(--font-sans);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+}
+
+.day-pager-prev {
+  text-align: start;
+  align-items: flex-start;
+}
+
+.day-pager-next {
+  text-align: end;
+  align-items: flex-end;
+  border-color: rgba(196, 98, 70, 0.36);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(196, 98, 70, 0.06) 100%);
+}
+
+.day-pager-btn:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(196, 98, 70, 0.13);
+}
+
+.day-pager-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.day-pager-prev .day-pager-kicker {
+  color: var(--ink-muted);
+}
+
+.day-pager-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+@media (max-width: 40em) {
+  .sticky-day-inner {
+    padding: 0.38rem 0.75rem;
+    gap: 0.3rem;
+  }
+
+  .sticky-day-pill {
+    padding: 0.3rem 0.54rem;
+    font-size: 0.74rem;
+  }
+
+  .sticky-day-date {
+    font-size: 0.68rem;
+  }
+
+  .sticky-day-top {
+    padding: 0.28rem 0.52rem;
+    font-size: 0.72rem;
+  }
+
+  .day-pager {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .day-pager-next {
+    text-align: start;
+    align-items: flex-start;
+  }
+}

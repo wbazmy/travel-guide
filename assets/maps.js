@@ -338,9 +338,11 @@
       });
     });
 
-    // Fix Leaflet sizing when switching back to Day 1 tab
-    document.querySelectorAll('.day-tab[data-day="1"]').forEach((tab) => {
-      tab.addEventListener('click', () => setTimeout(() => map.invalidateSize(), 60));
+    // Fix Leaflet sizing when switching back to Day 1
+    document.addEventListener('day:changed', (e) => {
+      if (e.detail && e.detail.dayId === '1') {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
     });
   }
 
@@ -561,8 +563,10 @@
       });
     });
 
-    document.querySelectorAll('.day-tab[data-day="1"]').forEach((tab) => {
-      tab.addEventListener('click', () => setTimeout(() => map.invalidateSize(), 60));
+    document.addEventListener('day:changed', (e) => {
+      if (e.detail && e.detail.dayId === '1') {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
     });
   }
 
@@ -802,8 +806,8 @@
     });
 
     let d2CityFitted = false;
-    document.querySelectorAll('.day-tab[data-day="2"]').forEach((tab) => {
-      tab.addEventListener('click', () => {
+    document.addEventListener('day:changed', (e) => {
+      if (e.detail && e.detail.dayId === '2') {
         setTimeout(() => {
           map.invalidateSize();
           if (!d2CityFitted) {
@@ -811,7 +815,7 @@
             d2CityFitted = true;
           }
         }, 70);
-      });
+      }
     });
   }
 
@@ -1030,8 +1034,8 @@
     });
 
     let d2SeongsuFitted = false;
-    document.querySelectorAll('.day-tab[data-day="2"]').forEach((tab) => {
-      tab.addEventListener('click', () => {
+    document.addEventListener('day:changed', (e) => {
+      if (e.detail && e.detail.dayId === '2') {
         setTimeout(() => {
           map.invalidateSize();
           if (!d2SeongsuFitted) {
@@ -1039,7 +1043,7 @@
             d2SeongsuFitted = true;
           }
         }, 70);
-      });
+      }
     });
   }
 

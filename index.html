@@ -9,11 +9,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="./assets/style.css?v=12" />
+  <link rel="stylesheet" href="./assets/style.css?v=13" />
   <link rel="expect" href="#hero" blocking="render" />
   <script defer src="./assets/vendor/leaflet.js"></script>
-  <script defer src="./assets/app.js?v=8"></script>
-  <script defer src="./assets/maps.js?v=15"></script>
+  <script defer src="./assets/app.js?v=9"></script>
+  <script defer src="./assets/maps.js?v=16"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -30,6 +30,15 @@
         <a class="nav-link" href="./tax-refund.html">购物 &amp; 退税</a>
         <a class="nav-link" href="./beauty.html">医美</a>
       </nav>
+    </div>
+    <div class="sticky-day-bar" data-sticky-day-bar hidden>
+      <div class="sticky-day-inner" role="tablist" aria-label="快捷切换行程天数">
+        <button type="button" class="sticky-day-pill is-active" role="tab" aria-selected="true" data-sticky-day="1">D1 <span class="sticky-day-date">12/31</span></button>
+        <button type="button" class="sticky-day-pill" role="tab" aria-selected="false" data-sticky-day="2">D2 <span class="sticky-day-date">1/1</span></button>
+        <button type="button" class="sticky-day-pill" role="tab" aria-selected="false" data-sticky-day="3">D3 <span class="sticky-day-date">1/2</span></button>
+        <button type="button" class="sticky-day-pill" role="tab" aria-selected="false" data-sticky-day="4">D4 <span class="sticky-day-date">1/3</span></button>
+        <button type="button" class="sticky-day-top" data-scroll-itinerary aria-label="回到行程顶部">↑ 顶</button>
+      </div>
     </div>
   </header>
 
@@ -1161,6 +1170,13 @@
             </div>
           </div>
         </div>
+
+        <nav class="day-pager day-pager--single-next" aria-label="切换行程天数">
+          <button type="button" class="day-pager-btn day-pager-next" data-day-jump="2">
+            <span class="day-pager-kicker">下一天 · DAY 2 · 01/01 元旦</span>
+            <span class="day-pager-title">景福宫参鸡汤 &amp; 圣水洞 + 灯光秀 →</span>
+          </button>
+        </nav>
       </div>
 
       <!-- ==================== DAY 2 PANEL (FULL ILLUSTRATED ROUTE) ==================== -->
@@ -1640,6 +1656,17 @@
             </div>
           </article>
         </div>
+
+        <nav class="day-pager" aria-label="切换行程天数">
+          <button type="button" class="day-pager-btn day-pager-prev" data-day-jump="1">
+            <span class="day-pager-kicker">← 上一天 · DAY 1 · 12/31</span>
+            <span class="day-pager-title">弘大 &amp; 延南 + 马场洞 DDP 跨年</span>
+          </button>
+          <button type="button" class="day-pager-btn day-pager-next" data-day-jump="3">
+            <span class="day-pager-kicker">下一天 · DAY 3 · 01/02 周六</span>
+            <span class="day-pager-title">现代百货 &amp; 汉南洞下坡线 →</span>
+          </button>
+        </nav>
       </div>
 
       <!-- ==================== DAY 3 PANEL ==================== -->
@@ -1652,6 +1679,17 @@
             <li><strong>晚间：</strong>汉南或延南正餐，次日 10:30 医美建议早回休息。</li>
           </ul>
         </div>
+
+        <nav class="day-pager" aria-label="切换行程天数">
+          <button type="button" class="day-pager-btn day-pager-prev" data-day-jump="2">
+            <span class="day-pager-kicker">← 上一天 · DAY 2 · 01/01</span>
+            <span class="day-pager-title">景福宫参鸡汤 &amp; 圣水洞 + 灯光秀</span>
+          </button>
+          <button type="button" class="day-pager-btn day-pager-next" data-day-jump="4">
+            <span class="day-pager-kicker">下一天 · DAY 4 · 01/03 周日</span>
+            <span class="day-pager-title">江南医美 &amp; 返程登机 →</span>
+          </button>
+        </nav>
       </div>
 
       <!-- ==================== DAY 4 PANEL ==================== -->
@@ -1667,6 +1705,17 @@
           </ul>
           <a class="map-ext-btn" href="./beauty.html" style="border-color:var(--rose);color:var(--rose);">查看医美流程与点单卡 →</a>
         </div>
+
+        <nav class="day-pager" aria-label="切换行程天数">
+          <button type="button" class="day-pager-btn day-pager-prev" data-day-jump="3">
+            <span class="day-pager-kicker">← 上一天 · DAY 3 · 01/02</span>
+            <span class="day-pager-title">现代百货 &amp; 汉南洞下坡线</span>
+          </button>
+          <button type="button" class="day-pager-btn day-pager-next" data-day-jump="1">
+            <span class="day-pager-kicker">回到第一天 · DAY 1 · 12/31</span>
+            <span class="day-pager-title">弘大 &amp; 延南 + 马场洞 DDP 跨年 ↺</span>
+          </button>
+        </nav>
       </div>
     </section>
   </main>
